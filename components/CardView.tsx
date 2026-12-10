@@ -16,12 +16,13 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
   const art = template.art;
   return (
     <article
-      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ${interactive ? "is-editing" : ""}`}
+      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ${state.frame ? `frame-${state.frame}` : ""} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
       style={{ aspectRatio: `${template.aspect.w} / ${template.aspect.h}` }}
     >
-      {art.kind === "photo" ? <img className="card-photo" src={art.src} alt="" draggable={false} /> : null}
+      {state.background ? <img className="card-photo" src={state.background} alt="" draggable={false} /> : null}
+      {art.kind === "photo" && !state.background ? <img className="card-photo" src={art.src} alt="" draggable={false} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
       <div className="card-scrim" />
@@ -29,10 +30,11 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
       {blocks.map((block) => (
         <div
           key={block.id}
-          className={selectedId === block.id ? "card-line is-selected" : "card-line"}
+          className={`${selectedId === block.id ? "card-line is-selected" : "card-line"}${block.foil ? " is-foil" : ""}`}
           data-line-id={block.id}
           style={{
             top: `${block.y}%`,
+            left: `${block.x}%`,
             width: `${block.width}%`,
             color: block.color,
             fontFamily: `"${block.font}", "Frank Ruhl Libre", "Noto Serif Hebrew", serif`,
@@ -40,6 +42,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
             fontWeight: block.weight,
             letterSpacing: block.tracking,
             lineHeight: block.lineHeight,
+            transform: `translate(-50%, -50%) rotate(${block.rotate || 0}deg)`,
           }}
           onClick={
             interactive
@@ -57,6 +60,22 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
             </span>
           ))}
         </div>
+      ))}
+      {(state.images || []).map((image) => (
+        <img
+          key={image.id}
+          className="card-placed"
+          src={image.src}
+          alt=""
+          draggable={false}
+          style={{
+            left: `${image.x}%`,
+            top: `${image.y}%`,
+            width: `${image.w}%`,
+            height: `${image.h}%`,
+            transform: `translate(-50%, -50%) rotate(${image.rotate || 0}deg)`,
+          }}
+        />
       ))}
     </article>
   );

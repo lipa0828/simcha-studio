@@ -1,15 +1,21 @@
+import { isCardMediaSrc } from "./card-media";
 import { PANEL_PRESETS, isPreset, type PanelPreset } from "./design-build";
 import { HEBREW_FONTS } from "./fields";
 import { plainText } from "./plain-text";
-import type { Nusach, Template } from "./types";
+import type { CardExtra, CardImage, Nusach, Template } from "./types";
 
 export type CardPatch = {
   values?: Record<string, string>;
   nusach?: Nusach;
   scale?: number;
   globalColor?: string | null;
-  overrides?: Record<string, { text?: string; font?: string; size?: number; color?: string; dy?: number }>;
+  overrides?: Record<string, { text?: string; font?: string; size?: number; color?: string; dy?: number; dx?: number; rotate?: number; foil?: boolean; hidden?: boolean }>;
   preset?: PanelPreset;
+  extras?: CardExtra[];
+  images?: CardImage[];
+  frame?: "none" | "gold" | "double";
+  background?: string | null;
+  removeLines?: string[];
 };
 
 const fonts = new Set<string>(HEBREW_FONTS);
@@ -50,14 +56,69 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
       if (typeof row.color === "string" && /^#[0-9a-fA-F]{6}$/.test(row.color)) next.color = row.color;
       if (typeof row.size === "number" && row.size >= 1.6 && row.size <= 12) next.size = row.size;
       if (typeof row.dy === "number" && row.dy >= -24 && row.dy <= 24) next.dy = row.dy;
+      if (typeof row.dx === "number" && row.dx >= -40 && row.dx <= 40) next.dx = row.dx;
+      if (typeof row.rotate === "number" && row.rotate >= -180 && row.rotate <= 180) next.rotate = row.rotate;
+      if (row.foil === true) next.foil = true;
+      if (row.hidden === true) next.hidden = true;
       if (Object.keys(next).length) overrides[id] = next;
     }
     if (Object.keys(overrides).length) patch.overrides = overrides;
   }
   if (template.art.kind === "panel" && typeof source.preset === "string" && isPreset(source.preset)) patch.preset = source.preset;
+  if (Array.isArray(source.extras)) {
+    const extras: CardExtra[] = [];
+    for (const item of source.extras.slice(0, 8)) {
+      if (!item || typeof item !== "object") continue;
+      const row = item as Record<string, unknown>;
+      const text = plainText(row.text, 240);
+      if (!text) continue;
+      extras.push({
+        id: /^[a-z0-9-]{2,24}$/.test(String(row.id || "")) ? String(row.id) : `x${extras.length + 1}`,
+        text,
+        y: clamp(row.y, 8, 92, 70),
+        size: clamp(row.size, 1.6, 8, 3),
+        color: typeof row.color === "string" && /^#[0-9a-fA-F]{6}$/.test(row.color) ? row.color : "#1c1a17",
+        font: typeof row.font === "string" && fonts.has(row.font) ? row.font : undefined,
+        rotate: clamp(row.rotate, -30, 30, 0),
+      });
+    }
+    if (extras.length) patch.extras = extras;
+  }
+  if (Array.isArray(source.images)) {
+    const images: CardImage[] = [];
+    for (const item of source.images.slice(0, 4)) {
+      if (!item || typeof item !== "object") continue;
+      const row = item as Record<string, unknown>;
+      if (typeof row.src !== "string" || !isCardMediaSrc(row.src)) continue;
+      images.push({
+        id: /^[a-f0-9]{8,32}$/.test(String(row.id || "")) ? String(row.id) : row.src.slice(-12, -4),
+        src: row.src,
+        x: clamp(row.x, 5, 95, 50),
+        y: clamp(row.y, 5, 95, 80),
+        w: clamp(row.w, 8, 70, 28),
+        h: clamp(row.h, 8, 70, 22),
+        rotate: clamp(row.rotate, -45, 45, 0),
+      });
+    }
+    if (images.length) patch.images = images;
+  }
+  if (source.frame === "none" || source.frame === "gold" || source.frame === "double") patch.frame = source.frame;
+  if (source.background === null) patch.background = null;
+  if (typeof source.background === "string" && isCardMediaSrc(source.background)) patch.background = source.background;
+  if (Array.isArray(source.removeLines)) {
+    const allowed = new Set(template.blocks.map((block) => block.id));
+    const removeLines = source.removeLines.filter((id): id is string => typeof id === "string" && allowed.has(id)).slice(0, 8);
+    if (removeLines.length) patch.removeLines = removeLines;
+  }
   return patch;
 }
 
+function clamp(value: unknown, min: number, max: number, fallback: number): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function patchIsEmpty(patch: CardPatch): boolean {
-  return !patch.values && !patch.nusach && patch.scale == null && patch.globalColor === undefined && !patch.overrides && !patch.preset;
+  return !patch.values && !patch.nusach && patch.scale == null && patch.globalColor === undefined && !patch.overrides && !patch.preset && !patch.extras && !patch.images && !patch.frame && patch.background === undefined && !patch.removeLines;
 }

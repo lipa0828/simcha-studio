@@ -237,6 +237,10 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .card-line-row { display: block; width: 100%; unicode-bidi: isolate; text-align: center; }
 .card.is-editing .card-line { cursor: pointer; }
 .card-line.is-selected { outline: 1px dashed rgba(176, 137, 72, 0.95); outline-offset: 6px; }
+.card-line.is-foil { text-shadow: 0 1px 0 #8a6a32, 0 0 12px rgba(231, 211, 161, 0.45); }
+.card-placed { position: absolute; z-index: 4; object-fit: cover; border-radius: 8px; }
+.card.frame-gold .card-frame { box-shadow: inset 0 0 0 2.2cqw #c6a15b, inset 0 0 0 2.6cqw #f3e6c4; }
+.card.frame-double .card-frame { box-shadow: inset 0 0 0 1.2cqw #1c1a17, inset 0 0 0 1.8cqw transparent, inset 0 0 0 2.1cqw #1c1a17; }
 
 .preset-ivory-double { background: linear-gradient(180deg, #fbf7f1, #f1e6d4); --frame: #b08948; }
 .preset-navy-gold { background: radial-gradient(120% 90% at 50% 0%, #2a384c, #141a28 58%); --frame: #d4b483; }

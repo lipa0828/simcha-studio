@@ -45,6 +45,7 @@ function start(mock) {
     ADMIN_PATH: adminPath,
     ASSIST_MAX: "80",
     DIGEST_TOKEN: "digest-test-secret",
+    AI_IMAGE_DAILY_LIMIT: "1",
   };
   const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "-p", String(port)], {
     cwd: process.cwd(),
@@ -281,6 +282,32 @@ async function main() {
     assert(sharePage.includes("og:image") || sharePage.includes("og:image:url") || sharePage.includes("/api/og/") || sharePage.includes("/og/"), "the share page has an Open Graph image");
     assert((await fetch(`${base}/api/share/${sharedBody.id}`)).status === 200, "the shared file can be downloaded");
     assert((await fetch(`${base}/api/share/not-a-real-id`)).status === 404, "share ids are exact");
+    const logo = new Blob([Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64")], { type: "image/png" });
+    const picture = new FormData();
+    picture.set("file", logo, "logo.png");
+    const uploaded = await fetch(`${base}/api/card-image`, { method: "POST", body: picture });
+    const uploadedBody = await uploaded.json();
+    assert(uploaded.ok && /^\/api\/card-media\/[a-f0-9]{32}\.png$/.test(uploadedBody.src), "a customer PNG is stored with an unguessable id");
+    assert((await fetch(`${base}${uploadedBody.src}`)).status === 200, "the customer can see their own picture");
+    assert((await fetch(`${base}/api/card-image`, { method: "POST", body: Buffer.from("hello"), headers: { "content-type": "application/json" } })).status >= 400, "a prompt is required");
+    const faces = await fetch(`${base}/api/card-image`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "a portrait of a woman" }),
+    });
+    assert(faces.status === 400, "people and faces are refused");
+    const generated = await fetch(`${base}/api/card-image`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "gold flowers and a bottle of wine" }),
+    });
+    assert(generated.status === 503, "generation stays off without an image model");
+    const capped = await fetch(`${base}/api/card-image`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "ivory linen and a gold cup" }),
+    });
+    assert(capped.status === 429, "the daily image cap stops the next picture");
     const assistLeak = await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

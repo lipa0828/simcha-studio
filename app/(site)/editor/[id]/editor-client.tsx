@@ -14,7 +14,7 @@ import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
 import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
 import type { CardLinkState } from "@/lib/card-link";
-import type { BlockOverride, CardState, Nusach, Overrides, Template } from "@/lib/types";
+import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
 export function EditorClient({ template, initial }: { template: Template; initial?: CardLinkState | null }) {
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
@@ -26,6 +26,12 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
   const [preset, setPreset] = useState<string | null>(null);
+  const [extras, setExtras] = useState<CardExtra[]>([]);
+  const [images, setImages] = useState<CardImage[]>([]);
+  const [frame, setFrame] = useState<"none" | "gold" | "double" | undefined>(undefined);
+  const [background, setBackground] = useState<string | null>(null);
+  const [pictureNote, setPictureNote] = useState("");
+  const [changeNote, setChangeNote] = useState("");
   const opening = matchSoundtrack({ category: template.category, style: template.style });
   const [videoStyle, setVideoStyle] = useState<VideoStyleId>(initial?.videoStyle || opening.videoStyle);
   const [music, setMusic] = useState<MusicChoice>(initial?.music || opening.music);
@@ -36,13 +42,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
-  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null };
+  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null };
   const past = useRef<Snap[]>([]);
   const future = useRef<Snap[]>([]);
-  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null });
+  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null });
   const coalesce = useRef<{ key: string; at: number } | null>(null);
   const [steps, setSteps] = useState({ undo: 0, redo: 0 });
-  live.current = { values, nusach, scale, globalColor, overrides, preset };
+  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background };
 
   function note(key?: string) {
     const now = Date.now();
@@ -65,6 +71,10 @@ export function EditorClient({ template, initial }: { template: Template; initia
     setGlobalColor(snap.globalColor);
     setOverrides(snap.overrides);
     setPreset(snap.preset);
+    setExtras(snap.extras || []);
+    setImages(snap.images || []);
+    setFrame(snap.frame);
+    setBackground(snap.background);
   }
 
   function undoCard() {
@@ -145,8 +155,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
   }, []);
 
   const state: CardState = useMemo(
-    () => ({ values, nusach, scale, globalColor, overrides }),
-    [values, nusach, scale, globalColor, overrides],
+    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background }),
+    [values, nusach, scale, globalColor, overrides, extras, images, frame, background],
   );
   const shown = useMemo(() => {
     if (!preset || template.art.kind !== "panel") return template;
@@ -487,6 +497,61 @@ export function EditorClient({ template, initial }: { template: Template; initia
               </label>
             </div>
           ) : null}
+          <div className="picture-tools">
+            <span className="form-note">Your picture</span>
+            <label className="btn ghost">
+              Upload a photo or logo
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                onChange={async (event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (!file) return;
+                  setPictureNote("");
+                  const form = new FormData();
+                  form.set("file", file);
+                  const response = await fetch("/api/card-image", { method: "POST", body: form });
+                  const payload = (await response.json().catch(() => null)) as { src?: string; id?: string; error?: string } | null;
+                  if (!response.ok || !payload?.src || !payload.id) {
+                    setPictureNote(payload?.error || "That picture did not upload.");
+                    return;
+                  }
+                  note();
+                  setImages((current) => [...current, { id: payload.id as string, src: payload.src as string, x: 50, y: 82, w: 26, h: 18, rotate: 0 }].slice(0, 4));
+                }}
+              />
+            </label>
+            <label>
+              <span>Or describe a still life</span>
+              <input
+                placeholder="Gold flowers and a quiet bottle of wine"
+                onKeyDown={async (event) => {
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  const prompt = (event.target as HTMLInputElement).value.trim();
+                  if (!prompt) return;
+                  setPictureNote("");
+                  const response = await fetch("/api/card-image", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt }),
+                  });
+                  const payload = (await response.json().catch(() => null)) as { src?: string; error?: string } | null;
+                  if (!response.ok || !payload?.src) {
+                    setPictureNote(payload?.error || "No picture was made.");
+                    return;
+                  }
+                  note();
+                  setBackground(payload.src);
+                  (event.target as HTMLInputElement).value = "";
+                }}
+              />
+            </label>
+            {pictureNote ? <p className="form-note">{pictureNote}</p> : null}
+            {changeNote ? <p className="form-note">{changeNote} Undo puts the previous card back.</p> : null}
+          </div>
           <div className="inline-actions">
             <button type="button" disabled={steps.undo === 0} onClick={undoCard}>Undo</button>
             <button type="button" disabled={steps.redo === 0} onClick={redoCard}>Redo</button>
@@ -496,7 +561,28 @@ export function EditorClient({ template, initial }: { template: Template; initia
             state={state}
             onPatch={(patch: CardPatch) => {
               note();
+              const changed = [
+                patch.values ? "words" : "",
+                patch.overrides ? "a line" : "",
+                patch.extras ? "a new line" : "",
+                patch.images ? "a picture" : "",
+                patch.frame ? "the frame" : "",
+                patch.background !== undefined ? "the background" : "",
+                patch.globalColor !== undefined ? "the color" : "",
+              ].filter(Boolean);
+              setChangeNote(changed.length ? `Changed ${changed.join(", ")}.` : "");
               if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
+              if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
+              if (patch.images) setImages((current) => [...current, ...(patch.images || [])].slice(0, 4));
+              if (patch.frame) setFrame(patch.frame);
+              if (patch.background !== undefined) setBackground(patch.background);
+              if (patch.removeLines) {
+                setOverrides((current) => {
+                  const next = { ...current };
+                  for (const id of patch.removeLines || []) next[id] = { ...next[id], hidden: true };
+                  return next;
+                });
+              }
               if (patch.nusach) changeNusach(patch.nusach);
               if (typeof patch.scale === "number") setScale(patch.scale);
               if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);

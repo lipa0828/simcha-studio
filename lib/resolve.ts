@@ -19,21 +19,42 @@ export function resolveBlocks(template: Template, state: CardState): ResolvedBlo
         .filter((line) => line.trim().length > 0)
         .join("\n");
     }
-    if (!text.trim()) continue;
+    if (!text.trim() || override.hidden) continue;
     resolved.push({
       id: block.id,
       label: block.label,
       text,
-      x: block.x,
+      x: block.x + (override.dx || 0),
       y: block.y + (override.dy || 0),
       width: block.width,
       font: override.font || block.font,
       size: (override.size || block.size) * (state.scale || 1),
-      color: override.color || state.globalColor || block.color,
+      color: override.foil ? "#e7d3a1" : override.color || state.globalColor || block.color,
       weight: block.weight,
       tracking: block.tracking,
       lineHeight: block.lineHeight,
       dir: block.dir,
+      rotate: override.rotate || 0,
+      foil: Boolean(override.foil),
+    });
+  }
+  for (const extra of state.extras || []) {
+    if (!extra.text.trim()) continue;
+    resolved.push({
+      id: extra.id,
+      label: "Added line",
+      text: extra.text,
+      x: 50,
+      y: extra.y,
+      width: 80,
+      font: extra.font || "Frank Ruhl Libre",
+      size: extra.size * (state.scale || 1),
+      color: extra.color,
+      weight: 500,
+      tracking: "0",
+      lineHeight: 1.25,
+      dir: "rtl",
+      rotate: extra.rotate || 0,
     });
   }
   return resolved;

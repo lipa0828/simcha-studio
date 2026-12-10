@@ -40,6 +40,30 @@ export type BlockOverride = {
   size?: number;
   color?: string;
   dy?: number;
+  dx?: number;
+  rotate?: number;
+  foil?: boolean;
+  hidden?: boolean;
+};
+
+export type CardExtra = {
+  id: string;
+  text: string;
+  y: number;
+  size: number;
+  color: string;
+  font?: string;
+  rotate?: number;
+};
+
+export type CardImage = {
+  id: string;
+  src: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotate?: number;
 };
 
 export type Overrides = Record<string, BlockOverride>;
@@ -50,6 +74,10 @@ export type CardState = {
   scale: number;
   globalColor: string | null;
   overrides: Overrides;
+  extras?: CardExtra[];
+  images?: CardImage[];
+  frame?: "none" | "gold" | "double";
+  background?: string | null;
 };
 
 export type ResolvedBlock = {
@@ -66,4 +94,6 @@ export type ResolvedBlock = {
   tracking: string;
   lineHeight: number;
   dir: "rtl" | "ltr";
+  rotate?: number;
+  foil?: boolean;
 };
