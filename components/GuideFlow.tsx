@@ -6,7 +6,9 @@ import { CardView } from "@/components/CardView";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { useLocale } from "@/components/LocaleProvider";
 import { encodeCardLink } from "@/lib/card-link";
-import { guideMedia, guideNusach, guidePatch, guideValues, pickDesigns, readGuideAnswers, type GuideAnswers, type GuideDesign, type GuideLanguage, type GuideStyle } from "@/lib/guide";
+import { ChangeAsk } from "@/components/ChangeAsk";
+import { guideMedia, guideNusach, guidePatch, guideValues, pickDesigns, readGuideAnswers, type GuideAnswers, type GuideDensity, type GuideDesign, type GuideLanguage, type GuideStyle } from "@/lib/guide";
+import type { CardPatch } from "@/lib/card-patch";
 import { sampleState } from "@/lib/samples";
 import type { Template } from "@/lib/types";
 
@@ -32,6 +34,8 @@ export function GuideFlow({
   const [chosen, setChosen] = useState<string>("");
   const [file, setFile] = useState<{ blob: Blob; filename: string; mime: string } | null>(null);
   const [notice, setNotice] = useState("");
+  const [tweak, setTweak] = useState<CardPatch>({});
+  const tweakPast = useState<CardPatch[]>([])[0];
 
   function set<K extends keyof GuideAnswers>(key: K, value: GuideAnswers[K]) {
     setAnswers((current) => ({ ...current, [key]: value }));
@@ -66,9 +70,20 @@ export function GuideFlow({
   }
 
   const selected = templates.find((item) => item.id === chosen) || null;
-  const previewState = selected
-    ? { ...sampleState(selected), values: { ...sampleState(selected).values, ...guideValues(selected.fields, answers) }, nusach: guideNusach(answers.language) }
-    : null;
+  function cardState(template: Template) {
+    const guided = guidePatch(template.fields, answers);
+    return {
+      ...sampleState(template),
+      values: { ...sampleState(template).values, ...guideValues(template.fields, answers), ...tweak.values },
+      nusach: tweak.nusach || guided.nusach || guideNusach(answers.language, answers.density),
+      scale: tweak.scale || 1,
+      globalColor: tweak.globalColor === undefined ? null : tweak.globalColor,
+      overrides: { ...(guided.overrides || {}), ...(tweak.overrides || {}) },
+      frame: tweak.frame,
+      extras: tweak.extras,
+    };
+  }
+  const previewState = selected ? cardState(selected) : null;
 
   async function download(format: "png" | "pdf") {
     if (!selected || !previewState) return;
@@ -98,7 +113,7 @@ export function GuideFlow({
     const patch = guidePatch(selected.fields, { ...answers, category: answers.category || selected.category });
     const encoded = encodeCardLink({
       values: guideValues(selected.fields, answers),
-      nusach: guideNusach(answers.language),
+      nusach: guideNusach(answers.language, answers.density),
       overrides: patch.overrides,
       videoStyle: media.videoStyle,
       music: media.music,
@@ -129,7 +144,7 @@ export function GuideFlow({
           {picked.map((design) => {
             const template = templates.find((item) => item.id === design.id);
             if (!template) return null;
-            const state = { ...sampleState(template), values: { ...sampleState(template).values, ...guideValues(template.fields, answers) }, nusach: guideNusach(answers.language) };
+            const state = cardState(template);
             return (
               <button key={design.id} type="button" className={chosen === design.id ? "example is-on" : "example"} onClick={() => { setChosen(design.id); setFile(null); }}>
                 <CardView template={template} state={state} />
@@ -138,6 +153,24 @@ export function GuideFlow({
             );
           })}
         </div>
+        {selected ? (
+          <ChangeAsk
+            templateId={selected.id}
+            onPatch={(patch) => {
+              tweakPast.push(tweak);
+              setTweak((current) => ({
+                ...current,
+                ...patch,
+                values: { ...current.values, ...patch.values },
+                overrides: { ...current.overrides, ...patch.overrides },
+              }));
+            }}
+            onUndo={() => {
+              const previous = tweakPast.pop();
+              if (previous) setTweak(previous);
+            }}
+          />
+        ) : null}
         <div className="hero-actions">
           <button type="button" className="btn solid" onClick={() => void download("png")}>{text("png")}</button>
           <button type="button" className="btn solid" onClick={() => void download("pdf")}>{text("pdf")}</button>
@@ -193,6 +226,18 @@ export function GuideFlow({
             <option value="english">{text("english")}</option>
           </select>
         </label>
+        <div className="span-2">
+          <span className="form-note">{text("densityQ")}</span>
+          <div className="density-choices" role="radiogroup" aria-label={text("densityQ")}>
+            {(["pictures", "wording"] as GuideDensity[]).map((id) => (
+              <button key={id} type="button" className={answers.density === id ? "density is-on" : "density"} aria-pressed={answers.density === id} onClick={() => set("density", id)}>
+                <span className={id === "pictures" ? "density-art is-photo" : "density-art is-text"} aria-hidden="true" />
+                <strong>{text(id === "pictures" ? "morePictures" : "moreWording")}</strong>
+                <small>{text(id === "pictures" ? "morePicturesHint" : "moreWordingHint")}</small>
+              </button>
+            ))}
+          </div>
+        </div>
         <label>
           <span>{text("look")}</span>
           <select value={answers.style || "chassidish"} onChange={(event) => set("style", event.target.value as GuideStyle)}>

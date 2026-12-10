@@ -68,7 +68,19 @@ function systemPrompt(template: Template): string {
   ].filter(Boolean).join("\n");
 }
 
+function quickEdit(template: Template, message: string): AssistResult | null {
+  const patch: CardPatch = {};
+  if (/bigger names|גרעסער|שמות גדול|גדולים|larger names/.test(message)) patch.scale = 1.35;
+  if (/change colors|קאליר|צבעים|זהב/.test(message)) patch.globalColor = "#e7d3a1";
+  if (/more formal|חשוב|נוסח מלא|formal wording/.test(message)) patch.nusach = "chassidish";
+  if (/add a picture|לייגט א בילד|הוסף תמונה|בילד/.test(message)) patch.frame = "gold";
+  if (patchIsEmpty(patch)) return null;
+  return { reply: "Updated this card.", patch: validateCardPatch(template, patch), refused: false, configured: true };
+}
+
 function mockPatch(template: Template, message: string): AssistResult {
+  const quick = quickEdit(template, message);
+  if (quick) return quick;
   if (isNonCardIntent(message)) {
     return {
       reply: "I can only change this card: the names, the wording, the size, the color, the font, or a background that already belongs to this design.",
@@ -135,7 +147,7 @@ export async function assistCard(templateId: string, message: string, state: unk
       configured: assistantReady(),
     };
   }
-  const local = localCardEdit(template, text);
+  const local = localCardEdit(template, text) || quickEdit(template, text);
   if (local) return local;
   if (!assistantReady()) {
     return {

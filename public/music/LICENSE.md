@@ -17,6 +17,7 @@ commercial use, without asking permission.
 | `simcha.m4a` | Joyful wedding instrumental |
 | `niggun.m4a` | Calm, slow instrumental |
 | `hora.m4a` | Upbeat bar mitzvah instrumental |
+| `elegant.m4a` | Quiet formal instrumental |
 
 Do not replace these with copyrighted Jewish music, commercial niggunim, or
 recordings you do not have the rights to ship.

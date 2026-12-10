@@ -241,6 +241,28 @@ function hora() {
   return events;
 }
 
+function elegant() {
+  const bpm = 66;
+  const events = [];
+  const chords = [
+    ["D3", "A3", "D4", "F4"],
+    ["Bb2", "F3", "Bb3", "D4"],
+    ["A2", "E3", "A3", "C4"],
+    ["D3", "A3", "D4", "F4"],
+  ];
+  chords.forEach((notes, bar) => {
+    for (const note of notes) addNote(events, bpm, bar * 4, 4.3, note, 0.12, "pad");
+    addNote(events, bpm, bar * 4, 3.6, notes[0], 0.16, "bass");
+  });
+  const end = addScore(events, bpm, 0.3, [
+    ["D5", 2.2, 0.42], ["A4", 1.4, 0.32], ["F4", 1.3, 0.3],
+    ["G4", 2, 0.38], ["A4", 1.6, 0.32], ["D5", 2.4, 0.4],
+    ["C5", 1.6, 0.34], ["A4", 1.2, 0.3], ["F4", 2, 0.36], ["D5", 2.6, 0.42],
+  ], 0.4, "sing");
+  if ((end * 60) / bpm > SECONDS) throw new Error(`Elegant runs past the file (${end} beats)`);
+  return events;
+}
+
 function encode(name, events) {
   const outDir = path.join(process.cwd(), "public", "music");
   fs.mkdirSync(outDir, { recursive: true });
@@ -260,3 +282,4 @@ function encode(name, events) {
 encode("simcha", simcha());
 encode("niggun", niggun());
 encode("hora", hora());
+encode("elegant", elegant());

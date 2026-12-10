@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ChangeAsk } from "@/components/ChangeAsk";
 import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
@@ -13,7 +14,7 @@ import { categoryLabel } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
-import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
+import { MUSIC_TRACKS, type MusicChoice, type VideoStyleId } from "@/lib/video/catalog";
 import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
@@ -39,7 +40,6 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [musicReason, setMusicReason] = useState(opening.reason);
   const [readyFile, setReadyFile] = useState<{ blob: Blob; filename: string; mime: string } | null>(null);
   const musicPinned = useRef(Boolean(initial?.music || initial?.videoStyle));
-  const [audioFile, setAudioFile] = useState<File | null>(null);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
@@ -259,11 +259,9 @@ export function EditorClient({ template, initial }: { template: Template; initia
     }
   }
 
-  async function downloadVideo() {
-    if (music === "upload" && !audioFile) {
-      setError("Choose an audio file, or pick one of the studio tracks.");
-      return;
-    }
+  async function downloadVideo(nextMusic?: MusicChoice) {
+    const track = nextMusic || music;
+    if (nextMusic) setMusic(nextMusic);
     setBusy("video");
     setError("");
     setVideoProgress(0.02);
@@ -272,9 +270,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
       const form = new FormData();
       form.set("templateId", template.id);
       form.set("style", videoStyle);
-      form.set("music", music);
+      form.set("music", track);
       form.set("state", JSON.stringify(state));
-      if (music === "upload" && audioFile) form.set("audio", audioFile);
       const response = await fetch("/api/video", { method: "POST", body: form });
       const payload = (await response.json().catch(() => null)) as { id?: string; error?: string } | null;
       if (!response.ok || !payload?.id) throw new Error(payload?.error || "The video could not be started.");
@@ -358,6 +355,21 @@ export function EditorClient({ template, initial }: { template: Template; initia
               {videoPhase ? <em>{videoPhase}</em> : null}
             </div>
           ) : null}
+          {readyFile?.mime === "video/mp4" ? (
+            <div className="track-swap" role="group" aria-label="Other music">
+              {MUSIC_TRACKS.filter((track) => track.src).map((track) => (
+                <button
+                  key={track.id}
+                  type="button"
+                  className={music === track.id ? "is-on" : ""}
+                  disabled={busy !== null}
+                  onClick={() => void downloadVideo(track.id)}
+                >
+                  {track.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           {readyFile ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
         </div>
       </div>
@@ -365,6 +377,28 @@ export function EditorClient({ template, initial }: { template: Template; initia
 
       <div className="editor-grid">
         <form className="editor-form" onSubmit={(event) => event.preventDefault()}>
+          <ChangeAsk
+            templateId={template.id}
+            onUndo={undoCard}
+            onPatch={(patch) => {
+              note();
+              if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
+              if (patch.nusach) setNusach(patch.nusach);
+              if (typeof patch.scale === "number") setScale(patch.scale);
+              if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
+              if (patch.preset) setPreset(patch.preset);
+              if (patch.frame) setFrame(patch.frame);
+              if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
+              if (patch.overrides) {
+                setOverrides((current) => {
+                  const next = { ...current };
+                  for (const [id, value] of Object.entries(patch.overrides || {})) next[id] = { ...next[id], ...value };
+                  return next;
+                });
+              }
+              setChangeNote("Updated this card.");
+            }}
+          />
           <label>
             <span>Nusach of the wording</span>
             <select value={nusach} onChange={(event) => changeNusach(event.target.value as Nusach)}>
@@ -381,13 +415,6 @@ export function EditorClient({ template, initial }: { template: Template; initia
               musicPinned.current = true;
               setVideoStyle(id);
             }}
-            music={music}
-            onMusic={(id) => {
-              musicPinned.current = true;
-              setMusic(id);
-            }}
-            file={audioFile}
-            onFile={setAudioFile}
             reason={musicReason}
           />
 

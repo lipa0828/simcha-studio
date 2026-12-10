@@ -2,9 +2,10 @@ import type { MusicChoice, VideoStyleId } from "./catalog";
 
 /** Tags taken from public/music/LICENSE.md. Customers can still pick another track. */
 export const TRACK_TAGS = {
-  simcha: { mood: "joyful wedding", tags: ["joyful", "wedding", "celebration"] },
-  niggun: { mood: "calm", tags: ["calm", "slow", "quiet"] },
-  hora: { mood: "upbeat bar mitzvah", tags: ["upbeat", "bar mitzvah", "dance"] },
+  simcha: { mood: "lively simcha", tags: ["joyful", "wedding", "celebration"] },
+  niggun: { mood: "calm niggun", tags: ["calm", "slow", "quiet"] },
+  hora: { mood: "upbeat hora", tags: ["upbeat", "bar mitzvah", "dance"] },
+  elegant: { mood: "elegant", tags: ["formal", "quiet", "slow"] },
 } as const;
 
 export type Soundtrack = {

@@ -19,9 +19,10 @@ export const VIDEO_STYLES = [
 export type VideoStyleId = (typeof VIDEO_STYLES)[number]["id"];
 
 export const MUSIC_TRACKS = [
-  { id: "simcha", label: "Simcha", hint: "Joyful, for a wedding", src: "/music/simcha.m4a" },
+  { id: "simcha", label: "Simcha", hint: "Lively, for a wedding", src: "/music/simcha.m4a" },
   { id: "niggun", label: "Niggun", hint: "Calm and slow", src: "/music/niggun.m4a" },
   { id: "hora", label: "Hora", hint: "Upbeat, for a bar mitzvah", src: "/music/hora.m4a" },
+  { id: "elegant", label: "Elegant", hint: "Quiet and formal", src: "/music/elegant.m4a" },
   { id: "none", label: "No music", hint: "Picture only", src: null },
 ] as const;
 

@@ -6,6 +6,7 @@ import { matchSoundtrack } from "./video/match";
 
 export type GuideLanguage = "hebrew" | "yiddish" | "english";
 export type GuideStyle = "chassidish" | "modern";
+export type GuideDensity = "pictures" | "wording";
 
 export type GuideAnswers = {
   category?: string;
@@ -19,6 +20,7 @@ export type GuideAnswers = {
   time?: string;
   language?: GuideLanguage;
   style?: GuideStyle;
+  density?: GuideDensity;
 };
 
 export type GuideDesign = {
@@ -207,6 +209,8 @@ function score(design: GuideDesign, answers: GuideAnswers): number {
   if (answers.category && design.category === answers.category) value += 10;
   if (answers.style === "modern") value += design.art === "photo" || design.style === "moody" || design.style === "floral" ? 4 : 0;
   if (answers.style === "chassidish") value += design.art === "panel" || design.style === "formal" || design.style === "parchment" ? 4 : 0;
+  if (answers.density === "pictures") value += design.art === "photo" ? 8 : -1;
+  if (answers.density === "wording") value += design.art === "panel" || design.style === "formal" || design.style === "parchment" ? 8 : 0;
   return value;
 }
 
@@ -279,7 +283,9 @@ const YIDDISH_BODY: Record<string, string> = {
   "yom-tov": "מיר לאדן אייך אריין\nצום יום טוב סעודה",
 };
 
-export function guideNusach(language: GuideLanguage | undefined): "chassidish" | "ashkenaz" | "short" {
+export function guideNusach(language: GuideLanguage | undefined, density?: GuideDensity): "chassidish" | "ashkenaz" | "short" {
+  if (density === "pictures") return "short";
+  if (density === "wording") return "chassidish";
   if (language === "english") return "short";
   return "chassidish";
 }
@@ -293,8 +299,8 @@ export function guidePatch(fields: string[], answers: GuideAnswers): CardPatch {
   const values = guideValues(fields, answers);
   const patch: CardPatch = {};
   if (Object.keys(values).length) patch.values = values;
-  patch.nusach = guideNusach(answers.language);
-  if (answers.language === "yiddish") {
+  patch.nusach = guideNusach(answers.language, answers.density);
+  if (answers.language === "yiddish" && answers.density !== "pictures") {
     const body = YIDDISH_BODY[answers.category || ""] || "מיר לאדן אייך אריין צו דער שמחה";
     patch.overrides = { body: { text: body } };
   }
