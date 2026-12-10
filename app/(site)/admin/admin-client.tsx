@@ -6,6 +6,30 @@ import { DesignAssistant } from "@/components/DesignAssistant";
 import { adminCsrf, setAdminCsrf } from "@/lib/admin-csrf";
 
 type Message = { id: string; at: string; name: string; email: string; phone?: string; simcha?: string; message: string };
+type PrintOrder = { id: string; at: string; templateId: string; quantity: number; paper: string; method: string; phone: string };
+
+function PrintOrders() {
+  const [orders, setOrders] = useState<PrintOrder[]>([]);
+  useEffect(() => {
+    void fetch("/api/admin/orders").then(async (response) => {
+      if (!response.ok) return;
+      const body = (await response.json()) as { orders: PrintOrder[] };
+      setOrders(body.orders || []);
+    });
+  }, []);
+  return (
+    <section className="admin-card">
+      <h2>Print requests</h2>
+      {orders.length === 0 ? <p className="quiet">No print requests yet.</p> : null}
+      {orders.map((order) => (
+        <article key={order.id}>
+          <strong>{order.quantity}</strong> · {order.paper} · {order.method} · {order.templateId}
+          <div>{order.phone}</div>
+        </article>
+      ))}
+    </section>
+  );
+}
 
 export function AdminClient() {
   const [authed, setAuthed] = useState<boolean | null>(null);
@@ -124,6 +148,7 @@ export function AdminClient() {
     </div>
     <DesignAssistant />
     <CustomerQuestions />
+    <PrintOrders />
     </>
   );
 }

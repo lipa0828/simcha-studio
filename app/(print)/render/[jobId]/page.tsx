@@ -36,10 +36,10 @@ export default async function RenderPage({
   searchParams,
 }: {
   params: Promise<{ jobId: string }>;
-  searchParams: Promise<{ paper?: string; mode?: string }>;
+  searchParams: Promise<{ paper?: string; mode?: string; size?: string }>;
 }) {
   const { jobId } = await params;
-  const { paper, mode } = await searchParams;
+  const { paper, mode, size } = await searchParams;
   const job = readJob(jobId);
   if (!job) return <p>This export expired. Download again from the editor.</p>;
   const stored = getTemplate(job.templateId);
@@ -67,10 +67,17 @@ export default async function RenderPage({
       </main>
     );
   }
-  const letter = paper === "letter";
+  const frames: Record<string, { w: number; h: number }> = {
+    square: { w: 1080, h: 1080 },
+    story: { w: 1080, h: 1920 },
+    a5: { w: 874, h: 1240 },
+    letter: { w: 1100, h: 1420 },
+    poster: { w: 1200, h: 1600 },
+  };
+  const frame = frames[size || ""] || (paper === "letter" ? frames.letter : frames.story);
   return (
-    <main className={letter ? "paper-sheet" : "png-stage"}>
-      <div className={letter ? "paper-card" : "png-card"}>
+    <main data-export="" style={{ width: frame.w, height: frame.h, display: "grid", placeItems: "center", background: "#f7f1e6" }}>
+      <div style={{ width: "88%" }}>
         <CardView template={template} state={job.state} />
       </div>
     </main>

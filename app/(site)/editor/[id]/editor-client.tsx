@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
@@ -581,6 +582,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <button type="button" disabled={steps.undo === 0} onClick={undoCard}>Undo</button>
             <button type="button" disabled={steps.redo === 0} onClick={redoCard}>Redo</button>
           </div>
+          <CardExtras template={template} state={state} />
           <CardHelper
             templateId={template.id}
             state={state}
