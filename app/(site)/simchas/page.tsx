@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { navCategories } from "@/lib/categories";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { getAllTemplates } from "@/lib/templates";
 
-export const metadata: Metadata = { title: "Simchas" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Simchas",
+    description: "From a Friday-night shalom zachor to the last sheva brachos. Pick the celebration and open a card.",
+    path: "/simchas",
+    image: ogImage("page", "simchas"),
+    imageAlt: "Simcha Studio shelves for every celebration",
+  });
+}
 
 export default function SimchasPage() {
   const templates = getAllTemplates();

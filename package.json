@@ -8,7 +8,8 @@
     "start": "next start -H 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "generate": "node scripts/generate-templates.mjs",
-    "music": "node scripts/generate-music.mjs"
+    "music": "node scripts/generate-music.mjs",
+    "og": "node scripts/generate-og.mjs"
   },
   "engines": {
     "node": ">=20"

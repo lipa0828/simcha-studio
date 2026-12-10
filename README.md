@@ -55,7 +55,7 @@ The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dock
 1. Create a Railway project from this repository.
 2. Confirm the builder is Dockerfile.
 3. Set `ADMIN_PASSWORD` in the service variables.
-4. Optional: set `NEXT_PUBLIC_SITE_URL` to the public URL.
+4. Optional: set `SITE_URL` (or `NEXT_PUBLIC_SITE_URL`) if the public origin is not `https://simcha.autopilotlabs.dev`. Link previews use this origin for absolute `og:image` URLs. Preview JPEGs live in `public/og` (`npm run og` regenerates them; that step needs Chrome and is not part of the Docker build).
 5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages and uploaded templates survive deploys.
 6. Generate a domain. The server listens on `0.0.0.0` and Railway's `PORT`.
 7. Give the service at least 1 GB of RAM. A status video keeps one Chromium page and one ffmpeg encode at a time. No new environment variable is required. ffmpeg is on the image PATH. Video files are written under the container temp directory and removed after they expire. They do not need the data volume.

@@ -2,9 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Gallery } from "@/components/Gallery";
 import { occasionCategories } from "@/lib/categories";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { getAllTemplates } from "@/lib/templates";
 
-export const metadata: Metadata = { title: "Occasions" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Occasions",
+    description: "Chanukah, Purim, and yom tov cards. A real chanukiah — eight branches and a shamash — plus seudah designs.",
+    path: "/occasions",
+    image: ogImage("page", "occasions"),
+    imageAlt: "Chanukah, Purim, and yom tov cards from Simcha Studio",
+  });
+}
 
 export default function OccasionsPage() {
   const templates = getAllTemplates();

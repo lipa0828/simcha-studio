@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import "@fontsource/bellefair/400.css";
 import "@fontsource/david-libre/400.css";
 import "@fontsource/david-libre/700.css";
@@ -14,14 +15,29 @@ import "@fontsource/noto-serif-hebrew/700.css";
 import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/500.css";
 import "@fontsource/suez-one/400.css";
+import { pageMetadata } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
-  description: siteConfig.description,
-  metadataBase: new URL(siteConfig.url),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Read SITE_URL on the request so Railway can set the origin at runtime.
+  await connection();
+  const social = pageMetadata({
+    title: siteConfig.name,
+    description: siteConfig.description,
+    path: "/",
+    image: "/og/default.jpg",
+    imageAlt: `${siteConfig.name} — print-ready Hebrew cards for every simcha`,
+    absoluteTitle: true,
+  });
+  return {
+    ...social,
+    metadataBase: new URL(getSiteUrl()),
+    applicationName: siteConfig.name,
+    title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
