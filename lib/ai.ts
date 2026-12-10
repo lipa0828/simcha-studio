@@ -206,7 +206,22 @@ function findPreset(text: string): string {
 }
 
 function mockReply(messages: ChatMessage[]): string {
+  const system = messages.find((message) => message.role === "system")?.content || "";
   const user = [...messages].reverse().find((message) => message.role === "user")?.content || "";
+  if (system.includes("Extract simcha-card details")) {
+    if (/[\u0590-\u05FF]/.test(user)) {
+      return JSON.stringify({
+        category: "shalom-zachor",
+        names: "Horowitz",
+        father: "Chaim",
+        when: "פרשת Parshat Miketz",
+        time: "half an hour after Maariv",
+        language: "hebrew",
+        style: "",
+      });
+    }
+    return JSON.stringify({ category: "", names: "", father: "", mother: "", when: "", place: "", address: "", time: "", language: "", style: "" });
+  }
   const request = user.split(/\n\n/).pop() || user;
   const hay = request.toLowerCase();
   if (/customer request|suggest new design|ideas from/.test(hay)) {

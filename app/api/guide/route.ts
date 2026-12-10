@@ -25,7 +25,8 @@ export async function POST(request: Request) {
       templateId: null,
     });
   }
-  const answers = await extractGuideAnswers(message, body?.answers || {});
+  const extracted = await extractGuideAnswers(message, body?.answers || {});
+  const answers = extracted.answers;
   const designs: GuideDesign[] = getAllTemplates().map((template) => ({
     id: template.id,
     name: template.name,
@@ -47,8 +48,12 @@ export async function POST(request: Request) {
     videoStyle: media.videoStyle,
     music: media.music,
   })}`;
+  const reply = extracted.reask
+    ? "Send the names, the parsha, and the time in Hebrew letters. I kept only the words you wrote in Hebrew."
+    : `I filled ${template.name}. You can change any line, then download.`;
   return NextResponse.json({
-    reply: `I filled ${template.name}. You can change any line, then download.`,
+    reply,
+    reask: extracted.reask,
     refused: false,
     templateId: template.id,
     patch,

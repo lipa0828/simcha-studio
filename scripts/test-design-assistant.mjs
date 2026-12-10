@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const port = 3457;
+const adminPath = "studio-desk-9f3a";
 const base = `http://127.0.0.1:${port}`;
 const dataDir = mkdtempSync(path.join(tmpdir(), "simcha-ai-"));
 const password = "studio-desk-test";
@@ -41,6 +42,8 @@ function start(mock) {
     AI_MOCK: mock ? "1" : "",
     AI_API_KEY: "",
     AI_IMAGE_MODEL: "",
+    ADMIN_PATH: adminPath,
+    ASSIST_MAX: "80",
   };
   const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "-p", String(port)], {
     cwd: process.cwd(),
@@ -62,7 +65,7 @@ async function waitReady(readLog) {
   const deadline = Date.now() + 90000;
   while (Date.now() < deadline) {
     try {
-      const response = await fetch(`${base}/admin`);
+      const response = await fetch(`${base}/${adminPath}`);
       if (response.ok && /Ready|compiled|Design assistant|Admin/.test(readLog() + (await response.text()))) return;
     } catch {
       // Server still booting.
@@ -164,6 +167,46 @@ async function main() {
     assert(typeof hebrewBody.editorPath === "string" && hebrewBody.editorPath.startsWith("/editor/"), "guide returns a shareable editor link");
     const opened = await (await fetch(`${base}${hebrewBody.editorPath}`)).text();
     assert(opened.includes("כהן"), "the shared editor link contains the family name");
+    const brooklyn = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "שלום זכר למשפחת כהן, 48 Humboldt Street, Brooklyn" }),
+    })).json();
+    assert(brooklyn.patch?.values?.address === "48 Humboldt Street, Brooklyn", `full address, got ${brooklyn.patch?.values?.address}`);
+    assert(brooklyn.patch?.values?.place !== "Brooklyn", "the city stays in the address");
+    for (const parents of ["חיים און פייגא", "חיים & פייגא", "חיים/פייגא", "חיים, פייגא"]) {
+      const split = await (await fetch(`${base}/api/guide`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "shalom zachor", answers: { parents, category: "shalom-zachor" } }),
+      })).json();
+      assert(split.patch?.values?.father === "חיים" && split.patch?.values?.mother === "פייגא", `parents split for ${parents}, got ${JSON.stringify(split.patch?.values)}`);
+    }
+    const familyCard = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "wedding card for the Friedman family" }),
+    })).json();
+    assert(familyCard.patch?.values?.family === "Friedman", "family name is filled");
+    assert(!familyCard.patch?.values?.chosson, "the family name is not copied onto the chosson");
+    const cardText = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "Put a short message under the names: מזל טוב" }),
+    })).json();
+    assert(cardText.refused !== true, "a card line that says message is not an admin request");
+    const hebrewEdit = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "שנה את שם המשפחה להורוביץ" }),
+    })).json();
+    assert(hebrewEdit.refused !== true && hebrewEdit.patch?.values?.family === "הורוביץ", `Hebrew family edit, got ${JSON.stringify(hebrewEdit.patch)}`);
+    const yiddishEdit = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "טויש דעם משפחה נאמען צו הורוויץ" }),
+    })).json();
+    assert(yiddishEdit.patch?.values?.family === "הורוויץ", "Yiddish instructions change the family name");
     const yiddishGuide = await (await fetch(`${base}/api/guide`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -232,8 +275,9 @@ async function main() {
     assert(assistBody.refused === true && assistBody.patch == null, "admin-style requests are refused");
     assert(!JSON.stringify(assistBody).includes("rifka@example.com"), "the card helper must not return customer messages");
     assert(readFileSync(path.join(dataDir, "messages.json"), "utf8").includes("rifka@example.com"), "customer messages stay on disk");
-    const adminPage = await fetch(`${base}/admin`);
-    assert(/noindex/i.test(adminPage.headers.get("x-robots-tag") || ""), "admin pages send noindex");
+    assert((await fetch(`${base}/admin`, { headers: { "x-admin-desk": "1" } })).status === 404, "a client header cannot open the admin desk");
+    const adminPage = await fetch(`${base}/${adminPath}`);
+    assert(adminPage.status === 200 && /noindex/i.test(adminPage.headers.get("x-robots-tag") || ""), "the secret path opens the desk");
     const cookie = await login();
     const noKey = await post(cookie, { action: "chat", message: "add a Chanukah design in gold" });
     assert(noKey.payload.error && /AI_API_KEY/.test(noKey.payload.error), `expected a missing-key message, got ${JSON.stringify(noKey.payload.error)}`);
@@ -249,6 +293,15 @@ async function main() {
   server = start(true);
   try {
     await waitReady(server.readLog);
+    const translit = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "שלום זכר למשפחת הורוביץ האבא חיים פרשת מקץ" }),
+    })).json();
+    const translitBlob = JSON.stringify(translit);
+    assert(!translitBlob.includes("Horowitz") && !translitBlob.includes("Parshat") && !translitBlob.includes("Maariv"), `guide kept a transliteration: ${translitBlob.slice(0, 400)}`);
+    assert(translit.reask === true, "Latin stand-ins are asked again in Hebrew letters");
+    assert(translit.patch?.values?.family === "הורוביץ", "the Hebrew family name is kept");
     const gold = await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -328,33 +381,48 @@ async function main() {
     const afterUndo = await (await fetch(`${base}/c/wedding`)).text();
     assert(afterUndo.includes("Ivory Rule"), "undo puts the builtin card back");
 
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      const response = await fetch(`${base}/api/admin/login`, {
+    async function wrongLogin(headers) {
+      return fetch(`${base}/api/admin/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-forwarded-for": "198.51.100.20" },
+        headers: { "Content-Type": "application/json", ...headers },
         body: JSON.stringify({ password: "wrong-password" }),
       });
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const response = await wrongLogin({ "x-real-ip": `104.28.1.${i + 1}`, "cf-connecting-ip": "203.0.113.99" });
+      assert(response.status === 401, "an unpublished peer must not trust CF-Connecting-IP");
+    }
+    const spoofed = await wrongLogin({ "x-real-ip": "203.0.113.99" });
+    assert(spoofed.status === 401, "a spoofed CF-Connecting-IP did not collect failures");
+    const reset = await fetch(`${base}/api/admin/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-real-ip": "198.51.100.8" },
+      body: JSON.stringify({ password }),
+    });
+    assert(reset.ok, `a real sign-in clears the shared failure count, got ${reset.status}`);
+    for (let i = 0; i < 8; i += 1) {
+      const response = await wrongLogin({ "x-real-ip": `104.16.${i}.1`, "cf-connecting-ip": "203.0.113.44" });
+      assert(response.status === 401, `Cloudflare visitor failure ${i + 1} should be 401`);
+    }
+    const cfLocked = await wrongLogin({ "x-real-ip": "104.24.8.8", "cf-connecting-ip": "203.0.113.44" });
+    assert(cfLocked.status === 429, "rotating Cloudflare edges still lock one visitor");
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const response = await wrongLogin({ "x-forwarded-for": "198.51.100.20" });
       assert(response.status === 401, `failed login ${attempt + 1} should be 401`);
     }
-    const lockedOut = await fetch(`${base}/api/admin/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-forwarded-for": "198.51.100.20" },
-      body: JSON.stringify({ password: "wrong-password" }),
-    });
+    const lockedOut = await wrongLogin({ "x-forwarded-for": "198.51.100.20" });
     assert(lockedOut.status === 429, `repeated login failures should lock, got ${lockedOut.status}`);
-    for (let n = 0; n < 40; n += 1) {
-      await fetch(`${base}/api/admin/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-real-ip": `203.0.113.${n}` },
-        body: JSON.stringify({ password: "still-wrong" }),
-      });
+    for (let n = 0; n < 4; n += 1) {
+      await wrongLogin({ "x-real-ip": `203.0.113.${n}` });
     }
     const globalLock = await fetch(`${base}/api/admin/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-real-ip": "198.51.100.77", "x-forwarded-for": "1.1.1.1" },
       body: JSON.stringify({ password }),
     });
-    assert(globalLock.status === 429, "a global cap locks login from a fresh address");
+    assert(globalLock.status === 429, "twenty failures lock every address");
+    const saved = JSON.parse(readFileSync(path.join(dataDir, "studio", "rate-limit.json"), "utf8"));
+    assert(saved.login?.["*"]?.lockedUntil > Date.now(), "the lockout is stored on the data volume");
 
     const { recordEdit, undoEdit, redoEdit } = await import("../lib/edit-history.ts");
     let stack = { past: [], present: { text: "" }, future: [], coalesceKey: null, coalesceAt: 0 };

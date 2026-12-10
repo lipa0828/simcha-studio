@@ -1,37 +1,118 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { navCategories } from "@/lib/categories";
 import { siteConfig } from "@/site.config";
 import { Logo } from "./Logo";
 
+const LEAVES: Record<string, string> = {
+  "shalom-zachor": "Shalom Zachor",
+  "vach-nacht": "Vach Nacht",
+  bris: "Bris",
+  "pidyon-haben": "Pidyon Haben",
+  tenoyim: "Tenoyim",
+  vort: "Vort",
+  lchaim: "L'chaim",
+};
+
+const TOP = [
+  { href: "/simchas", label: "Simchas" },
+  { href: "/occasions", label: "Occasions" },
+  { href: "/videos", label: "Videos" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/free", label: "Free Cards" },
+];
+
 export function Header() {
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
+  const pinned = useRef(false);
+  const closeTimer = useRef<number | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  function cancelClose() {
+    if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  }
+
+  function scheduleClose() {
+    if (pinned.current) return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setMenu(null), 160);
+  }
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMenu(null);
+      setSheet(false);
+      pinned.current = false;
+    }
+    function onPointer(event: PointerEvent) {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (headerRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest(".cat-menu")) return;
+      setMenu(null);
+      pinned.current = false;
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      cancelClose();
+    };
+  }, []);
+
+  function openMenu(slug: string, pin: boolean) {
+    cancelClose();
+    if (pin) pinned.current = true;
+    setMenu(slug);
+  }
+
+  function toggleMenu(slug: string) {
+    cancelClose();
+    setMenu((current) => {
+      if (current === slug && pinned.current) {
+        pinned.current = false;
+        return null;
+      }
+      pinned.current = true;
+      return slug;
+    });
+  }
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="topbar">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" onClick={() => setSheet(false)}>
           <Logo />
           <span>
             <strong>{siteConfig.name}</strong>
             <small>{siteConfig.nameHebrew}</small>
           </span>
         </Link>
-        <button className="menu-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={sheet}
+          aria-controls="site-menu"
+          onClick={() => setSheet((value) => !value)}
+        >
           Menu
         </button>
-        <nav className={open ? "top-nav is-open" : "top-nav"}>
-          <Link href="/simchas" onClick={() => setOpen(false)}>Simchas</Link>
-          <Link href="/occasions" onClick={() => setOpen(false)}>Occasions</Link>
-          <Link href="/videos" onClick={() => setOpen(false)}>Videos</Link>
-          <Link href="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
-          <Link href="/free" className="free-btn" onClick={() => setOpen(false)}>Free Cards</Link>
+        <nav className="top-nav" aria-label="Primary">
+          {TOP.map((item) => (
+            <Link key={item.href} href={item.href} className={item.href === "/free" ? "free-btn" : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
-      <div className="catbar">
+      <div className="catbar" role="navigation" aria-label="Simcha categories">
         {navCategories.map((category) => {
           const href = `/c/${category.slug}`;
           if (!category.children) {
@@ -42,48 +123,128 @@ export function Header() {
             );
           }
           return (
-            <div
+            <CategoryMenu
               key={category.slug}
-              className={menu === category.slug ? "cat-drop is-open" : "cat-drop"}
-              onMouseEnter={() => setMenu(category.slug)}
-              onMouseLeave={() => setMenu(null)}
-            >
-              <button
-                type="button"
-                className="cat-link"
-                aria-expanded={menu === category.slug}
-                onClick={() => setMenu((current) => (current === category.slug ? null : category.slug))}
-              >
-                {category.label}
-                <span aria-hidden="true">▾</span>
-              </button>
-              <div className="cat-menu">
-                <Link href={href} onClick={() => setMenu(null)}>All {category.label}</Link>
-                {category.children.map((child) => (
-                  <LeafLink key={child} slug={child} onPick={() => setMenu(null)} />
-                ))}
-              </div>
-            </div>
+              slug={category.slug}
+              label={category.label}
+              href={href}
+              childrenSlugs={category.children}
+              open={menu === category.slug}
+              onHover={() => openMenu(category.slug, false)}
+              onLeave={scheduleClose}
+              onToggle={() => toggleMenu(category.slug)}
+              onPick={() => {
+                pinned.current = false;
+                setMenu(null);
+                setSheet(false);
+              }}
+              onMenuEnter={cancelClose}
+            />
           );
         })}
       </div>
+      {sheet ? (
+        <div className="nav-sheet" onClick={() => setSheet(false)}>
+          <nav id="site-menu" className="nav-sheet-panel" aria-label="Mobile" onClick={(event) => event.stopPropagation()}>
+            {TOP.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setSheet(false)}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }
 
-function LeafLink({ slug, onPick }: { slug: string; onPick: () => void }) {
-  const labels: Record<string, string> = {
-    "shalom-zachor": "Shalom Zachor",
-    "vach-nacht": "Vach Nacht",
-    bris: "Bris",
-    "pidyon-haben": "Pidyon Haben",
-    tenoyim: "Tenoyim",
-    vort: "Vort",
-    lchaim: "L'chaim",
-  };
+function CategoryMenu({
+  slug,
+  label,
+  href,
+  childrenSlugs,
+  open,
+  onHover,
+  onLeave,
+  onToggle,
+  onPick,
+  onMenuEnter,
+}: {
+  slug: string;
+  label: string;
+  href: string;
+  childrenSlugs: string[];
+  open: boolean;
+  onHover: () => void;
+  onLeave: () => void;
+  onToggle: () => void;
+  onPick: () => void;
+  onMenuEnter: () => void;
+}) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const [box, setBox] = useState<{ top: number; left: number } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function place() {
+      const rect = buttonRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const width = 220;
+      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+      setBox({ top: rect.bottom + 8, left });
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
+
   return (
-    <Link href={`/c/${slug}`} onClick={onPick}>
-      {labels[slug] || slug}
-    </Link>
+    <div className={open ? "cat-drop is-open" : "cat-drop"} onPointerEnter={(event) => { if (event.pointerType === "mouse") onHover(); }} onPointerLeave={(event) => { if (event.pointerType === "mouse") onLeave(); }}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="cat-link"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls={menuId}
+        onClick={onToggle}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            onHover();
+            window.setTimeout(() => document.getElementById(menuId)?.querySelector("a")?.focus(), 0);
+          }
+        }}
+      >
+        {label}
+        <span aria-hidden="true">▾</span>
+      </button>
+      {open && box
+        ? createPortal(
+            <div
+              id={menuId}
+              className="cat-menu"
+              role="menu"
+              style={{ top: box.top, left: box.left }}
+              onPointerEnter={onMenuEnter}
+            >
+              <Link role="menuitem" href={href} onClick={onPick}>
+                All {label}
+              </Link>
+              {childrenSlugs.map((child) => (
+                <Link key={child} role="menuitem" href={`/c/${child}`} onClick={onPick}>
+                  {LEAVES[child] || child}
+                </Link>
+              ))}
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
   );
 }

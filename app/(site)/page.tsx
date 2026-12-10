@@ -45,6 +45,32 @@ export default function HomePage() {
         ) : null}
       </section>
 
+      <section className="bento" aria-label="Highlights">
+        <Link className="bento-card bento-make" href="/start">
+          <p className="eyebrow">Make my card with AI</p>
+          <h2>Tell us the simcha. We set the card.</h2>
+          <p>Names, parsha, address, and the wording, in one step.</p>
+        </Link>
+        <Link className="bento-card" href="/simchas">
+          <p className="eyebrow">Categories</p>
+          <h2>Every simcha</h2>
+          <p>From a shalom zachor to sheva brachos.</p>
+        </Link>
+        <Link className="bento-card" href="/videos">
+          <p className="eyebrow">Videos</p>
+          <h2>Status films</h2>
+          <p>A short vertical video with music matched to the occasion.</p>
+        </Link>
+        <div className="bento-card bento-wide">
+          <p className="eyebrow">How it works</p>
+          <div className="steps">
+            <article className="step"><span>01</span><h3>Pick a design</h3><p>Each card already has Hebrew wording for that simcha.</p></article>
+            <article className="step"><span>02</span><h3>Type your details</h3><p>Names, parsha, time, hall, and a street address in English.</p></article>
+            <article className="step"><span>03</span><h3>Download</h3><p>A high-resolution PNG for WhatsApp, and a letter-size PDF to print.</p></article>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="section-head">
           <div>
@@ -76,14 +102,6 @@ export default function HomePage() {
         <Gallery templates={featured} />
       </section>
 
-      <section className="section">
-        <h2>Three steps, then the printer</h2>
-        <div className="steps">
-          <article className="step"><span>01</span><h3>Pick a design</h3><p>Each card already has Hebrew wording for that simcha.</p></article>
-          <article className="step"><span>02</span><h3>Type your details</h3><p>Names, parsha, time, hall, and a street address in English.</p></article>
-          <article className="step"><span>03</span><h3>Download</h3><p>A high-resolution PNG for WhatsApp, and a letter-size PDF to print.</p></article>
-        </div>
-      </section>
     </div>
   );
 }

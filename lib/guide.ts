@@ -1,4 +1,4 @@
-import { assistantReady, aiMockEnabled, completeChat } from "./ai";
+import { assistantReady, completeChat } from "./ai";
 import type { CardPatch } from "./card-patch";
 import { plainText } from "./plain-text";
 import { isMusicChoice, isVideoStyle, type MusicChoice, type VideoStyleId } from "./video/catalog";
@@ -82,7 +82,7 @@ export function readGuideAnswers(text: string, current: GuideAnswers = {}): Guid
   const mother = afterLabel(text, ["האמא", "האשה", "די מאמע", "די מוטער", "mother"]);
   if (father) next.father = father;
   if (mother) next.mother = mother;
-  const street = text.match(/\d{1,6}\s+[A-Za-z0-9.'\- ]{2,80}/);
+  const street = text.match(/\d{1,6}\s+[A-Za-z0-9.'’-]+(?:\s+[A-Za-z0-9.'’-]+){0,8}(?:,\s*[A-Za-z][A-Za-z.'’-]*){0,3}/);
   if (street && !next.address) next.address = street[0].trim();
   return next;
 }
@@ -102,9 +102,9 @@ export function validateGuideExtraction(input: unknown): GuideAnswers {
   return out;
 }
 
-export async function extractGuideAnswers(text: string, current: GuideAnswers = {}): Promise<GuideAnswers> {
+export async function extractGuideAnswers(text: string, current: GuideAnswers = {}): Promise<{ answers: GuideAnswers; reask: boolean }> {
   const fallback = readGuideAnswers(text, current);
-  if (!assistantReady() || aiMockEnabled()) return fallback;
+  if (!assistantReady()) return { answers: fallback, reask: false };
   try {
     const raw = await completeChat([
       {
@@ -115,19 +115,62 @@ export async function extractGuideAnswers(text: string, current: GuideAnswers = 
           '{"category":"","names":"","father":"","mother":"","when":"","place":"","address":"","time":"","language":"","style":""}',
           `category must be one of: ${[...CATEGORY_SLUGS].join(", ")} or empty.`,
           "language must be hebrew, yiddish, english, or empty. style must be chassidish, modern, or empty.",
-          "names is the family name only. father and mother are separate. place is a hall or home. address is a street. Leave unknown fields empty.",
+          "names is the family name only. father and mother are separate. place is a hall or home. address is the full street including the city. Leave unknown fields empty.",
+          "Copy names, parsha, time, and place verbatim in the script the customer used. Never transliterate Hebrew or Yiddish into English.",
+          "Do not write Horowitz, Parshat, Maariv, or 'half an hour' if they wrote those words in Hebrew letters.",
+          "If the card language is Hebrew or Yiddish, names, father, mother, when, and time must be Hebrew letters. A street they typed in English may stay in English.",
         ].join("\n"),
       },
       { role: "user", content: text.slice(0, 400) },
     ]);
     const start = raw.indexOf("{");
     const end = raw.lastIndexOf("}");
-    if (start < 0 || end <= start) return fallback;
+    if (start < 0 || end <= start) return { answers: fallback, reask: false };
     const extracted = validateGuideExtraction(JSON.parse(raw.slice(start, end + 1)));
-    return { ...fallback, ...extracted };
+    return preferCustomerScript(text, extracted, fallback);
   } catch {
-    return fallback;
+    return { answers: fallback, reask: false };
   }
+}
+
+function latinWords(value: string): string[] {
+  return value.match(/[A-Za-z][A-Za-z'’-]+/g) || [];
+}
+
+function inventedLatin(value: string, source: string): boolean {
+  if (!/[A-Za-z]/.test(value)) return false;
+  const known = new Set(latinWords(source).map((word) => word.toLowerCase()));
+  return latinWords(value).some((word) => !known.has(word.toLowerCase()));
+}
+
+/** Hebrew and Yiddish cards keep the customer's letters. Invented English is dropped and asked again. */
+export function preferCustomerScript(source: string, extracted: GuideAnswers, fallback: GuideAnswers): { answers: GuideAnswers; reask: boolean } {
+  const hebrewSource = (source.match(/[\u0590-\u05FF]/g) || []).length >= 4;
+  let language = extracted.language || fallback.language;
+  if (hebrewSource && language !== "yiddish") language = fallback.language === "yiddish" ? "yiddish" : "hebrew";
+  if (!hebrewSource && (language === "hebrew" || language === "yiddish")) language = fallback.language;
+  if (language !== "hebrew" && language !== "yiddish") {
+    return { answers: { ...fallback, ...extracted, language }, reask: false };
+  }
+  const answers: GuideAnswers = { ...fallback, language };
+  let reask = false;
+  const scriptKeys = ["names", "father", "mother", "parents", "when", "time"] as const;
+  for (const key of [...scriptKeys, "place", "address"] as const) {
+    const value = extracted[key];
+    if (!value) continue;
+    if (inventedLatin(value, source)) {
+      if (!answers[key]) reask = true;
+      continue;
+    }
+    answers[key] = value;
+  }
+  for (const key of scriptKeys) {
+    if (answers[key] && /[A-Za-z]/.test(answers[key])) {
+      delete answers[key];
+      reask = true;
+    }
+  }
+  return { answers, reask };
 }
 
 export function pickDesign(designs: GuideDesign[], answers: GuideAnswers, lockedId?: string): GuideDesign | null {
@@ -147,7 +190,7 @@ function score(design: GuideDesign, answers: GuideAnswers): number {
 
 export function splitParents(text: string): { father?: string; mother?: string } {
   const parts = text
-    .split(/\s+(?:and|&)\s+|[,/]|\s+ו\s+/i)
+    .split(/\s*(?:,|&|\/)\s*|\s+(?:and|און|אנד)\s+|\s+ו(?=\S)/i)
     .map((part) => part.trim())
     .filter(Boolean);
   if (parts.length >= 2) return { father: parts[0].slice(0, 80), mother: parts[1].slice(0, 80) };
@@ -156,19 +199,20 @@ export function splitParents(text: string): { father?: string; mother?: string }
 }
 
 export function splitPlace(text: string): { place?: string; address?: string } {
-  const parts = text
+  const bits = text
     .split(/[,|\n]/)
     .map((part) => part.trim())
     .filter(Boolean);
   const looksStreet = (value: string) => /\d/.test(value) || /\b(?:street|st|ave|avenue|road|rd|blvd|drive|lane)\b/i.test(value);
-  if (parts.length >= 2) {
-    const address = parts.find(looksStreet);
-    const place = parts.find((part) => part !== address);
-    return { place: place?.slice(0, 80), address: address?.slice(0, 120) };
+  if (!bits.length) return {};
+  const streetAt = bits.findIndex(looksStreet);
+  if (streetAt === -1) {
+    if (looksStreet(text)) return { address: text.trim().slice(0, 160) };
+    return { place: text.trim().slice(0, 80) };
   }
-  if (!text.trim()) return {};
-  if (looksStreet(text)) return { address: text.trim().slice(0, 120) };
-  return { place: text.trim().slice(0, 80) };
+  const place = bits.slice(0, streetAt).join(", ").slice(0, 80);
+  const address = bits.slice(streetAt).join(", ").slice(0, 160);
+  return { place: place || undefined, address };
 }
 
 export function guideValues(fields: string[], answers: GuideAnswers): Record<string, string> {
@@ -184,7 +228,6 @@ export function guideValues(fields: string[], answers: GuideAnswers): Record<str
   if (fields.includes("father") && father) values.father = father;
   if (fields.includes("mother") && mother) values.mother = mother;
   if (fields.includes("child") && names && !["wedding", "sheva-brachos", "tenoyim", "vort", "lchaim"].includes(answers.category || "")) values.child = names;
-  if (fields.includes("chosson") && names) values.chosson = names;
   if (fields.includes("parsha") && when) values.parsha = when;
   if (fields.includes("hebrewDate") && when) values.hebrewDate = when;
   if (fields.includes("address") && located.address) values.address = located.address;
