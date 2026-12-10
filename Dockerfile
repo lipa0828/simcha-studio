@@ -16,8 +16,11 @@ RUN npm run build
 
 FROM node:20-bookworm-slim AS runner
 
+# Chromium renders PNG, PDF, and the frames for a status video.
+# ffmpeg encodes those frames to H.264/AAC MP4.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
+    ffmpeg \
     ca-certificates \
     fonts-liberation \
   && rm -rf /var/lib/apt/lists/*

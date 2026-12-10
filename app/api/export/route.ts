@@ -1,39 +1,12 @@
 import { NextResponse } from "next/server";
 import { getBrowser, resetBrowser } from "@/lib/browser";
+import { cleanCardState } from "@/lib/card-request";
 import { deleteJob, writeJob } from "@/lib/jobs";
 import { getTemplate } from "@/lib/templates";
-import type { CardState, Nusach, Overrides } from "@/lib/types";
+import type { CardState } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function cleanValues(input: unknown): Record<string, string> {
-  if (!input || typeof input !== "object") return {};
-  const values: Record<string, string> = {};
-  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
-    if (!/^[a-zA-Z0-9]{1,40}$/.test(key)) continue;
-    if (typeof value !== "string") continue;
-    values[key] = value.slice(0, 240);
-  }
-  return values;
-}
-
-function cleanOverrides(input: unknown): Overrides {
-  if (!input || typeof input !== "object") return {};
-  const overrides: Overrides = {};
-  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
-    if (!/^[a-zA-Z0-9-]{1,40}$/.test(key) || !value || typeof value !== "object") continue;
-    const source = value as Record<string, unknown>;
-    const next: Overrides[string] = {};
-    if (typeof source.text === "string") next.text = source.text.slice(0, 800);
-    if (typeof source.font === "string") next.font = source.font.slice(0, 80);
-    if (typeof source.color === "string" && /^#[0-9a-fA-F]{6}$/.test(source.color)) next.color = source.color;
-    if (typeof source.size === "number" && source.size >= 1 && source.size <= 16) next.size = source.size;
-    if (typeof source.dy === "number" && source.dy >= -40 && source.dy <= 40) next.dy = source.dy;
-    if (Object.keys(next).length) overrides[key] = next;
-  }
-  return overrides;
-}
 
 export async function POST(request: Request) {
   let jobId = "";
@@ -50,16 +23,7 @@ export async function POST(request: Request) {
     const template = getTemplate(String(body.templateId || ""));
     if (!template) return NextResponse.json({ error: "Unknown design." }, { status: 404 });
     const format = body.format === "pdf" ? "pdf" : "png";
-    const nusach: Nusach = body.nusach === "ashkenaz" || body.nusach === "short" ? body.nusach : "chassidish";
-    const scale = Math.min(1.6, Math.max(0.7, Number(body.scale) || 1));
-    const globalColor = typeof body.globalColor === "string" && /^#[0-9a-fA-F]{6}$/.test(body.globalColor) ? body.globalColor : null;
-    const state: CardState = {
-      values: cleanValues(body.values),
-      nusach,
-      scale,
-      globalColor,
-      overrides: cleanOverrides(body.overrides),
-    };
+    const state: CardState = cleanCardState(body);
     jobId = writeJob({ templateId: template.id, state });
     const port = process.env.PORT || "3000";
     const url = `http://127.0.0.1:${port}/render/${jobId}${format === "pdf" ? "?paper=letter" : ""}`;

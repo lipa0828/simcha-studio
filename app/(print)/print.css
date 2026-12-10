@@ -12,3 +12,46 @@
 }
 .paper-card { height: 10.15in; width: calc(10.15in * 0.75); }
 @page { size: 8.5in 11in; margin: 0; }
+
+html:has(.video-stage),
+body:has(.video-stage) { margin: 0; overflow: hidden; background: transparent; }
+.print-root:has(.video-stage) { width: 1080px; height: 1920px; overflow: hidden; }
+.video-stage {
+  width: 1080px;
+  height: 1920px;
+  position: relative;
+  overflow: hidden;
+  background: #120f0c;
+}
+.video-plate { position: absolute; inset: 0; overflow: hidden; }
+.video-plate img {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.15) brightness(0.58);
+}
+.video-plate.tone-light img { filter: blur(26px) saturate(1.05) brightness(1.02); }
+.video-plate-fill {
+  position: absolute;
+  inset: -12%;
+  filter: blur(22px) saturate(1.08);
+}
+.video-plate.tone-light .video-plate-fill { filter: blur(18px) saturate(1.02) brightness(1.04); }
+.video-plate-shade { position: absolute; inset: 0; }
+.video-plate.tone-dark .video-plate-shade {
+  background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.55) 78%);
+}
+.video-plate.tone-light .video-plate-shade {
+  background: radial-gradient(ellipse at 50% 46%, rgba(255, 250, 242, 0.08), rgba(70, 48, 28, 0.28) 80%);
+}
+.video-card-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 900px;
+  transform: translate(-50%, -52%);
+}
+.video-card-slot .card { box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38); }

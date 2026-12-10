@@ -1,6 +1,6 @@
 # Simcha Studio
 
-Print-ready simcha cards for the Orthodox and Chassidish community. Pick a design, type the names in Hebrew, and download a high-resolution PNG and a letter-size PDF. No account.
+Print-ready simcha cards for the Orthodox and Chassidish community. Pick a design, type the names in Hebrew, and download a high-resolution PNG, a letter-size PDF, or a vertical video for WhatsApp status. No account.
 
 The product name lives in one file: [`site.config.ts`](site.config.ts).
 
@@ -15,13 +15,15 @@ npm run dev
 
 Open http://localhost:3000.
 
-PNG and PDF export uses headless Chrome. The app looks for, in order:
+PNG, PDF, and video frames use headless Chrome. The app looks for, in order:
 
 - `PUPPETEER_EXECUTABLE_PATH`
 - `/usr/bin/chromium`
 - `/usr/local/bin/google-chrome`
 
-On macOS, set `PUPPETEER_EXECUTABLE_PATH` to your Chrome binary.
+On macOS, set `PUPPETEER_EXECUTABLE_PATH` to your Chrome binary. Status videos also need `ffmpeg` and `ffprobe` on your PATH (`FFMPEG_PATH` / `FFPROBE_PATH` override that). The Docker image installs both.
+
+`npm run music` regenerates the three original tracks in `public/music`. See `public/music/LICENSE.md`.
 
 ```bash
 npm run typecheck
@@ -36,7 +38,7 @@ npm start
 1. Choose a simcha in the second header row.
 2. Open a design. Load the sample if you want a starting point, then replace the names, parsha, time, hall, and street address.
 3. Switch nusach (Chassidish, Ashkenaz, Short), change size and color, and nudge any line up or down.
-4. Download PNG or PDF.
+4. Download PNG, PDF, or a video for WhatsApp status. The video is a vertical MP4 of this card. Pick Reveal, Glow, or Sparkle, then Simcha, Niggun, Hora, no music, or your own audio file. Preview a track before you render.
 
 Hebrew is set right to left. A line that starts with English, such as a street address, stays left to right.
 
@@ -48,7 +50,7 @@ Contact messages are stored in `data/messages.json` and listed on the admin page
 
 ## Deploy on Railway
 
-The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dockerfile, not Nixpacks, so Chromium is installed for export.
+The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dockerfile, not Nixpacks, so Chromium and ffmpeg are installed. Chromium renders PNG, PDF, and video frames. ffmpeg encodes the status MP4 (H.264 + AAC).
 
 1. Create a Railway project from this repository.
 2. Confirm the builder is Dockerfile.
@@ -56,6 +58,7 @@ The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dock
 4. Optional: set `NEXT_PUBLIC_SITE_URL` to the public URL.
 5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages and uploaded templates survive deploys.
 6. Generate a domain. The server listens on `0.0.0.0` and Railway's `PORT`.
+7. Give the service at least 1 GB of RAM. A status video keeps one Chromium page and one ffmpeg encode at a time. No new environment variable is required. ffmpeg is on the image PATH. Video files are written under the container temp directory and removed after they expire. They do not need the data volume.
 
 `PUPPETEER_EXECUTABLE_PATH` is set to `/usr/bin/chromium` in the image.
 
@@ -76,7 +79,8 @@ Background photographs are original generated stills. Formal cards are CSS panel
 ## Limitations
 
 - Downloads are free. There is no checkout.
-- Video invitations are a request through the contact form. The Videos page shows motion studies, not a rendered MP4.
+- Status videos are about 13–18 seconds, 1080×1920, H.264 + AAC, aimed at WhatsApp status (under 30 seconds). They are a moving version of the card, not a full invitation film. One render runs at a time.
+- The bundled tracks (`public/music`) are original synthesized pieces released under CC0. Customers can also upload their own audio. Do not swap in copyrighted recordings.
 - Wording presets are Hebrew. Any line can be replaced with Yiddish; there is no separate Yiddish nusach.
 - Very long custom lines can crowd the card. Reduce that line's size or move it.
 - Admin uploads and contact messages live on the server disk. Without a Railway volume they disappear on the next deploy.

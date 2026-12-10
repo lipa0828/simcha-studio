@@ -30,6 +30,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
         <div
           key={block.id}
           className={selectedId === block.id ? "card-line is-selected" : "card-line"}
+          data-line-id={block.id}
           style={{
             top: `${block.y}%`,
             width: `${block.width}%`,
