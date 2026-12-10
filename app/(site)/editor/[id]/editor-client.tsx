@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CardView } from "@/components/CardView";
+import { StatusVideoPanel } from "@/components/StatusVideoPanel";
 import { categoryLabel } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
+import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
 import type { BlockOverride, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
 export function EditorClient({ template }: { template: Template }) {
@@ -16,8 +18,21 @@ export function EditorClient({ template }: { template: Template }) {
   const [globalColor, setGlobalColor] = useState<string | null>(null);
   const [overrides, setOverrides] = useState<Overrides>({});
   const [selected, setSelected] = useState("title");
-  const [busy, setBusy] = useState<"png" | "pdf" | null>(null);
+  const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
+  const [videoStyle, setVideoStyle] = useState<VideoStyleId>("reveal");
+  const [music, setMusic] = useState<MusicChoice>("simcha");
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoPhase, setVideoPhase] = useState("");
+  const cancelRef = useRef(false);
+
+  useEffect(() => {
+    cancelRef.current = false;
+    return () => {
+      cancelRef.current = true;
+    };
+  }, []);
 
   const state: CardState = useMemo(
     () => ({ values, nusach, scale, globalColor, overrides }),
@@ -83,6 +98,64 @@ export function EditorClient({ template }: { template: Template }) {
     }
   }
 
+  async function downloadVideo() {
+    if (music === "upload" && !audioFile) {
+      setError("Choose an audio file, or pick one of the studio tracks.");
+      return;
+    }
+    setBusy("video");
+    setError("");
+    setVideoProgress(0.02);
+    setVideoPhase("Opening the card…");
+    try {
+      const form = new FormData();
+      form.set("templateId", template.id);
+      form.set("style", videoStyle);
+      form.set("music", music);
+      form.set("state", JSON.stringify(state));
+      if (music === "upload" && audioFile) form.set("audio", audioFile);
+      const response = await fetch("/api/video", { method: "POST", body: form });
+      const payload = (await response.json().catch(() => null)) as { id?: string; error?: string } | null;
+      if (!response.ok || !payload?.id) throw new Error(payload?.error || "The video could not be started.");
+      const started = Date.now();
+      let ready = false;
+      while (Date.now() - started < 130000) {
+        if (cancelRef.current) return;
+        await new Promise((resolve) => setTimeout(resolve, 450));
+        const statusRes = await fetch(`/api/video/${payload.id}`, { cache: "no-store" });
+        const status = (await statusRes.json().catch(() => null)) as { status?: string; progress?: number; phase?: string; error?: string } | null;
+        if (!statusRes.ok || !status) throw new Error(status?.error || "The video status could not be read.");
+        if (typeof status.progress === "number") setVideoProgress(status.progress);
+        if (status.phase) setVideoPhase(status.phase);
+        if (status.status === "error") throw new Error(status.error || "The video could not be rendered.");
+        if (status.status === "done") {
+          ready = true;
+          break;
+        }
+      }
+      if (!ready) throw new Error("The video took too long. Try again.");
+      const fileRes = await fetch(`/api/video/${payload.id}/file`, { cache: "no-store" });
+      if (!fileRes.ok) throw new Error("The video file was not ready.");
+      const blob = await fileRes.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${template.id}-status.mp4`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setVideoProgress(1);
+      setVideoPhase("Ready");
+    } catch (err) {
+      setVideoProgress(0);
+      setVideoPhase("");
+      setError(err instanceof Error ? err.message : "The video could not be rendered.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <div className="editor-shell">
       <div className="editor-toolbar">
@@ -94,13 +167,26 @@ export function EditorClient({ template }: { template: Template }) {
           </p>
           <h1>{template.name}</h1>
         </div>
-        <div className="download-bar">
-          <button type="button" disabled={busy !== null} onClick={() => download("png")}>
-            {busy === "png" ? "Preparing PNG…" : "Download PNG"}
-          </button>
-          <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>
-            {busy === "pdf" ? "Preparing PDF…" : "Download PDF"}
-          </button>
+        <div className="download-stack">
+          <div className="download-bar">
+            <button type="button" disabled={busy !== null} onClick={() => download("png")}>
+              {busy === "png" ? "Preparing PNG…" : "Download PNG"}
+            </button>
+            <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>
+              {busy === "pdf" ? "Preparing PDF…" : "Download PDF"}
+            </button>
+            <button type="button" className="video-download" disabled={busy !== null} onClick={() => void downloadVideo()}>
+              {busy === "video" ? "Making video…" : "Download video for status"}
+            </button>
+          </div>
+          {videoProgress > 0 ? (
+            <div className="video-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(videoProgress * 100)} aria-label="Video progress">
+              <div className="video-progress-track">
+                <span style={{ width: `${Math.round(videoProgress * 100)}%` }} />
+              </div>
+              {videoPhase ? <em>{videoPhase}</em> : null}
+            </div>
+          ) : null}
         </div>
       </div>
       {error ? <p className="error-note">{error}</p> : null}
@@ -116,6 +202,15 @@ export function EditorClient({ template }: { template: Template }) {
             </select>
           </label>
           <p className="form-note">Chassidish keeps the fuller invitation. Ashkenaz is plainer. Short keeps the title, the time, and the place. You can rewrite any line, including in Yiddish.</p>
+
+          <StatusVideoPanel
+            styleId={videoStyle}
+            onStyle={setVideoStyle}
+            music={music}
+            onMusic={setMusic}
+            file={audioFile}
+            onFile={setAudioFile}
+          />
 
           <div className="field-grid">
             {template.fields.map((key) => {

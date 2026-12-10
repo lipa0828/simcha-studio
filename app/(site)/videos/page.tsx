@@ -26,12 +26,15 @@ export default function VideosPage() {
           ))}
         </div>
         <div className="video-copy">
-          <h2>A moving card for the family chat</h2>
+          <h2>A moving card for WhatsApp status</h2>
           <p>
-            These studies are original stills from the studio, gently in motion. A downloadable video invitation — your wording, your design, a short loop — can be requested and we will follow up.
+            Open a design, fill in the names, and download a vertical video of that card. Choose a reveal, a glow, or a sparkle, then a short original track, silence, or your own audio.
           </p>
           <p>
-            <Link className="btn solid" href="/contact?topic=video">Request a video</Link>
+            <Link className="btn solid" href="/editor/sz-midnight">Make a status video</Link>
+          </p>
+          <p>
+            For a longer film, <Link href="/contact?topic=video">send a note</Link> and the studio will follow up.
           </p>
         </div>
       </div>
