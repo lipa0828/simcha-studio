@@ -114,6 +114,9 @@ const copy = {
     designsTitle: "Designs families keep",
     designsLede: "Moody photographs, double rules, parchment, and florals. All original.",
     seeFree: "See free cards",
+    allStyles: "All",
+    shelfEmpty: "Designs for this shelf are on the way.",
+    openDesign: "Click one to type your own wording.",
   },
   yi: {
     menu: "מעניו",
@@ -228,6 +231,9 @@ const copy = {
     designsTitle: "דיזיינס וואס מען האלט",
     designsLede: "בילדער, גאלדענע ליניעס, קלף און בלומען. אלץ אייגן.",
     seeFree: "פרייע קארטלעך",
+    allStyles: "אלע",
+    shelfEmpty: "די דיזיינס פאר דער פאליצע קומען בקרוב.",
+    openDesign: "קליקט איינס און שרייבט אייערע ווערטער.",
   },
 } as const;
 

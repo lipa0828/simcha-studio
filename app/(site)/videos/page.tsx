@@ -15,9 +15,9 @@ export function generateMetadata(): Metadata {
 }
 
 const clips = [
-  { src: "/art/sz-beer.jpg", label: "Shalom zachor, slow" },
-  { src: "/art/wedding-chuppah.jpg", label: "Chuppah at dusk" },
-  { src: "/art/chanukah-menorah.jpg", label: "Nine flames" },
+  { src: "/art/sz-beer.jpg", label: "Shalom zachor, slow", yi: "שלום זכר, פאמעלאך" },
+  { src: "/art/wedding-chuppah.jpg", label: "Chuppah at dusk", yi: "א חופה ביי פארנאכט" },
+  { src: "/art/chanukah-menorah.jpg", label: "Nine flames", yi: "ניין פלאמען" },
 ];
 
 export default async function VideosPage() {
@@ -33,7 +33,7 @@ export default async function VideosPage() {
           {clips.map((clip) => (
             <div key={clip.src} className="motion-card">
               <img src={clip.src} alt="" />
-              <span>{clip.label}</span>
+              <span>{locale === "yi" ? clip.yi : clip.label}</span>
             </div>
           ))}
         </div>

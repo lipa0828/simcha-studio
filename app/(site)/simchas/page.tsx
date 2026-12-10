@@ -35,7 +35,7 @@ export default async function SimchasPage() {
             <Link key={category.slug} href={`/c/${category.slug}`}>
               <span>
                 <small>{category.hebrew}</small>
-                <strong>{category.label}</strong>
+                <strong>{locale === "yi" ? category.labelYi : category.label}</strong>
               </span>
               <em>{count} {t(locale, "designsCount")}</em>
             </Link>

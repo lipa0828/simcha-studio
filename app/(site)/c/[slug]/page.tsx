@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
-import { categoryLabel, getCategory } from "@/lib/categories";
+import { categoryBlurb, categoryLabel, getCategory } from "@/lib/categories";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { templatesForSlug } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
@@ -34,25 +36,28 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
+  const locale = await getLocale();
   const category = getCategory(slug);
   if (!category) notFound();
   const templates = templatesForSlug(slug);
+  const label = categoryLabel(slug, locale);
+  const blurb = categoryBlurb(slug, locale);
 
   return (
     <div className="wrap">
       <div className="page-title">
         <p className="crumb">
-          <Link href="/simchas">Simchas</Link>
-          {category.children ? null : <> · {categoryLabel(parentOf(slug))}</>}
+          <Link href="/simchas">{t(locale, "simchas")}</Link>
+          {category.children ? null : <> · {categoryLabel(parentOf(slug), locale)}</>}
         </p>
         <p className="eyebrow">{category.hebrew}</p>
-        <h1>{category.label}</h1>
-        <p className="lede">{category.blurb} {templates.length} designs. Click one to type your own wording.</p>
+        <h1>{label}</h1>
+        <p className="lede">{blurb} {templates.length} {t(locale, "designsCount")}. {t(locale, "openDesign")}</p>
       </div>
       {category.children ? (
         <div className="filter-row">
           {category.children.map((child) => (
-            <Link key={child} className="chip" href={`/c/${child}`}>{categoryLabel(child)}</Link>
+            <Link key={child} className="chip" href={`/c/${child}`}>{categoryLabel(child, locale)}</Link>
           ))}
         </div>
       ) : null}

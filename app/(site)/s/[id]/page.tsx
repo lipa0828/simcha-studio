@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CardView } from "@/components/CardView";
 import { LiveActions } from "@/components/LiveActions";
+import { designName } from "@/lib/categories";
+import { getLocale } from "@/lib/locale";
 import { getLivePage, ownerMatches, rsvpAllowed } from "@/lib/live-pages";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { getTemplate } from "@/lib/templates";
@@ -26,7 +28,9 @@ export default async function LiveSimchaPage({ params, searchParams }: { params:
   if (!page) notFound();
   const template = getTemplate(page.templateId);
   if (!template) notFound();
+  const locale = await getLocale();
   const owner = ownerMatches(page, key);
+  const title = designName(template.name, locale);
   const maps = encodeURIComponent(page.address);
   const wishes = page.wishes.filter((wish) => owner || !wish.hidden);
   return (
@@ -35,8 +39,8 @@ export default async function LiveSimchaPage({ params, searchParams }: { params:
         <CardView template={template} state={page.state} />
       </div>
       <div>
-        <p className="eyebrow">{template.name}</p>
-        <h1>{page.when || template.name}</h1>
+        <p className="eyebrow">{title}</p>
+        <h1>{page.when || title}</h1>
         {page.time ? <p className="lede">{page.time}</p> : null}
         {page.address ? (
           <p>

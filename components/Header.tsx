@@ -3,20 +3,10 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { navCategories } from "@/lib/categories";
+import { categoryLabel, navCategories } from "@/lib/categories";
 import { siteConfig } from "@/site.config";
 import { useLocale } from "./LocaleProvider";
 import { Logo } from "./Logo";
-
-const LEAVES: Record<string, string> = {
-  "shalom-zachor": "Shalom Zachor",
-  "vach-nacht": "Vach Nacht",
-  bris: "Bris",
-  "pidyon-haben": "Pidyon Haben",
-  tenoyim: "Tenoyim",
-  vort: "Vort",
-  lchaim: "L'chaim",
-};
 
 const TOP: { href: string; key: "simchas" | "occasions" | "videos" | "contact" | "free" }[] = [
   { href: "/simchas", key: "simchas" },
@@ -121,10 +111,11 @@ export function Header() {
       <div className="catbar" role="navigation" aria-label="Simcha categories">
         {navCategories.map((category) => {
           const href = `/c/${category.slug}`;
+          const label = locale === "yi" ? category.labelYi : category.label;
           if (!category.children) {
             return (
               <Link key={category.slug} href={href} className="cat-link">
-                {category.label}
+                {label}
               </Link>
             );
           }
@@ -132,7 +123,8 @@ export function Header() {
             <CategoryMenu
               key={category.slug}
               slug={category.slug}
-              label={category.label}
+              label={label}
+              locale={locale}
               href={href}
               childrenSlugs={category.children}
               open={menu === category.slug}
@@ -167,6 +159,7 @@ export function Header() {
 function CategoryMenu({
   slug,
   label,
+  locale,
   href,
   childrenSlugs,
   open,
@@ -178,6 +171,7 @@ function CategoryMenu({
 }: {
   slug: string;
   label: string;
+  locale: "en" | "yi";
   href: string;
   childrenSlugs: string[];
   open: boolean;
@@ -240,11 +234,11 @@ function CategoryMenu({
               onPointerEnter={onMenuEnter}
             >
               <Link role="menuitem" href={href} onClick={onPick}>
-                All {label}
+                {locale === "yi" ? `אלע ${label}` : `All ${label}`}
               </Link>
               {childrenSlugs.map((child) => (
                 <Link key={child} role="menuitem" href={`/c/${child}`} onClick={onPick}>
-                  {LEAVES[child] || child}
+                  {categoryLabel(child, locale)}
                 </Link>
               ))}
             </div>,

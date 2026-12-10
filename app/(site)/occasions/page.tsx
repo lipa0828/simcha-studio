@@ -31,8 +31,8 @@ export default async function OccasionsPage() {
         <section key={category.slug} className="group">
           <div className="section-head">
             <div>
-              <h2>{category.label}</h2>
-              <p>{category.hebrew} · {category.blurb}</p>
+              <h2>{locale === "yi" ? category.labelYi : category.label}</h2>
+              <p>{category.hebrew} · {locale === "yi" ? category.blurbYi : category.blurb}</p>
             </div>
             <Link href={`/c/${category.slug}`}>{t(locale, "openShelf")}</Link>
           </div>

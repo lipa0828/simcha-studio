@@ -88,9 +88,9 @@ export default async function HomePage() {
             <Link key={category.slug} href={`/c/${category.slug}`}>
               <span>
                 <small>{category.hebrew}</small>
-                <strong>{category.label}</strong>
+                <strong>{locale === "yi" ? category.labelYi : category.label}</strong>
               </span>
-              <p>{category.blurb}</p>
+              <p>{locale === "yi" ? category.blurbYi : category.blurb}</p>
             </Link>
           ))}
         </div>

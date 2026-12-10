@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GuideFlow } from "@/components/GuideFlow";
 import { leafCategories, occasionCategories } from "@/lib/categories";
+import { getLocale } from "@/lib/locale";
 import { pageMetadata } from "@/lib/seo";
 import { getAllTemplates } from "@/lib/templates";
 
@@ -15,6 +16,7 @@ export function generateMetadata(): Metadata {
 
 export default async function StartPage({ searchParams }: { searchParams: Promise<{ design?: string }> }) {
   const { design } = await searchParams;
+  const locale = await getLocale();
   const templates = getAllTemplates();
   const designs = templates.map((template) => ({
     id: template.id,
@@ -25,7 +27,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
   }));
   const choices = [...leafCategories, ...occasionCategories].map((category) => ({
     slug: category.slug,
-    label: category.label,
+    label: locale === "yi" ? category.labelYi : category.label,
     hebrew: category.hebrew,
   }));
   return (

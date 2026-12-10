@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CardView } from "@/components/CardView";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { useLocale } from "@/components/LocaleProvider";
+import { designName } from "@/lib/categories";
 import { encodeCardLink } from "@/lib/card-link";
 import { StatusPhone } from "@/components/StatusPhone";
 import { ChangeAsk } from "@/components/ChangeAsk";
@@ -26,7 +27,7 @@ export function GuideFlow({
   templates: Template[];
   initialDesign?: string;
 }) {
-  const { text } = useLocale();
+  const { locale, text } = useLocale();
   const router = useRouter();
   const locked = designs.find((design) => design.id === initialDesign);
   const [answers, setAnswers] = useState<GuideAnswers>({ language: "hebrew", style: "chassidish", category: locked?.category });
@@ -202,7 +203,7 @@ export function GuideFlow({
             return (
               <button key={design.id} type="button" className={chosen === design.id ? "example is-on" : "example"} onClick={() => { setChosen(design.id); setFile(null); }}>
                 <CardView template={template} state={state} />
-                <strong>{template.name}</strong>
+                <strong>{designName(template.name, locale)}</strong>
               </button>
             );
           })}

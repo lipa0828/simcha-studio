@@ -7,11 +7,12 @@ import { ChangeAsk } from "@/components/ChangeAsk";
 import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
+import { useLocale } from "@/components/LocaleProvider";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { StatusVideoPanel } from "@/components/StatusVideoPanel";
 import { matchSoundtrack } from "@/lib/video/match";
 import type { CardPatch } from "@/lib/card-patch";
-import { categoryLabel } from "@/lib/categories";
+import { categoryLabel, designName } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
@@ -21,6 +22,7 @@ import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
 export function EditorClient({ template, initial }: { template: Template; initial?: CardLinkState | null }) {
+  const { locale } = useLocale();
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
   const [nusach, setNusach] = useState<Nusach>(initial?.nusach || "chassidish");
   const [scale, setScale] = useState(1);
@@ -368,11 +370,11 @@ export function EditorClient({ template, initial }: { template: Template; initia
       <div className="editor-toolbar">
         <div>
           <p className="crumb">
-            <Link href={`/c/${template.category}`}>{categoryLabel(template.category)}</Link>
+            <Link href={`/c/${template.category}`}>{categoryLabel(template.category, locale)}</Link>
             {" · "}
-            {template.name}
+            {designName(template.name, locale)}
           </p>
-          <h1>{template.name}</h1>
+          <h1>{designName(template.name, locale)}</h1>
           <p className="crumb"><Link href={`/start?design=${template.id}`}>Do it for me</Link></p>
         </div>
         <div className="download-stack">
@@ -677,7 +679,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
           <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
           <StatusPhone
             templateId={template.id}
-            name={template.name}
+            name={designName(template.name, locale)}
             state={state}
             music={music}
             videoStyle={videoStyle}
