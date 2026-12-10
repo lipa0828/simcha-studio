@@ -3,6 +3,7 @@ import path from "path";
 import builtin from "@/content/templates.json";
 import { getCategory } from "./categories";
 import { dataDir } from "./paths";
+import { hiddenIds } from "./studio-store";
 import type { Template } from "./types";
 
 function readCustom(): Template[] {
@@ -24,11 +25,16 @@ function readCustom(): Template[] {
   return templates;
 }
 
-export function getAllTemplates(): Template[] {
+export function loadTemplates(): Template[] {
   const map = new Map<string, Template>();
   for (const template of builtin as Template[]) map.set(template.id, template);
   for (const template of readCustom()) map.set(template.id, template);
   return [...map.values()];
+}
+
+export function getAllTemplates(): Template[] {
+  const hidden = hiddenIds();
+  return loadTemplates().filter((template) => !hidden.has(template.id));
 }
 
 export function getTemplate(id: string): Template | undefined {

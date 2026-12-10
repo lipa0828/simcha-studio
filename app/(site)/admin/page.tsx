@@ -8,7 +8,7 @@ export default function AdminPage() {
     <div className="wrap">
       <div className="page-title">
         <p className="eyebrow">Studio desk</p>
-        <h1>Templates and messages</h1>
+        <h1>Templates, messages, and designs</h1>
       </div>
       <AdminClient />
     </div>

@@ -33,7 +33,7 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 
-RUN mkdir -p /app/data/custom /app/data/uploads
+RUN mkdir -p /app/data/custom /app/data/uploads /app/data/studio/drafts
 
 EXPOSE 3000
 CMD ["node", "server.js"]

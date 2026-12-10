@@ -46,6 +46,8 @@ Sign in at `/admin` with `ADMIN_PASSWORD`. Upload a JSON file shaped like [`cont
 
 Contact messages are stored in `data/messages.json` and listed on the admin page.
 
+The same page has a design assistant. It can draft a new card, edit colors and wording, hide a card (with undo), or suggest designs from those customer messages. A draft stays off the public shelves until you press Publish. Permanent delete asks you to confirm. Everything it saves goes under `DATA_DIR` (`studio/` for the desk, `custom/` for published cards).
+
 ## Deploy on Railway
 
 The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dockerfile, not Nixpacks, so Chromium is installed for export.
@@ -54,8 +56,9 @@ The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dock
 2. Confirm the builder is Dockerfile.
 3. Set `ADMIN_PASSWORD` in the service variables.
 4. Optional: set `NEXT_PUBLIC_SITE_URL` to the public URL.
-5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages and uploaded templates survive deploys.
-6. Generate a domain. The server listens on `0.0.0.0` and Railway's `PORT`.
+5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages, uploaded templates, and the design assistant survive deploys.
+6. For the design assistant on `/admin`, set `AI_API_KEY`. Optional `AI_BASE_URL` (default `https://api.openai.com/v1`) and `AI_MODEL` (default `gpt-4o-mini`). For xAI, use `AI_BASE_URL=https://api.x.ai/v1` and a Grok model name. Optional `AI_IMAGE_MODEL` (for example `dall-e-3`) turns on original background images through the OpenAI-compatible `POST /images/generations` endpoint. Leave it unset and new cards use the built-in panels. With no `AI_API_KEY`, the panel says so and the rest of the site still runs.
+7. Generate a domain. The server listens on `0.0.0.0` and Railway's `PORT`.
 
 `PUPPETEER_EXECUTABLE_PATH` is set to `/usr/bin/chromium` in the image.
 
