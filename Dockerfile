@@ -1,4 +1,20 @@
-FROM node:20-bookworm-slim
+# `next build` loads next.config.ts with the TypeScript compiler.
+# NODE_ENV=production makes `npm ci` skip devDependencies, so install
+# them in this stage. The runtime image ships the standalone server
+# and Chromium, not the full dev install.
+
+FROM node:20-bookworm-slim AS build
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev
+
+COPY . .
+ENV NODE_ENV=production
+RUN npm run build
+
+FROM node:20-bookworm-slim AS runner
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
@@ -13,11 +29,11 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY --from=build /app/public ./public
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
 
-COPY . .
-RUN npm run build
+RUN mkdir -p /app/data/custom /app/data/uploads
 
 EXPOSE 3000
-CMD ["npm", "start"]
+CMD ["node", "server.js"]
