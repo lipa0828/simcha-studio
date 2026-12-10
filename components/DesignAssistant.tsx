@@ -158,6 +158,26 @@ export function DesignAssistant() {
           </div>
 
           <div className="admin-card">
+            <h3>History</h3>
+            <p className="form-note">Every add, edit, hide, publish, and delete is kept here. Undo steps back. Restore jumps to an earlier shelf. Deletes stay in the trash until you restore them.</p>
+            {(state?.history || []).filter((item) => item.source !== "start").length === 0 ? <p className="quiet">No catalog changes yet.</p> : null}
+            {(state?.history || [])
+              .filter((item) => item.source !== "start")
+              .slice()
+              .reverse()
+              .map((item) => (
+                <p key={item.id} className="ai-row">
+                  <span>{item.summary}</span>
+                  {item.current ? <em>Current</em> : (
+                    <button type="button" disabled={busy} onClick={() => void run({ action: "restore", id: item.id })}>
+                      Restore
+                    </button>
+                  )}
+                </p>
+              ))}
+          </div>
+
+          <div className="admin-card">
             <h3>Off the shelf</h3>
             {(state?.hidden.length || 0) === 0 ? <p className="quiet">Hidden cards show up here, with a way back.</p> : null}
             {state?.hidden.map((item) => (

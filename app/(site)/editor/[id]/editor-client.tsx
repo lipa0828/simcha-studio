@@ -29,11 +29,73 @@ export function EditorClient({ template }: { template: Template }) {
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
+  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null };
+  const past = useRef<Snap[]>([]);
+  const future = useRef<Snap[]>([]);
+  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null });
+  const coalesce = useRef<{ key: string; at: number } | null>(null);
+  const [steps, setSteps] = useState({ undo: 0, redo: 0 });
+  live.current = { values, nusach, scale, globalColor, overrides, preset };
+
+  function note(key?: string) {
+    const now = Date.now();
+    if (key && coalesce.current?.key === key && now - coalesce.current.at < 700) {
+      coalesce.current.at = now;
+      return;
+    }
+    past.current.push(structuredClone(live.current));
+    if (past.current.length > 80) past.current.shift();
+    future.current = [];
+    coalesce.current = key ? { key, at: now } : null;
+    setSteps({ undo: past.current.length, redo: 0 });
+  }
+
+  function applySnap(snap: Snap) {
+    live.current = snap;
+    setValues(snap.values);
+    setNusach(snap.nusach);
+    setScale(snap.scale);
+    setGlobalColor(snap.globalColor);
+    setOverrides(snap.overrides);
+    setPreset(snap.preset);
+  }
+
+  function undoCard() {
+    const previous = past.current.pop();
+    if (!previous) return;
+    future.current.push(structuredClone(live.current));
+    coalesce.current = null;
+    applySnap(previous);
+    setSteps({ undo: past.current.length, redo: future.current.length });
+  }
+
+  function redoCard() {
+    const next = future.current.pop();
+    if (!next) return;
+    past.current.push(structuredClone(live.current));
+    coalesce.current = null;
+    applySnap(next);
+    setSteps({ undo: past.current.length, redo: future.current.length });
+  }
 
   useEffect(() => {
     cancelRef.current = false;
+    function onKey(event: KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      const key = event.key.toLowerCase();
+      if (key === "z") {
+        event.preventDefault();
+        if (event.shiftKey) redoCard();
+        else undoCard();
+      } else if (key === "y") {
+        event.preventDefault();
+        redoCard();
+      }
+    }
+    window.addEventListener("keydown", onKey);
     return () => {
       cancelRef.current = true;
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -50,9 +112,10 @@ export function EditorClient({ template }: { template: Template }) {
   const resolved = blocks.find((block) => block.id === selectedBlock?.id);
   const override: BlockOverride = overrides[selectedBlock?.id || ""] || {};
 
-  function patchOverride(partial: BlockOverride | null) {
+  function patchOverride(partial: BlockOverride | null, key?: string) {
     const id = selectedBlock?.id;
     if (!id) return;
+    note(key || `line:${id}`);
     setOverrides((current) => {
       if (partial == null) {
         const next = { ...current };
@@ -64,6 +127,7 @@ export function EditorClient({ template }: { template: Template }) {
   }
 
   function changeNusach(next: Nusach) {
+    note("nusach");
     setNusach(next);
     setOverrides((current) => {
       const cleared: Overrides = {};
@@ -229,7 +293,10 @@ export function EditorClient({ template }: { template: Template }) {
                     dir={meta.dir}
                     value={values[key] || ""}
                     placeholder={meta.placeholder}
-                    onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
+                    onChange={(event) => {
+                      note(`field:${key}`);
+                      setValues((current) => ({ ...current, [key]: event.target.value }));
+                    }}
                   />
                 </label>
               );
@@ -239,6 +306,7 @@ export function EditorClient({ template }: { template: Template }) {
             <button
               type="button"
               onClick={() => {
+                note();
                 setValues(sampleValues(template));
                 setOverrides((current) => {
                   const next: Overrides = {};
@@ -253,17 +321,17 @@ export function EditorClient({ template }: { template: Template }) {
             >
               Load sample
             </button>
-            <button type="button" onClick={() => setValues({})}>Clear details</button>
+            <button type="button" onClick={() => { note(); setValues({}); }}>Clear details</button>
           </div>
 
           <label>
             <span className="range-row"><b>Overall text size</b><b>{Math.round(scale * 100)}%</b></span>
-            <input type="range" min={0.75} max={1.45} step={0.01} value={scale} onChange={(event) => setScale(Number(event.target.value))} />
+            <input type="range" min={0.75} max={1.45} step={0.01} value={scale} onChange={(event) => { note("scale"); setScale(Number(event.target.value)); }} />
           </label>
           <div>
             <span className="form-note">Text color for every line</span>
             <div className="swatches">
-              <button type="button" className={globalColor == null ? "chip is-on" : "chip"} onClick={() => setGlobalColor(null)}>Design</button>
+              <button type="button" className={globalColor == null ? "chip is-on" : "chip"} onClick={() => { note(); setGlobalColor(null); }}>Design</button>
               {COLOR_SWATCHES.map((color) => (
                 <button
                   key={color}
@@ -271,7 +339,7 @@ export function EditorClient({ template }: { template: Template }) {
                   className={globalColor === color ? "swatch is-on" : "swatch"}
                   style={{ background: color }}
                   aria-label={color}
-                  onClick={() => setGlobalColor(color)}
+                  onClick={() => { note(); setGlobalColor(color); }}
                 />
               ))}
             </div>
@@ -285,13 +353,13 @@ export function EditorClient({ template }: { template: Template }) {
                 <textarea
                   dir="rtl"
                   value={override.text ?? resolved?.text ?? ""}
-                  onChange={(event) => patchOverride({ text: event.target.value })}
+                  onChange={(event) => patchOverride({ text: event.target.value }, `text:${selectedBlock?.id}`)}
                 />
               </label>
-              <button type="button" onClick={() => patchOverride({ text: undefined })}>Use automatic wording</button>
+              <button type="button" onClick={() => patchOverride({ text: undefined }, undefined)}>Use automatic wording</button>
               <label>
                 <span>Font</span>
-                <select value={override.font || selectedBlock.font} onChange={(event) => patchOverride({ font: event.target.value })}>
+                <select value={override.font || selectedBlock.font} onChange={(event) => patchOverride({ font: event.target.value }, undefined)}>
                   {HEBREW_FONTS.map((font) => (
                     <option key={font} value={font}>{font}</option>
                   ))}
@@ -305,7 +373,7 @@ export function EditorClient({ template }: { template: Template }) {
                   max={12}
                   step={0.1}
                   value={override.size || selectedBlock.size}
-                  onChange={(event) => patchOverride({ size: Number(event.target.value) })}
+                  onChange={(event) => patchOverride({ size: Number(event.target.value) }, `size:${selectedBlock.id}`)}
                 />
               </label>
               <div>
@@ -318,21 +386,21 @@ export function EditorClient({ template }: { template: Template }) {
                       className={(override.color || globalColor || selectedBlock.color) === color ? "swatch is-on" : "swatch"}
                       style={{ background: color }}
                       aria-label={color}
-                      onClick={() => patchOverride({ color })}
+                      onClick={() => patchOverride({ color }, undefined)}
                     />
                   ))}
                   <input
                     aria-label="Custom color"
                     type="color"
                     value={toHex(override.color || selectedBlock.color)}
-                    onChange={(event) => patchOverride({ color: event.target.value })}
+                    onChange={(event) => patchOverride({ color: event.target.value }, `color:${selectedBlock.id}`)}
                     style={{ width: 36, padding: 0 }}
                   />
                 </div>
               </div>
               <div className="inline-actions">
-                <button type="button" onClick={() => patchOverride({ dy: Math.max(-30, (override.dy || 0) - 1.5) })}>Move up</button>
-                <button type="button" onClick={() => patchOverride({ dy: Math.min(30, (override.dy || 0) + 1.5) })}>Move down</button>
+                <button type="button" onClick={() => patchOverride({ dy: Math.max(-30, (override.dy || 0) - 1.5) }, undefined)}>Move up</button>
+                <button type="button" onClick={() => patchOverride({ dy: Math.min(30, (override.dy || 0) + 1.5) }, undefined)}>Move down</button>
               </div>
               <label>
                 <span className="range-row"><b>Vertical position</b><b>{(override.dy || 0).toFixed(1)}%</b></span>
@@ -342,15 +410,20 @@ export function EditorClient({ template }: { template: Template }) {
                   max={24}
                   step={0.5}
                   value={override.dy || 0}
-                  onChange={(event) => patchOverride({ dy: Number(event.target.value) })}
+                  onChange={(event) => patchOverride({ dy: Number(event.target.value) }, `dy:${selectedBlock.id}`)}
                 />
               </label>
             </div>
           ) : null}
+          <div className="inline-actions">
+            <button type="button" disabled={steps.undo === 0} onClick={undoCard}>Undo</button>
+            <button type="button" disabled={steps.redo === 0} onClick={redoCard}>Redo</button>
+          </div>
           <CardHelper
             templateId={template.id}
             state={state}
             onPatch={(patch: CardPatch) => {
+              note();
               if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
               if (patch.nusach) changeNusach(patch.nusach);
               if (typeof patch.scale === "number") setScale(patch.scale);

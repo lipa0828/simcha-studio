@@ -8,6 +8,7 @@ import {
   createIdea,
   discardDraft,
   publishDraft,
+  restoreVersion,
   suggestFromCustomers,
   undoLast,
   unhide,
@@ -38,5 +39,6 @@ export async function POST(request: Request) {
   if (action === "cancel-delete") return NextResponse.json(cancelDelete(String(body?.id || "")));
   if (action === "unhide") return NextResponse.json(unhide(String(body?.id || "")));
   if (action === "undo") return NextResponse.json(undoLast());
+  if (action === "restore") return NextResponse.json(restoreVersion(String(body?.id || "")));
   return NextResponse.json({ error: "Unknown action." }, { status: 400 });
 }

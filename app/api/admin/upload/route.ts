@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
 import { guardAdmin } from "@/lib/auth";
+import { beginCatalogChange, commitCatalogChange } from "@/lib/catalog-history";
 import { dataDir } from "@/lib/paths";
 import { validateTemplate } from "@/lib/validate-template";
 import type { Template } from "@/lib/types";
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
 
   const customDir = path.join(dataDir(), "custom");
   fs.mkdirSync(customDir, { recursive: true });
+  beginCatalogChange();
   fs.writeFileSync(path.join(customDir, `${template.id}.json`), JSON.stringify(template, null, 2));
+  commitCatalogChange(`Uploaded “${template.name}”. Undo removes it from the shelf.`, "manual");
   return NextResponse.json({ ok: true, id: template.id });
 }

@@ -138,6 +138,12 @@ async function main() {
       const response = await fetch(`${base}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
       assert(response.status === 401, `${path} POST without a session should be 401, got ${response.status}`);
     }
+    const restoreLocked = await fetch(`${base}/api/admin/ai`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "restore", id: "0123456789abcdef" }),
+    });
+    assert(restoreLocked.status === 401, "history restore without a session should be 401");
     const assistLeak = await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -201,11 +207,19 @@ async function main() {
     assert(published.payload.drafts?.length === 0, "publish clears the preview");
     const chanukahAfter = await (await fetch(`${base}/c/chanukah`)).text();
     assert(chanukahAfter.includes(draft.template.name), "published card is on the Chanukah shelf");
+    const publishedVersion = (published.payload.history || []).find((item) => /Published/.test(item.summary));
+    assert(publishedVersion, "publishing is stored in the catalog history");
 
     const undone = await post(cookie, { action: "undo" });
     assert(undone.payload.drafts?.some((item) => item.id === draft.id), "undo returns the card to preview");
     const chanukahUndone = await (await fetch(`${base}/c/chanukah`)).text();
     assert(!chanukahUndone.includes(draft.template.name), "undo takes the card back off the shelf");
+    const restored = await post(cookie, { action: "restore", id: publishedVersion.id });
+    assert(!restored.payload.error, restored.payload.error || "restore history");
+    const chanukahRestored = await (await fetch(`${base}/c/chanukah`)).text();
+    assert(chanukahRestored.includes(draft.template.name), "restore puts that version back on the shelf");
+    const undoneAgain = await post(cookie, { action: "undo" });
+    assert(undoneAgain.payload.drafts?.some((item) => item.id === draft.id), "undo after restore returns the preview");
 
     const several = await post(cookie, { action: "chat", message: "make 3 more upsherin designs" });
     const upsherinDrafts = (several.payload.drafts || []).filter((item) => item.template.category === "upsherin");
@@ -219,8 +233,8 @@ async function main() {
     assert(hideIvory.payload.hidden?.some((item) => item.id === "wd-ivory"), "hiding by id archives the ivory wedding card");
     const wedding = await (await fetch(`${base}/c/wedding`)).text();
     assert(!wedding.includes("Ivory Rule"), "hidden wedding card leaves the shelf");
-    const restored = await post(cookie, { action: "unhide", id: "wd-ivory" });
-    assert(!restored.payload.hidden?.some((item) => item.id === "wd-ivory"), "undo hide restores it");
+    const unhidden = await post(cookie, { action: "unhide", id: "wd-ivory" });
+    assert(!unhidden.payload.hidden?.some((item) => item.id === "wd-ivory"), "undo hide restores it");
 
     const ideas = await post(cookie, { action: "ideas" });
     assert((ideas.payload.ideas || []).length >= 1, "customer notes produce ideas");
@@ -254,6 +268,17 @@ async function main() {
       body: JSON.stringify({ password: "wrong-password" }),
     });
     assert(lockedOut.status === 429, `repeated login failures should lock, got ${lockedOut.status}`);
+
+    const { recordEdit, undoEdit, redoEdit } = await import("../lib/edit-history.ts");
+    let stack = { past: [], present: { text: "" }, future: [], coalesceKey: null, coalesceAt: 0 };
+    stack = recordEdit(stack, { text: "a" }, "field", 1000);
+    stack = recordEdit(stack, { text: "ab" }, "field", 1200);
+    stack = recordEdit(stack, { text: "gold" }, null, 2000);
+    assert(stack.present.text === "gold" && stack.past.length === 2, "an AI edit is its own undo step");
+    stack = undoEdit(stack);
+    assert(stack.present.text === "ab", "undo returns to the field edit");
+    stack = redoEdit(stack);
+    assert(stack.present.text === "gold", "redo restores the AI edit");
 
     console.log("design assistant checks passed");
   } finally {

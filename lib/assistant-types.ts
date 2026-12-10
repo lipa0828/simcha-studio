@@ -29,6 +29,14 @@ export type DraftRecord = {
   at: string;
 };
 
+export type HistoryItem = {
+  id: string;
+  at: string;
+  summary: string;
+  source: string;
+  current: boolean;
+};
+
 export type AssistantState = {
   configured: boolean;
   mock: boolean;
@@ -41,4 +49,5 @@ export type AssistantState = {
   pendingDeletes: PendingDelete[];
   ideas: DesignIdea[];
   undoCount: number;
+  history: HistoryItem[];
 };

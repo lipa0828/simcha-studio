@@ -20,6 +20,7 @@ import {
   generateBackground,
   systemPrompt,
 } from "./ai";
+import { beginCatalogChange, canUndoCatalog, catalogHistory, commitCatalogChange, restoreCatalog, undoCatalog } from "./catalog-history";
 import { dataDir } from "./paths";
 import { plainText } from "./plain-text";
 import { loadTemplates } from "./templates";
@@ -358,6 +359,7 @@ function applyIdeas(action: RawAction, state: StudioState): void {
 }
 
 async function applyActions(actions: RawAction[], notes: string[]): Promise<void> {
+  beginCatalogChange();
   const state = readState();
   const templates = loadTemplates();
   for (const action of actions) {
@@ -378,6 +380,7 @@ async function applyActions(actions: RawAction[], notes: string[]): Promise<void
     }
   }
   writeState(state);
+  commitCatalogChange(notes.filter(Boolean).join(" ") || "Updated the catalog", "ai");
 }
 
 function missingKeyMessage(): string {
@@ -430,7 +433,8 @@ export function assistantState(): AssistantState {
     }),
     pendingDeletes: state.pendingDeletes,
     ideas: state.ideas,
-    undoCount: state.undo.length,
+    undoCount: canUndoCatalog() ? 1 : 0,
+    history: catalogHistory(),
   };
 }
 
@@ -474,7 +478,9 @@ export async function createIdea(ideaId: string): Promise<AssistantState & { err
   const id = slugId(idea.category, idea.title, takenIds(templates));
   const template = buildTemplate({ category: idea.category, name: idea.title, preset: idea.preset }, id);
   if (!template) return { ...assistantState(), error: "That idea does not match a shelf." };
+  beginCatalogChange();
   rememberDraft(template, idea.brief || "From a customer note. Publish to put it on the site.");
+  commitCatalogChange(`Drafted “${idea.title}” from a customer idea. It is not on the site until you publish it.`, "ai");
   rememberChat(`Create this: ${idea.title}`, `Drafted “${idea.title}”. It is only a preview until you publish it.`);
   return assistantState();
 }
@@ -484,6 +490,7 @@ export function publishDraft(id: string): AssistantState & { error?: string } {
   if (!draft) return { ...assistantState(), error: "That preview is gone." };
   const checked = validateTemplate(draft.template);
   if (!checked.ok) return { ...assistantState(), error: checked.error };
+  beginCatalogChange();
   const state = readState();
   const previous = readCustomFile(id);
   writeCustomTemplate(checked.template);
@@ -493,6 +500,7 @@ export function publishDraft(id: string): AssistantState & { error?: string } {
   pushUndo(state, { type: "publish", id, previous, published: checked.template });
   writeState(state);
   removeDraft(id);
+  commitCatalogChange(`Published “${checked.template.name}”. Undo takes it back off the shelf.`, "manual");
   return assistantState();
 }
 
@@ -505,7 +513,9 @@ function readCustomFile(id: string): Template | null {
 }
 
 export function discardDraft(id: string): AssistantState {
+  beginCatalogChange();
   removeDraft(id);
+  commitCatalogChange(`Discarded the preview ${id}.`, "manual");
   return assistantState();
 }
 
@@ -516,16 +526,16 @@ export function confirmDelete(id: string): AssistantState & { error?: string } {
   const templates = loadTemplates();
   const live = templates.find((template) => template.id === id) || state.hidden[id]?.template;
   if (!live) return { ...assistantState(), error: "That design is already gone." };
+  beginCatalogChange();
   const custom = Boolean(readCustomFile(id));
   state.deleted[id] = { at: new Date().toISOString(), origin: custom ? "custom" : "builtin", template: live };
   delete state.hidden[id];
   state.pendingDeletes = state.pendingDeletes.filter((item) => item.id !== id);
   removeCustomTemplate(id);
   removeDraft(id);
-  const uploads = path.join(dataDir(), "uploads");
-  for (const ext of ["png", "jpg", "jpeg", "webp"]) fs.rmSync(path.join(uploads, `${id}.${ext}`), { force: true });
   pushUndo(state, { type: "delete", id });
   writeState(state);
+  commitCatalogChange(`Moved “${live.name}” to the trash. Restore it from History.`, "manual");
   return assistantState();
 }
 
@@ -539,32 +549,23 @@ export function cancelDelete(id: string): AssistantState {
 export function unhide(id: string): AssistantState {
   const state = readState();
   if (state.hidden[id]) {
+    beginCatalogChange();
+    const name = state.hidden[id].template?.name || id;
     delete state.hidden[id];
     writeState(state);
+    commitCatalogChange(`Put “${name}” back on the shelf.`, "manual");
   }
   return assistantState();
 }
 
 export function undoLast(): AssistantState & { error?: string } {
-  const state = readState();
-  const entry = state.undo.pop();
-  if (!entry) return { ...assistantState(), error: "Nothing to undo." };
-  if (entry.type === "hide") {
-    delete state.hidden[entry.id];
-  } else if (entry.type === "delete") {
-    const snapshot = state.deleted[entry.id];
-    delete state.deleted[entry.id];
-    if (snapshot?.origin === "custom") writeCustomTemplate(snapshot.template);
-  } else if (entry.type === "publish") {
-    if (entry.previous) writeCustomTemplate(entry.previous);
-    else removeCustomTemplate(entry.id);
-    writeDraft({
-      id: entry.id,
-      template: entry.published,
-      summary: "Unpublished. It is a preview again.",
-      at: new Date().toISOString(),
-    });
-  }
-  writeState(state);
+  const result = undoCatalog();
+  if (!result.ok) return { ...assistantState(), error: result.error };
+  return assistantState();
+}
+
+export function restoreVersion(id: string): AssistantState & { error?: string } {
+  const result = restoreCatalog(id);
+  if (!result.ok) return { ...assistantState(), error: result.error };
   return assistantState();
 }
