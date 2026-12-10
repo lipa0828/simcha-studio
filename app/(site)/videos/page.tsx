@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ogImage, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Videos" };
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Videos",
+    description: "Open a design and download a vertical WhatsApp status video of that card, with a reveal, glow, or sparkle and an original track.",
+    path: "/videos",
+    image: ogImage("page", "videos"),
+    imageAlt: "A WhatsApp status video of a Simcha Studio card",
+  });
+}
 
 const clips = [
   { src: "/art/sz-beer.jpg", label: "Shalom zachor, slow" },

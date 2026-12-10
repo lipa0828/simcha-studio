@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { categoryLabel, getCategory } from "@/lib/categories";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { templatesForSlug } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
 
@@ -11,7 +12,24 @@ type Params = { slug: string };
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const category = getCategory(slug);
-  return { title: category ? category.label : "Designs", description: category?.blurb || siteConfig.description };
+  if (!category) {
+    return pageMetadata({
+      title: "Designs",
+      description: siteConfig.description,
+      path: `/c/${encodeURIComponent(slug)}`,
+      image: "/og/default.jpg",
+      imageAlt: `${siteConfig.name} card designs`,
+    });
+  }
+  const count = templatesForSlug(slug).length;
+  const description = `${category.hebrew}. ${category.blurb} ${count} original designs. Type the names in Hebrew and download a print-ready PNG and PDF.`;
+  return pageMetadata({
+    title: category.label,
+    description,
+    path: `/c/${category.slug}`,
+    image: ogImage("c", category.slug),
+    imageAlt: `${category.label} (${category.hebrew}) card designs from ${siteConfig.name}`,
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {

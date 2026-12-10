@@ -1,10 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CardView } from "@/components/CardView";
 import { Gallery } from "@/components/Gallery";
 import { navCategories } from "@/lib/categories";
+import { pageMetadata } from "@/lib/seo";
 import { sampleState } from "@/lib/samples";
 import { getAllTemplates } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
+
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: siteConfig.name,
+    description: siteConfig.description,
+    path: "/",
+    image: "/og/default.jpg",
+    imageAlt: `${siteConfig.name} — print-ready Hebrew cards for every simcha`,
+    absoluteTitle: true,
+  });
+}
 
 export default function HomePage() {
   const templates = getAllTemplates();
