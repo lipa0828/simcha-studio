@@ -1,0 +1,89 @@
+{
+  "id": "sz-custom-slate",
+  "category": "shalom-zachor",
+  "name": "Custom Slate",
+  "style": "formal",
+  "free": true,
+  "featured": false,
+  "aspect": { "w": 3, "h": 4 },
+  "art": { "kind": "panel", "preset": "navy-gold", "overlay": "none" },
+  "fields": ["family", "father", "mother", "parsha", "time", "place", "address", "free1"],
+  "blocks": [
+    {
+      "id": "title",
+      "label": "Title",
+      "x": 50,
+      "y": 28,
+      "width": 80,
+      "align": "center",
+      "dir": "rtl",
+      "font": "Suez One",
+      "size": 8,
+      "color": "#f7f1e4",
+      "weight": 400,
+      "tracking": "0.02em",
+      "lineHeight": 1.1,
+      "nusach": { "chassidish": "שלום זכר", "ashkenaz": "שלום זכר", "short": "שלום זכר" }
+    },
+    {
+      "id": "detail",
+      "label": "Date and time",
+      "x": 50,
+      "y": 48,
+      "width": 78,
+      "align": "center",
+      "dir": "rtl",
+      "font": "Frank Ruhl Libre",
+      "size": 3,
+      "color": "#f3ead8",
+      "weight": 400,
+      "tracking": "0",
+      "lineHeight": 1.4,
+      "nusach": {
+        "chassidish": "פרשת {parsha}\nאי״ה {time}",
+        "ashkenaz": "פרשת {parsha}\nבשעה {time}",
+        "short": "פרשת {parsha}\n{time}"
+      }
+    },
+    {
+      "id": "place",
+      "label": "Place and address",
+      "x": 50,
+      "y": 66,
+      "width": 78,
+      "align": "center",
+      "dir": "rtl",
+      "font": "Heebo",
+      "size": 2.7,
+      "color": "#e7d3a1",
+      "weight": 400,
+      "tracking": "0",
+      "lineHeight": 1.4,
+      "nusach": {
+        "chassidish": "{place}\n{address}",
+        "ashkenaz": "{place}\n{address}",
+        "short": "{place}\n{address}"
+      }
+    },
+    {
+      "id": "names",
+      "label": "Names",
+      "x": 50,
+      "y": 82,
+      "width": 78,
+      "align": "center",
+      "dir": "rtl",
+      "font": "Frank Ruhl Libre",
+      "size": 3.1,
+      "color": "#ffffff",
+      "weight": 400,
+      "tracking": "0",
+      "lineHeight": 1.4,
+      "nusach": {
+        "chassidish": "משפחת {family}\n{father}\n{mother}",
+        "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+        "short": "משפחת {family}"
+      }
+    }
+  ]
+}

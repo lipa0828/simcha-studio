@@ -1,0 +1,69 @@
+export type Nusach = "chassidish" | "ashkenaz" | "short";
+
+export type Art =
+  | { kind: "photo"; src: string; overlay: string }
+  | { kind: "panel"; preset: string; overlay: "none" };
+
+export type TemplateBlock = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  align: "center";
+  dir: "rtl" | "ltr";
+  font: string;
+  size: number;
+  color: string;
+  weight: number;
+  tracking: string;
+  lineHeight: number;
+  nusach: Record<Nusach, string>;
+};
+
+export type Template = {
+  id: string;
+  category: string;
+  name: string;
+  style: string;
+  featured?: boolean;
+  free?: boolean;
+  aspect: { w: number; h: number };
+  art: Art;
+  fields: string[];
+  blocks: TemplateBlock[];
+};
+
+export type BlockOverride = {
+  text?: string;
+  font?: string;
+  size?: number;
+  color?: string;
+  dy?: number;
+};
+
+export type Overrides = Record<string, BlockOverride>;
+
+export type CardState = {
+  values: Record<string, string>;
+  nusach: Nusach;
+  scale: number;
+  globalColor: string | null;
+  overrides: Overrides;
+};
+
+export type ResolvedBlock = {
+  id: string;
+  label: string;
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  font: string;
+  size: number;
+  color: string;
+  weight: number;
+  tracking: string;
+  lineHeight: number;
+  dir: "rtl" | "ltr";
+};

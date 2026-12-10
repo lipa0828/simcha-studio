@@ -1,0 +1,36 @@
+{
+  "name": "simcha-studio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "generate": "node scripts/generate-templates.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/bellefair": "^5.2.8",
+    "@fontsource/david-libre": "^5.2.8",
+    "@fontsource/frank-ruhl-libre": "^5.2.8",
+    "@fontsource/fraunces": "^5.2.8",
+    "@fontsource/heebo": "^5.2.8",
+    "@fontsource/noto-rashi-hebrew": "^5.2.8",
+    "@fontsource/noto-serif-hebrew": "^5.2.8",
+    "@fontsource/outfit": "^5.2.8",
+    "@fontsource/suez-one": "^5.2.8",
+    "next": "^15.5.7",
+    "puppeteer-core": "^24.33.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

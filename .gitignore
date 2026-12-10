@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+tsconfig.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.local
+data/custom/**
+!data/custom/.gitkeep
+data/uploads/**
+!data/uploads/.gitkeep
+data/messages.json
+data/jobs/**

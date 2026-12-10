@@ -1,0 +1,14 @@
+.print-root { margin: 0; background: transparent; }
+.png-stage { min-height: 100vh; display: flex; justify-content: center; background: transparent; }
+.png-card { width: 1200px; }
+.paper-sheet {
+  width: 8.5in;
+  height: 11in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f1e7;
+  overflow: hidden;
+}
+.paper-card { height: 10.15in; width: calc(10.15in * 0.75); }
+@page { size: 8.5in 11in; margin: 0; }

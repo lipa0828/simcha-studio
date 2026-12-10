@@ -1,0 +1,263 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { CardView } from "@/components/CardView";
+import { categoryLabel } from "@/lib/categories";
+import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
+import { resolveBlocks } from "@/lib/resolve";
+import { sampleValues } from "@/lib/samples";
+import type { BlockOverride, CardState, Nusach, Overrides, Template } from "@/lib/types";
+
+export function EditorClient({ template }: { template: Template }) {
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [nusach, setNusach] = useState<Nusach>("chassidish");
+  const [scale, setScale] = useState(1);
+  const [globalColor, setGlobalColor] = useState<string | null>(null);
+  const [overrides, setOverrides] = useState<Overrides>({});
+  const [selected, setSelected] = useState("title");
+  const [busy, setBusy] = useState<"png" | "pdf" | null>(null);
+  const [error, setError] = useState("");
+
+  const state: CardState = useMemo(
+    () => ({ values, nusach, scale, globalColor, overrides }),
+    [values, nusach, scale, globalColor, overrides],
+  );
+  const blocks = resolveBlocks(template, state);
+  const selectedBlock = template.blocks.find((block) => block.id === selected) || template.blocks[0];
+  const resolved = blocks.find((block) => block.id === selectedBlock?.id);
+  const override: BlockOverride = overrides[selectedBlock?.id || ""] || {};
+
+  function patchOverride(partial: BlockOverride | null) {
+    const id = selectedBlock?.id;
+    if (!id) return;
+    setOverrides((current) => {
+      if (partial == null) {
+        const next = { ...current };
+        delete next[id];
+        return next;
+      }
+      return { ...current, [id]: { ...current[id], ...partial } };
+    });
+  }
+
+  function changeNusach(next: Nusach) {
+    setNusach(next);
+    setOverrides((current) => {
+      const cleared: Overrides = {};
+      for (const [id, value] of Object.entries(current)) {
+        const rest = { ...value };
+        delete rest.text;
+        if (Object.keys(rest).length) cleared[id] = rest;
+      }
+      return cleared;
+    });
+  }
+
+  async function download(format: "png" | "pdf") {
+    setBusy(format);
+    setError("");
+    try {
+      const response = await fetch("/api/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId: template.id, format, ...state }),
+      });
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(payload?.error || "Download failed.");
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${template.id}.${format}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Download failed.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <div className="editor-shell">
+      <div className="editor-toolbar">
+        <div>
+          <p className="crumb">
+            <Link href={`/c/${template.category}`}>{categoryLabel(template.category)}</Link>
+            {" · "}
+            {template.name}
+          </p>
+          <h1>{template.name}</h1>
+        </div>
+        <div className="download-bar">
+          <button type="button" disabled={busy !== null} onClick={() => download("png")}>
+            {busy === "png" ? "Preparing PNG…" : "Download PNG"}
+          </button>
+          <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>
+            {busy === "pdf" ? "Preparing PDF…" : "Download PDF"}
+          </button>
+        </div>
+      </div>
+      {error ? <p className="error-note">{error}</p> : null}
+
+      <div className="editor-grid">
+        <form className="editor-form" onSubmit={(event) => event.preventDefault()}>
+          <label>
+            <span>Nusach of the wording</span>
+            <select value={nusach} onChange={(event) => changeNusach(event.target.value as Nusach)}>
+              {NUSACH_OPTIONS.map((option) => (
+                <option key={option.id} value={option.id}>{option.label}</option>
+              ))}
+            </select>
+          </label>
+          <p className="form-note">Chassidish keeps the fuller invitation. Ashkenaz is plainer. Short keeps the title, the time, and the place. You can rewrite any line, including in Yiddish.</p>
+
+          <div className="field-grid">
+            {template.fields.map((key) => {
+              const meta = fieldMeta(key);
+              return (
+                <label key={key} className={key === "address" || key === "free1" || key === "free2" ? "span-2" : undefined}>
+                  <span>{meta.label}{meta.hebrew ? ` · ${meta.hebrew}` : ""}</span>
+                  <input
+                    dir={meta.dir}
+                    value={values[key] || ""}
+                    placeholder={meta.placeholder}
+                    onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
+                  />
+                </label>
+              );
+            })}
+          </div>
+          <div className="inline-actions">
+            <button
+              type="button"
+              onClick={() => {
+                setValues(sampleValues(template));
+                setOverrides((current) => {
+                  const next: Overrides = {};
+                  for (const [id, value] of Object.entries(current)) {
+                    const rest = { ...value };
+                    delete rest.text;
+                    if (Object.keys(rest).length) next[id] = rest;
+                  }
+                  return next;
+                });
+              }}
+            >
+              Load sample
+            </button>
+            <button type="button" onClick={() => setValues({})}>Clear details</button>
+          </div>
+
+          <label>
+            <span className="range-row"><b>Overall text size</b><b>{Math.round(scale * 100)}%</b></span>
+            <input type="range" min={0.75} max={1.45} step={0.01} value={scale} onChange={(event) => setScale(Number(event.target.value))} />
+          </label>
+          <div>
+            <span className="form-note">Text color for every line</span>
+            <div className="swatches">
+              <button type="button" className={globalColor == null ? "chip is-on" : "chip"} onClick={() => setGlobalColor(null)}>Design</button>
+              {COLOR_SWATCHES.map((color) => (
+                <button
+                  key={color}
+                  type="button"
+                  className={globalColor === color ? "swatch is-on" : "swatch"}
+                  style={{ background: color }}
+                  aria-label={color}
+                  onClick={() => setGlobalColor(color)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {selectedBlock ? (
+            <div className="line-tools">
+              <strong>This line · {selectedBlock.label}</strong>
+              <label>
+                <span>Wording</span>
+                <textarea
+                  dir="rtl"
+                  value={override.text ?? resolved?.text ?? ""}
+                  onChange={(event) => patchOverride({ text: event.target.value })}
+                />
+              </label>
+              <button type="button" onClick={() => patchOverride({ text: undefined })}>Use automatic wording</button>
+              <label>
+                <span>Font</span>
+                <select value={override.font || selectedBlock.font} onChange={(event) => patchOverride({ font: event.target.value })}>
+                  {HEBREW_FONTS.map((font) => (
+                    <option key={font} value={font}>{font}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                <span className="range-row"><b>This line&apos;s size</b><b>{(override.size || selectedBlock.size).toFixed(1)}</b></span>
+                <input
+                  type="range"
+                  min={1.6}
+                  max={12}
+                  step={0.1}
+                  value={override.size || selectedBlock.size}
+                  onChange={(event) => patchOverride({ size: Number(event.target.value) })}
+                />
+              </label>
+              <div>
+                <span className="form-note">This line&apos;s color</span>
+                <div className="swatches">
+                  {COLOR_SWATCHES.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      className={(override.color || globalColor || selectedBlock.color) === color ? "swatch is-on" : "swatch"}
+                      style={{ background: color }}
+                      aria-label={color}
+                      onClick={() => patchOverride({ color })}
+                    />
+                  ))}
+                  <input
+                    aria-label="Custom color"
+                    type="color"
+                    value={toHex(override.color || selectedBlock.color)}
+                    onChange={(event) => patchOverride({ color: event.target.value })}
+                    style={{ width: 36, padding: 0 }}
+                  />
+                </div>
+              </div>
+              <div className="inline-actions">
+                <button type="button" onClick={() => patchOverride({ dy: Math.max(-30, (override.dy || 0) - 1.5) })}>Move up</button>
+                <button type="button" onClick={() => patchOverride({ dy: Math.min(30, (override.dy || 0) + 1.5) })}>Move down</button>
+              </div>
+              <label>
+                <span className="range-row"><b>Vertical position</b><b>{(override.dy || 0).toFixed(1)}%</b></span>
+                <input
+                  type="range"
+                  min={-24}
+                  max={24}
+                  step={0.5}
+                  value={override.dy || 0}
+                  onChange={(event) => patchOverride({ dy: Number(event.target.value) })}
+                />
+              </label>
+            </div>
+          ) : null}
+        </form>
+
+        <div className="preview-column">
+          <div className="preview-frame">
+            <CardView template={template} state={state} interactive selectedId={selected} onSelect={setSelected} />
+          </div>
+          <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function toHex(color: string): string {
+  return /^#[0-9a-fA-F]{6}$/.test(color) ? color : "#1e2430";
+}
