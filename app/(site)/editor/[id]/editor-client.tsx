@@ -13,24 +13,25 @@ import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/f
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
 import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
+import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
-export function EditorClient({ template }: { template: Template }) {
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [nusach, setNusach] = useState<Nusach>("chassidish");
+export function EditorClient({ template, initial }: { template: Template; initial?: CardLinkState | null }) {
+  const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
+  const [nusach, setNusach] = useState<Nusach>(initial?.nusach || "chassidish");
   const [scale, setScale] = useState(1);
   const [globalColor, setGlobalColor] = useState<string | null>(null);
-  const [overrides, setOverrides] = useState<Overrides>({});
+  const [overrides, setOverrides] = useState<Overrides>(initial?.overrides || {});
   const [selected, setSelected] = useState("title");
   const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
   const [preset, setPreset] = useState<string | null>(null);
   const opening = matchSoundtrack({ category: template.category, style: template.style });
-  const [videoStyle, setVideoStyle] = useState<VideoStyleId>(opening.videoStyle);
-  const [music, setMusic] = useState<MusicChoice>(opening.music);
+  const [videoStyle, setVideoStyle] = useState<VideoStyleId>(initial?.videoStyle || opening.videoStyle);
+  const [music, setMusic] = useState<MusicChoice>(initial?.music || opening.music);
   const [musicReason, setMusicReason] = useState(opening.reason);
   const [readyFile, setReadyFile] = useState<{ blob: Blob; filename: string; mime: string } | null>(null);
-  const musicPinned = useRef(false);
+  const musicPinned = useRef(Boolean(initial?.music || initial?.videoStyle));
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");

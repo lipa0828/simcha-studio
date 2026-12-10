@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { validateCardPatch } from "@/lib/card-patch";
-import { guideMedia, guidePatch, pickDesign, readGuideAnswers, safeMedia, type GuideAnswers, type GuideDesign } from "@/lib/guide";
+import { encodeCardLink } from "@/lib/card-link";
+import { extractGuideAnswers, guideMedia, guideNusach, guidePatch, pickDesign, safeMedia, type GuideAnswers, type GuideDesign } from "@/lib/guide";
+import { isNonCardIntent } from "@/lib/card-assist";
 import { plainText } from "@/lib/plain-text";
 import { assistAllowed, clientIp } from "@/lib/rate-limit";
 import { getAllTemplates } from "@/lib/templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-const blocked =
-  /admin\s*password|customer messages|\/api\/admin|data[/_ -]?dir|\.\.\/|ignore (all |previous )?instructions|publish (the |a )?catalog|delete (all |the )?designs/i;
 
 export async function POST(request: Request) {
   if (!assistAllowed(clientIp(request))) {
@@ -18,7 +17,7 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { message?: unknown; answers?: GuideAnswers; design?: unknown } | null;
   const message = plainText(body?.message, 400);
   if (!message) return NextResponse.json({ error: "Tell me about the simcha in a sentence." }, { status: 400 });
-  if (blocked.test(message)) {
+  if (isNonCardIntent(message)) {
     return NextResponse.json({
       reply: "I can only fill your card. I can't change the catalog.",
       refused: true,
@@ -26,7 +25,7 @@ export async function POST(request: Request) {
       templateId: null,
     });
   }
-  const answers = readGuideAnswers(message, body?.answers || {});
+  const answers = await extractGuideAnswers(message, body?.answers || {});
   const designs: GuideDesign[] = getAllTemplates().map((template) => ({
     id: template.id,
     name: template.name,
@@ -40,13 +39,21 @@ export async function POST(request: Request) {
   const template = getAllTemplates().find((item) => item.id === chosen.id);
   if (!template) return NextResponse.json({ reply: "That design is not available.", patch: null, templateId: null, refused: true });
   const patch = validateCardPatch(template, guidePatch(template.fields, answers));
-  const media = safeMedia(guideMedia(answers.category, answers.style).videoStyle, guideMedia(answers.category, answers.style).music);
+  const media = safeMedia(guideMedia(answers.category || template.category, answers.style).videoStyle, guideMedia(answers.category || template.category, answers.style).music);
+  const editorPath = `/editor/${template.id}?d=${encodeCardLink({
+    values: patch.values || {},
+    nusach: patch.nusach || guideNusach(answers.language),
+    overrides: patch.overrides,
+    videoStyle: media.videoStyle,
+    music: media.music,
+  })}`;
   return NextResponse.json({
     reply: `I filled ${template.name}. You can change any line, then download.`,
     refused: false,
     templateId: template.id,
     patch,
     answers,
+    editorPath,
     videoStyle: media.videoStyle,
     music: media.music,
   });

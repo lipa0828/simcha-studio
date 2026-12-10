@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardView } from "@/components/CardView";
-import { guideMedia, guideNusach, guideValues, pickDesign, type GuideAnswers, type GuideDesign, type GuideLanguage, type GuideStyle } from "@/lib/guide";
+import { encodeCardLink } from "@/lib/card-link";
+import { guideMedia, guideNusach, guidePatch, guideValues, pickDesign, type GuideAnswers, type GuideDesign, type GuideLanguage, type GuideStyle } from "@/lib/guide";
 import { sampleState } from "@/lib/samples";
 import type { Template } from "@/lib/types";
 
@@ -47,17 +48,15 @@ export function GuideFlow({
     if (!template) return;
     const values = guideValues(template.fields, answers);
     const media = guideMedia(answers.category || template.category, answers.style);
-    sessionStorage.setItem(
-      "simcha-guide",
-      JSON.stringify({
-        templateId: template.id,
-        values,
-        nusach: guideNusach(answers.language),
-        videoStyle: media.videoStyle,
-        music: media.music,
-      }),
-    );
-    router.push(`/editor/${template.id}`);
+    const patch = guidePatch(template.fields, { ...answers, category: answers.category || template.category });
+    const encoded = encodeCardLink({
+      values,
+      nusach: guideNusach(answers.language),
+      overrides: patch.overrides,
+      videoStyle: media.videoStyle,
+      music: media.music,
+    });
+    router.push(`/editor/${template.id}?d=${encoded}`);
   }
 
   async function ask(event: React.FormEvent) {
@@ -182,6 +181,7 @@ export function GuideFlow({
           <h2>{template.name}</h2>
           <p className="form-note">This is your card. On the next screen you can download a PNG, a PDF, or a status video. The video style and music are already chosen, and you can change them.</p>
           <button type="button" className="btn solid guide-go" onClick={openCard}>Open my card</button>
+          <p className="form-note">The address of this card includes the names and wording, so you can send the link.</p>
           <button type="button" className="btn ghost" onClick={back}>Change an answer</button>
         </div>
       ) : null}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCategory, styleLabels } from "@/lib/categories";
+import { decodeCardLink } from "@/lib/card-link";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { getTemplate } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
@@ -33,13 +34,20 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   });
 }
 
-export default async function EditorPage({ params }: { params: Promise<Params> }) {
+export default async function EditorPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<Params>;
+  searchParams: Promise<{ d?: string }>;
+}) {
   const { id } = await params;
+  const { d } = await searchParams;
   const template = getTemplate(id);
   if (!template) notFound();
   return (
     <div className="wrap">
-      <EditorClient template={template} />
+      <EditorClient template={template} initial={decodeCardLink(d, template.fields)} />
     </div>
   );
 }

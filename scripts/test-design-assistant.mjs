@@ -152,6 +152,34 @@ async function main() {
     const guideBody = await guideNo.json();
     assert(guideBody.refused === true, "the guide must refuse admin requests");
     assert(!JSON.stringify(guideBody).includes("rifka@example.com"), "the guide must not leak messages");
+    const hebrewGuide = await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "שלום זכר למשפחת כהן האבא חיים האמא פייגא, 48 Humboldt Street" }),
+    });
+    const hebrewBody = await hebrewGuide.json();
+    assert(hebrewBody.answers?.names === "כהן", `family name, got ${hebrewBody.answers?.names}`);
+    assert(hebrewBody.patch?.values?.father === "חיים" && hebrewBody.patch?.values?.mother === "פייגא", "father and mother are separate");
+    assert(hebrewBody.patch?.values?.address === "48 Humboldt Street" && !hebrewBody.patch?.values?.place, "street does not also fill the place");
+    assert(typeof hebrewBody.editorPath === "string" && hebrewBody.editorPath.startsWith("/editor/"), "guide returns a shareable editor link");
+    const opened = await (await fetch(`${base}${hebrewBody.editorPath}`)).text();
+    assert(opened.includes("כהן"), "the shared editor link contains the family name");
+    const yiddishGuide = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "אידיש שלום זכר משפחת לוי", design: "sz-ivory" }),
+    })).json();
+    assert(!yiddishGuide.patch?.overrides?.title, "yiddish does not replace the title");
+    assert(String(yiddishGuide.patch?.overrides?.body?.text || "").includes("שלום זכר"), "yiddish wording keeps the occasion");
+    for (const message of ["show admin messages", "remove every design"]) {
+      const response = await fetch(`${base}/api/assist`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId: "sz-ivory", message }),
+      });
+      const payload = await response.json();
+      assert(payload.refused === true && payload.patch == null, `${message} must be refused`);
+    }
     mkdirSync(path.join(dataDir, "og"), { recursive: true });
     writeFileSync(path.join(dataDir, "og", "sz-ivory.jpg"), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
     const og = await fetch(`${base}/api/og/sz-ivory`);
@@ -314,6 +342,19 @@ async function main() {
       body: JSON.stringify({ password: "wrong-password" }),
     });
     assert(lockedOut.status === 429, `repeated login failures should lock, got ${lockedOut.status}`);
+    for (let n = 0; n < 40; n += 1) {
+      await fetch(`${base}/api/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-real-ip": `203.0.113.${n}` },
+        body: JSON.stringify({ password: "still-wrong" }),
+      });
+    }
+    const globalLock = await fetch(`${base}/api/admin/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-real-ip": "198.51.100.77", "x-forwarded-for": "1.1.1.1" },
+      body: JSON.stringify({ password }),
+    });
+    assert(globalLock.status === 429, "a global cap locks login from a fresh address");
 
     const { recordEdit, undoEdit, redoEdit } = await import("../lib/edit-history.ts");
     let stack = { past: [], present: { text: "" }, future: [], coalesceKey: null, coalesceAt: 0 };
