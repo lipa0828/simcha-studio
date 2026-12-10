@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
 import { ogImage, pageMetadata } from "@/lib/seo";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { getAllTemplates } from "@/lib/templates";
 
 export function generateMetadata(): Metadata {
@@ -13,16 +15,15 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default function FreePage() {
+export default async function FreePage() {
+  const locale = await getLocale();
   const templates = getAllTemplates().filter((template) => template.free !== false);
   return (
     <div className="wrap">
       <div className="page-title">
-        <p className="eyebrow">Free Cards</p>
-        <h1>Every design downloads free</h1>
-        <p className="lede">
-          No account and no watermark. Pick a card, fill in the simcha, and take the PNG and the PDF with you.
-        </p>
+        <p className="eyebrow">{t(locale, "free")}</p>
+        <h1>{t(locale, "freeTitle")}</h1>
+        <p className="lede">{t(locale, "freeLede")}</p>
       </div>
       <Gallery templates={templates} />
     </div>

@@ -323,6 +323,7 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .crumb { margin: 0 0 6px; color: var(--ink-soft); font-size: 0.9rem; }
 .crumb a { text-decoration: underline; text-underline-offset: 3px; }
 .editor-grid { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.editor-stack { display: grid; gap: 16px; }
 .editor-form, .contact-form, .admin-card { padding: 16px; display: grid; gap: 12px; align-content: start; }
 .preview-column { position: sticky; top: 128px; }
 .preview-frame { width: min(560px, 100%); margin: 0 auto; }
@@ -491,6 +492,44 @@ html[data-locale="yi"] body { font-family: "Frank Ruhl Libre", "Heebo", sans-ser
 .lang-switch button { background: transparent; color: var(--cream); border: 1px solid transparent; border-radius: 999px; padding: 6px 10px; }
 .lang-switch button[aria-pressed="true"] { border-color: var(--gold-2); color: var(--gold-2); }
 .ask-bar { position: fixed; z-index: 60; inset-inline-end: 18px; bottom: 18px; }
+.ask-bar-editor { inset-inline-end: auto; inset-inline-start: 18px; }
+.ask-bar-editor form { width: min(280px, calc(100vw - 36px)); }
+.live-qr { width: min(220px, 70vw); height: auto; display: block; }
+.match-set { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hero-card { animation: float-card 7s ease-in-out infinite; transform-style: preserve-3d; }
+.hero-card .card { box-shadow: 0 24px 50px rgba(40, 30, 18, 0.18); }
+.bento-make { position: relative; overflow: hidden; }
+.bento-make::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(224,196,138,0.28), transparent 70%); transform: translateX(-120%); animation: foil 4.8s ease-in-out infinite; pointer-events: none; }
+.gallery-card, .shelf a, .bento-card { transition: transform 220ms ease, box-shadow 220ms ease; }
+.gallery-card:hover, .shelf a:hover { transform: translateY(-6px) rotate(-0.4deg); }
+.cat-menu { animation: menu-in 180ms ease; }
+.ask-open { animation: ask-pulse 2.8s ease-in-out infinite; }
+main { animation: page-in 420ms ease; }
+.making ol li.is-on { animation: write-in 500ms ease; }
+.reveal { opacity: 0; transform: translateY(16px); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 600ms ease; }
+.confetti { pointer-events: none; position: relative; height: 0; }
+.confetti span { position: absolute; top: -12px; width: 8px; height: 8px; border-radius: 99px; background: #e0c48a; animation: spark 900ms ease-out forwards; }
+@keyframes float-card { 0%,100% { transform: translateY(0) rotateY(-6deg); } 50% { transform: translateY(-10px) rotateY(6deg); } }
+@keyframes foil { 0% { transform: translateX(-120%); } 60%,100% { transform: translateX(120%); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes ask-pulse { 0%,100% { box-shadow: 0 10px 24px rgba(0,0,0,0.18); } 50% { box-shadow: 0 14px 32px rgba(224,196,138,0.35); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes write-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes spark { to { transform: translateY(-28px); opacity: 0; } }
+@keyframes draw-frame { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes type-name { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.making-card { position: relative; width: min(260px, 70vw); aspect-ratio: 3/4; margin-inline: auto; background: #fffdf8; border-radius: 18px; box-shadow: 0 18px 40px rgba(40, 30, 18, 0.12); }
+.making-frame { position: absolute; inset: 16px; border: 1.5px solid #c6a15b; border-radius: 12px; animation: draw-frame 1.4s ease forwards; }
+.making-name { position: absolute; display: block; inset-inline: 18%; top: 46%; text-align: center; font-family: "Frank Ruhl Libre", "Heebo", serif; font-size: 1.35rem; animation: type-name 1.6s steps(16, end) 0.35s both; }
+.making-spark { position: absolute; width: 8px; height: 8px; border-radius: 99px; background: #e0c48a; inset-inline-end: 22%; top: 28%; animation: spark 1.1s ease-in-out infinite; }
+.btn, .chip, .ask-open { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.btn:hover, .chip:hover, .ask-open:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-card, .bento-make::after, .ask-open, main, .cat-menu, .making ol li.is-on, .making-frame, .making-name, .making-spark, .gallery-card, .shelf a, .confetti span { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .btn:hover, .chip:hover, .ask-open:hover, .gallery-card:hover, .shelf a:hover { transform: none; }
+}
 .ask-open, .ask-bar form {
   border: 1px solid rgba(224, 196, 138, 0.35);
   background: rgba(28, 26, 23, 0.82);
@@ -503,6 +542,8 @@ html[data-locale="yi"] body { font-family: "Frank Ruhl Libre", "Heebo", sans-ser
 .ask-bar form { display: grid; gap: 8px; width: min(420px, calc(100vw - 32px)); padding: 14px; }
 .ask-bar input { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: var(--cream); padding: 10px 12px; }
 .start-form, .making, .examples { display: grid; gap: 16px; }
+.making { justify-items: center; text-align: center; }
+.making ol { justify-items: start; text-align: start; width: min(280px, 80vw); }
 .start-grid, .example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .start-grid .span-2 { grid-column: span 2; }
 .making ol { list-style: none; padding: 0; display: grid; gap: 10px; }
@@ -523,8 +564,9 @@ html[data-locale="yi"] body { font-family: "Frank Ruhl Libre", "Heebo", sans-ser
 .change-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .change-chips button { border-radius: 999px; border: 1px solid rgba(224,196,138,0.5); background: transparent; color: #e0c48a; padding: 8px 12px; }
 .track-swap { display: flex; flex-wrap: wrap; gap: 6px; }
-.track-swap button { border-radius: 999px; border: 1px solid rgba(224,196,138,0.45); background: transparent; color: var(--cream); padding: 6px 10px; font-size: 0.82rem; }
-.track-swap button.is-on { background: var(--gold-2); color: var(--charcoal); }
+.track-swap button { border-radius: 999px; border: 1px solid rgba(40, 30, 18, 0.28); background: #fffdf8; color: var(--ink); padding: 6px 10px; font-size: 0.82rem; }
+.track-swap button:disabled { opacity: 0.72; }
+.track-swap button.is-on { background: var(--charcoal); color: var(--cream); }
 @media (max-width: 720px) { .density-choices { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   .start-grid, .example-grid { grid-template-columns: 1fr; }

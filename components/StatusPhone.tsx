@@ -16,6 +16,7 @@ export function StatusPhone({
   videoStyle,
   onMusic,
   still,
+  hold = false,
 }: {
   templateId: string;
   name: string;
@@ -24,6 +25,7 @@ export function StatusPhone({
   videoStyle: VideoStyleId;
   onMusic: (id: MusicChoice) => void;
   still: ReactNode;
+  hold?: boolean;
 }) {
   const { text } = useLocale();
   const [progress, setProgress] = useState(0.08);
@@ -39,6 +41,7 @@ export function StatusPhone({
   const track = MUSIC_TRACKS.find((item) => item.id === music);
 
   useEffect(() => {
+    if (hold) return;
     let cancel = false;
     const timer = window.setTimeout(() => {
       if (!cancel) void run();
@@ -55,9 +58,16 @@ export function StatusPhone({
         form.set("style", videoStyle);
         form.set("music", music === "upload" ? "niggun" : music);
         form.set("state", JSON.stringify(stateRef.current));
-        const response = await fetch("/api/video", { method: "POST", body: form });
-        const payload = (await response.json().catch(() => null)) as { id?: string; error?: string } | null;
-        if (!response.ok || !payload?.id) throw new Error(payload?.error || "The video could not be started.");
+        let response: Response | null = null;
+        let payload: { id?: string; error?: string } | null = null;
+        for (let attempt = 0; attempt < 30 && !cancel; attempt += 1) {
+          response = await fetch("/api/video", { method: "POST", body: form });
+          payload = (await response.json().catch(() => null)) as { id?: string; error?: string } | null;
+          if (response.status !== 429) break;
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
+        if (cancel) return;
+        if (!response?.ok || !payload?.id) throw new Error(payload?.error || "The video could not be started.");
         const started = Date.now();
         let ready = false;
         while (!cancel && Date.now() - started < 130000) {
@@ -91,7 +101,7 @@ export function StatusPhone({
       cancel = true;
       window.clearTimeout(timer);
     };
-  }, [templateId, music, videoStyle, text]);
+  }, [hold, templateId, music, videoStyle, text]);
 
   useEffect(() => {
     return () => {
@@ -162,15 +172,13 @@ export function StatusPhone({
         <button type="button" className="btn solid" disabled={!file} onClick={download}>{text("statusDownload")}</button>
         {file ? <SendWhatsApp file={file} templateId={templateId} /> : null}
       </div>
-      {file ? (
-        <div className="track-swap" role="group" aria-label={text("otherMusic")}>
-          {MUSIC_TRACKS.filter((item) => item.src).map((item) => (
-            <button key={item.id} type="button" className={music === item.id ? "is-on" : ""} onClick={() => onMusic(item.id)}>
-              {item.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      <div className="track-swap" role="group" aria-label={text("otherMusic")}>
+        {MUSIC_TRACKS.filter((item) => item.src).map((item) => (
+          <button key={item.id} type="button" className={music === item.id ? "is-on" : ""} disabled={hold || !file} onClick={() => onMusic(item.id)}>
+            {item.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

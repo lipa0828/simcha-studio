@@ -12,7 +12,7 @@ export function AskBar() {
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/editor/")) return null;
   const editor = pathname.match(/^\/editor\/([a-z0-9-]{3,64})/);
 
   async function send(event: React.FormEvent) {
@@ -29,23 +29,26 @@ export function AskBar() {
       });
       const payload = (await response.json().catch(() => null)) as { reply?: string; patch?: unknown; error?: string } | null;
       setReply(payload?.reply || payload?.error || "");
-      if (payload?.patch) window.dispatchEvent(new CustomEvent("simcha-card-patch", { detail: payload.patch }));
+      if (payload && "upload" in payload && payload.upload) window.dispatchEvent(new CustomEvent("simcha-add-picture"));
+      if (payload?.patch && !(payload as { refused?: boolean }).refused) {
+        window.dispatchEvent(new CustomEvent("simcha-card-patch", { detail: payload.patch }));
+      }
     } else {
       const response = await fetch("/api/guide", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: line.slice(0, 400) }),
       });
-      const payload = (await response.json().catch(() => null)) as { reply?: string; editorPath?: string; error?: string } | null;
+      const payload = (await response.json().catch(() => null)) as { reply?: string; editorPath?: string; error?: string; refused?: boolean } | null;
       setReply(payload?.reply || payload?.error || "");
-      if (payload?.editorPath) router.push(payload.editorPath);
+      if (payload?.editorPath && !payload.refused) router.push(payload.editorPath);
     }
     setMessage("");
     setBusy(false);
   }
 
   return (
-    <div className={open ? "ask-bar is-open" : "ask-bar"}>
+    <div className={`${open ? "ask-bar is-open" : "ask-bar"}${editor ? " ask-bar-editor" : ""}`}>
       {open ? (
         <form onSubmit={send}>
           <label>

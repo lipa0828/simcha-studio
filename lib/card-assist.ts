@@ -11,6 +11,7 @@ export type AssistResult = {
   patch: CardPatch | null;
   refused: boolean;
   configured: boolean;
+  upload?: boolean;
 };
 
 /** Admin intents are refused before a patch is trusted. Ordinary card wording that mentions a message is allowed. */
@@ -68,12 +69,38 @@ function systemPrompt(template: Template): string {
   ].filter(Boolean).join("\n");
 }
 
+function fold(message: string): string {
+  return message.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/** A request about making or changing a simcha card, not a general question. */
+export function isCardTopic(text: string): boolean {
+  const folded = fold(text);
+  if (!folded) return false;
+  if (isNonCardIntent(text)) return false;
+  return /card|invitation|simcha|tzetel|wedding|bris|kiddush|upsherin|bar mitzvah|shalom|vort|tenoyim|chuppah|sheva|chanukah|purim|yom tov|parsha|address|wording|nusach|font|color|colour|picture|photo|background|bigger|larger|formal|gold|name|parents|family|קארטל|הזמנה|שמחה|חתונה|ברית|קידוש|אפשערן|בר מצוה|שלום זכר|פרשה|נעמען|ווערטער|בילד|תמונה|צבע|גדול|חשוב|זהב|אדרעס|משפחה/.test(folded);
+}
+
+export function offTopicReply(locale: string | undefined): string {
+  if (locale === "yi") return "איך קען נאר העלפן מיט א שמחה קארטל. זאגט מיר די שמחה, די נעמען, אדער וואס צו טוישן אויפן קארטל.";
+  return "I can only help with a simcha card. Tell me the occasion, the names, or what to change on the card.";
+}
+
 function quickEdit(template: Template, message: string): AssistResult | null {
+  const folded = fold(message);
+  if (/add a picture|add picture|לייגט א בילד|הוסף תמונה|לייג א בילד/.test(folded)) {
+    return {
+      reply: "Choose a photo below, or describe a still life and I'll make a background.",
+      patch: null,
+      refused: false,
+      configured: true,
+      upload: true,
+    };
+  }
   const patch: CardPatch = {};
-  if (/bigger names|גרעסער|שמות גדול|גדולים|larger names/.test(message)) patch.scale = 1.35;
-  if (/change colors|קאליר|צבעים|זהב/.test(message)) patch.globalColor = "#e7d3a1";
-  if (/more formal|חשוב|נוסח מלא|formal wording/.test(message)) patch.nusach = "chassidish";
-  if (/add a picture|לייגט א בילד|הוסף תמונה|בילד/.test(message)) patch.frame = "gold";
+  if (/bigger names|larger names|גרעסער|שמות גדול|גדולים/.test(folded)) patch.scale = 1.35;
+  if (/change colors|change colour|קאליר|צבעים|זהב/.test(folded)) patch.globalColor = "#e7d3a1";
+  if (/more formal|formal wording|חשוב|נוסח מלא/.test(folded)) patch.nusach = "chassidish";
   if (patchIsEmpty(patch)) return null;
   return { reply: "Updated this card.", patch: validateCardPatch(template, patch), refused: false, configured: true };
 }
@@ -134,7 +161,7 @@ function modelAskedForAdmin(raw: string): boolean {
   return /"op"\s*:\s*"(create|hide|delete|ideas|publish)"|"actions"\s*:/.test(raw);
 }
 
-export async function assistCard(templateId: string, message: string, state: unknown): Promise<AssistResult> {
+export async function assistCard(templateId: string, message: string, state: unknown, locale?: string): Promise<AssistResult> {
   const template = getTemplate(templateId);
   if (!template) return { reply: "That card is not on the shelf.", patch: null, refused: true, configured: assistantReady() };
   const text = plainText(message, 400);
@@ -149,6 +176,9 @@ export async function assistCard(templateId: string, message: string, state: unk
   }
   const local = localCardEdit(template, text) || quickEdit(template, text);
   if (local) return local;
+  if (!isCardTopic(text)) {
+    return { reply: offTopicReply(locale), patch: null, refused: true, configured: assistantReady() };
+  }
   if (!assistantReady()) {
     return {
       reply: "The card helper is off until AI_API_KEY is set. You can still edit this card by hand.",

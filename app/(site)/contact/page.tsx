@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ogImage, pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/site.config";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { ContactForm } from "./contact-form";
 
 export function generateMetadata(): Metadata {
@@ -15,16 +16,17 @@ export function generateMetadata(): Metadata {
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const { topic } = await searchParams;
+  const locale = await getLocale();
   return (
     <div className="wrap">
       <div className="page-title">
-        <p className="eyebrow">Contact Us</p>
-        <h1>Write to {siteConfig.name}</h1>
-        <p className="lede">A question about a card, a video invitation, or a design you want added. The note is saved on the server.</p>
+        <p className="eyebrow">{t(locale, "contact")}</p>
+        <h1>{t(locale, "contactTitle")}</h1>
+        <p className="lede">{t(locale, "contactLede")}</p>
       </div>
       <div className="contact-layout">
         <div>
-          <p>Include the simcha and the date if you have them. There is no account to make a card — the form is only for a conversation.</p>
+          <p>{t(locale, "contactAside")}</p>
         </div>
         <ContactForm topic={topic} />
       </div>

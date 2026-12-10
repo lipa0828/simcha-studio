@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { ogImage, pageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -18,12 +20,13 @@ const clips = [
   { src: "/art/chanukah-menorah.jpg", label: "Nine flames" },
 ];
 
-export default function VideosPage() {
+export default async function VideosPage() {
+  const locale = await getLocale();
   return (
     <div className="wrap">
       <div className="page-title">
-        <p className="eyebrow">Videos</p>
-        <h1>Motion, when a still card is not enough</h1>
+        <p className="eyebrow">{t(locale, "videos")}</p>
+        <h1>{t(locale, "videosTitle")}</h1>
       </div>
       <div className="video-grid">
         <div className="motion-stack" style={{ display: "grid", gap: 12 }}>
@@ -35,15 +38,13 @@ export default function VideosPage() {
           ))}
         </div>
         <div className="video-copy">
-          <h2>A moving card for WhatsApp status</h2>
+          <h2>{t(locale, "videosH2")}</h2>
+          <p>{t(locale, "videosBody")}</p>
           <p>
-            Open a design, fill in the names, and download a vertical video of that card. Choose a reveal, a glow, or a sparkle, then a short original track, silence, or your own audio.
+            <Link className="btn solid" href="/editor/sz-midnight">{t(locale, "videosCta")}</Link>
           </p>
           <p>
-            <Link className="btn solid" href="/editor/sz-midnight">Make a status video</Link>
-          </p>
-          <p>
-            For a longer film, <Link href="/contact?topic=video">send a note</Link> and the studio will follow up.
+            <Link href="/contact?topic=video">{t(locale, "videosNote")}</Link>
           </p>
         </div>
       </div>

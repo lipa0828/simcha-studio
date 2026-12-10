@@ -11,7 +11,7 @@ export async function Footer() {
     <footer className="site-footer">
       <div>
         <strong>{siteConfig.name}</strong>
-        <p>{siteConfig.tagline}</p>
+        <p>{t(locale, "tagline")}</p>
       </div>
       <nav>
         <Link href="/simchas">{t(locale, "simchas")}</Link>

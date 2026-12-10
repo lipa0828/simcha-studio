@@ -22,7 +22,8 @@ export async function POST(request: Request) {
   const templateId = typeof body.templateId === "string" ? body.templateId : "";
   if (!/^[a-z0-9-]{3,64}$/.test(templateId)) return NextResponse.json({ error: "Unknown design." }, { status: 404 });
   try {
-    const result = await assistCard(templateId, body.message, body.state ?? {});
+    const locale = /(?:^|;\s*)simcha_lang=yi(?:;|$)/.test(request.headers.get("cookie") || "") ? "yi" : "en";
+    const result = await assistCard(templateId, body.message, body.state ?? {}, locale);
     const template = getTemplate(templateId);
     const conversationId = startConversation({
       page: "editor",

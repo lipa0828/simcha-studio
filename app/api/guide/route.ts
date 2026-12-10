@@ -5,7 +5,7 @@ import { encodeCardLink } from "@/lib/card-link";
 import { startConversation } from "@/lib/conversations";
 import { approvedNotesPrompt } from "@/lib/learned-notes";
 import { extractGuideAnswers, guideMedia, guideNusach, guidePatch, pickDesign, safeMedia, type GuideAnswers, type GuideDesign } from "@/lib/guide";
-import { isNonCardIntent } from "@/lib/card-assist";
+import { isCardTopic, isNonCardIntent, offTopicReply } from "@/lib/card-assist";
 import { plainText } from "@/lib/plain-text";
 import { assistAllowed, clientIp } from "@/lib/rate-limit";
 import { getAllTemplates } from "@/lib/templates";
@@ -19,8 +19,14 @@ export async function POST(request: Request) {
   }
   const body = (await request.json().catch(() => null)) as { message?: unknown; answers?: GuideAnswers; design?: unknown; test?: unknown } | null;
   const ownerTest = body?.test === true && Boolean(await readSession());
+  const locale = /(?:^|;\s*)simcha_lang=yi(?:;|$)/.test(request.headers.get("cookie") || "") ? "yi" : "en";
   const message = plainText(body?.message, 400);
   if (!message) return NextResponse.json({ error: "Tell me about the simcha in a sentence." }, { status: 400 });
+  if (!isCardTopic(message) && !body?.answers?.category) {
+    const reply = offTopicReply(locale);
+    const conversationId = startConversation({ page: "start", user: message, assistant: reply, refused: true, test: ownerTest });
+    return NextResponse.json({ reply, refused: true, patch: null, templateId: null, editorPath: null, conversationId });
+  }
   if (isNonCardIntent(message)) {
     const conversationId = startConversation({
       page: "start",

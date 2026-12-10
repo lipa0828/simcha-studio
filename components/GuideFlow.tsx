@@ -122,7 +122,7 @@ export function GuideFlow({
     const guided = guidePatch(template.fields, answers);
     return {
       ...sampleState(template),
-      values: { ...sampleState(template).values, ...guideValues(template.fields, answers), ...tweak.values },
+      values: { ...guideValues(template.fields, answers), ...tweak.values },
       nusach: tweak.nusach || guided.nusach || guideNusach(answers.language, answers.density),
       scale: tweak.scale || 1,
       globalColor: tweak.globalColor === undefined ? null : tweak.globalColor,
@@ -175,6 +175,11 @@ export function GuideFlow({
       <section className="making" aria-live="polite">
         <p className="eyebrow">{text("startEyebrow")}</p>
         <h1>{text("making")}</h1>
+        <div className="making-card" aria-hidden="true">
+          <span className="making-frame" />
+          <strong className="making-name">{answers.names || answers.category || ""}</strong>
+          <i className="making-spark" />
+        </div>
         <ol>
           {labels.map((label, index) => (
             <li key={label} className={index <= step ? "is-on" : ""}>{label}</li>
@@ -187,6 +192,7 @@ export function GuideFlow({
   if (phase === "examples") {
     return (
       <section className="examples">
+        <div className="confetti" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i} style={{ left: `${12 + i * 14}%`, animationDelay: `${i * 80}ms` }} />)}</div>
         <h1>{text("pick")}</h1>
         <div className="example-grid">
           {picked.map((design) => {

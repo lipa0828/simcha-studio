@@ -12,3 +12,4 @@ data/uploads/**
 !data/uploads/.gitkeep
 data/messages.json
 data/jobs/**
+data/studio/**

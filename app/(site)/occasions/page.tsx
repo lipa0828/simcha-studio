@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Gallery } from "@/components/Gallery";
 import { occasionCategories } from "@/lib/categories";
 import { ogImage, pageMetadata } from "@/lib/seo";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { getAllTemplates } from "@/lib/templates";
 
 export function generateMetadata(): Metadata {
@@ -15,14 +17,15 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default function OccasionsPage() {
+export default async function OccasionsPage() {
+  const locale = await getLocale();
   const templates = getAllTemplates();
   return (
     <div className="wrap">
       <div className="page-title">
-        <p className="eyebrow">Occasions</p>
-        <h1>Cards for the calendar</h1>
-        <p className="lede">Chanukah with a real chanukiah — eight branches and a shamash — plus Purim and yom tov.</p>
+        <p className="eyebrow">{t(locale, "occasions")}</p>
+        <h1>{t(locale, "occasionsTitle")}</h1>
+        <p className="lede">{t(locale, "occasionsLede")}</p>
       </div>
       {occasionCategories.map((category) => (
         <section key={category.slug} className="group">
@@ -31,7 +34,7 @@ export default function OccasionsPage() {
               <h2>{category.label}</h2>
               <p>{category.hebrew} · {category.blurb}</p>
             </div>
-            <Link href={`/c/${category.slug}`}>Open shelf</Link>
+            <Link href={`/c/${category.slug}`}>{t(locale, "openShelf")}</Link>
           </div>
           <Gallery templates={templates.filter((template) => template.category === category.slug)} />
         </section>

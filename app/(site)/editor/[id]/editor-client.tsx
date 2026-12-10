@@ -42,6 +42,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [musicReason, setMusicReason] = useState(opening.reason);
   const [readyFile, setReadyFile] = useState<{ blob: Blob; filename: string; mime: string } | null>(null);
   const musicPinned = useRef(Boolean(initial?.music || initial?.videoStyle));
+  const [soundtrackReady, setSoundtrackReady] = useState(Boolean(initial?.music));
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
@@ -118,6 +119,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
 
   useEffect(() => {
     let cancel = false;
+    if (musicPinned.current) setSoundtrackReady(true);
     void fetch("/api/soundtrack", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -130,7 +132,10 @@ export function EditorClient({ template, initial }: { template: Template; initia
         setVideoStyle(payload.videoStyle);
         if (payload.reason) setMusicReason(payload.reason);
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancel) setSoundtrackReady(true);
+      });
     return () => {
       cancel = true;
     };
@@ -182,8 +187,16 @@ export function EditorClient({ template, initial }: { template: Template; initia
       }
     }
     apply();
+    function openPhoto() {
+      document.getElementById("card-photo-input")?.click();
+      document.getElementById("card-still-life")?.focus();
+    }
     window.addEventListener("simcha-test", apply);
-    return () => window.removeEventListener("simcha-test", apply);
+    window.addEventListener("simcha-add-picture", openPhoto);
+    return () => {
+      window.removeEventListener("simcha-test", apply);
+      window.removeEventListener("simcha-add-picture", openPhoto);
+    };
   }, [template.id, template.fields]);
 
   useEffect(() => {
@@ -377,7 +390,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
       {error ? <p className="error-note">{error}</p> : null}
 
       <div className="editor-grid">
-        <form className="editor-form" onSubmit={(event) => event.preventDefault()}>
+        <div className="editor-stack">
+        <div className="editor-form">
           <ChangeAsk
             templateId={template.id}
             onUndo={undoCard}
@@ -556,6 +570,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <label className="btn ghost">
               Upload a photo or logo
               <input
+                id="card-photo-input"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 hidden
@@ -580,6 +595,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <label>
               <span>Or describe a still life</span>
               <input
+                id="card-still-life"
                 placeholder="Gold flowers and a quiet bottle of wine"
                 onKeyDown={async (event) => {
                   if (event.key !== "Enter") return;
@@ -610,7 +626,6 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <button type="button" disabled={steps.undo === 0} onClick={undoCard}>Undo</button>
             <button type="button" disabled={steps.redo === 0} onClick={redoCard}>Redo</button>
           </div>
-          <CardExtras template={template} state={state} />
           <CardHelper
             templateId={template.id}
             state={state}
@@ -651,7 +666,9 @@ export function EditorClient({ template, initial }: { template: Template; initia
               }
             }}
           />
-        </form>
+        </div>
+        <CardExtras template={template} state={state} />
+        </div>
 
         <div className="preview-column">
           <div className="preview-frame">
@@ -664,6 +681,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
             state={state}
             music={music}
             videoStyle={videoStyle}
+            hold={!soundtrackReady}
             onMusic={(id) => {
               musicPinned.current = true;
               setMusic(id);

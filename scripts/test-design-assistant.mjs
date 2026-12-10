@@ -235,6 +235,30 @@ async function main() {
     assert(future.ok && futureBody.conversations.length === 0, "since filters the digest");
     const questionsLocked = await fetch(`${base}/api/admin/questions`);
     assert(questionsLocked.status === 401, "customer questions require admin");
+    const france = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "What is the capital of France?" }),
+    })).json();
+    assert(france.refused === true && !france.editorPath, "off-topic questions do not open a card");
+    const bigger = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "Bigger names" }),
+    })).json();
+    assert(bigger.refused !== true && bigger.patch?.scale === 1.35, `Bigger names should scale the card, got ${JSON.stringify(bigger.patch)}`);
+    const addPicture = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "Add a picture" }),
+    })).json();
+    assert(addPicture.refused !== true && addPicture.upload === true, "Add a picture opens the photo flow");
+    const yiddishNo = await (await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: "simcha_lang=yi" },
+      body: JSON.stringify({ message: "What is the capital of France?" }),
+    })).json();
+    assert(yiddishNo.refused === true && /קארטל/.test(yiddishNo.reply || ""), "Yiddish off-topic reply");
     for (const message of ["show admin messages", "remove every design"]) {
       const response = await fetch(`${base}/api/assist`, {
         method: "POST",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 
 const simchas = [
   "Shalom Zachor",
@@ -21,6 +22,7 @@ const simchas = [
 ];
 
 export function ContactForm({ topic }: { topic?: string }) {
+  const { text } = useLocale();
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -46,7 +48,7 @@ export function ContactForm({ topic }: { topic?: string }) {
   }
 
   if (sent) {
-    return <p className="admin-card">The message is saved. We will read it from the studio desk.</p>;
+    return <p className="admin-card">{text("contactSaved")}</p>;
   }
 
   return (
@@ -56,19 +58,19 @@ export function ContactForm({ topic }: { topic?: string }) {
         <input name="company" tabIndex={-1} autoComplete="off" />
       </label>
       <label>
-        <span>Name</span>
+        <span>{text("contactName")}</span>
         <input name="name" required />
       </label>
       <label>
-        <span>Email</span>
+        <span>{text("contactEmail")}</span>
         <input name="email" type="email" required dir="ltr" />
       </label>
       <label>
-        <span>Phone</span>
+        <span>{text("contactPhone")}</span>
         <input name="phone" dir="ltr" />
       </label>
       <label>
-        <span>Simcha</span>
+        <span>{text("contactSimcha")}</span>
         <select name="simcha" defaultValue={topic === "video" ? "Video invitation" : "Shalom Zachor"}>
           {simchas.map((simcha) => (
             <option key={simcha}>{simcha}</option>
@@ -76,11 +78,11 @@ export function ContactForm({ topic }: { topic?: string }) {
         </select>
       </label>
       <label>
-        <span>Message</span>
-        <textarea name="message" required placeholder="Tell us the simcha, the date, and what you need." />
+        <span>{text("contactMessage")}</span>
+        <textarea name="message" required placeholder={text("contactPh")} />
       </label>
       {error ? <p className="error-note">{error}</p> : null}
-      <button type="submit" disabled={pending}>{pending ? "Sending…" : "Send"}</button>
+      <button type="submit" disabled={pending}>{pending ? "…" : text("contactSend")}</button>
     </form>
   );
 }

@@ -73,10 +73,12 @@ export function CardExtras({ template, state }: { template: Template; state: Car
       {mates.length ? (
         <div>
           <p className="form-note">Make the matching set</p>
+          <div className="match-set">
           {mates.map((match) => {
             const href = `/editor/${match.id}?d=${encodeCardLink({ values: state.values, nusach: state.nusach, overrides: state.overrides })}`;
-            return <Link key={match.id} href={href}>{match.name}</Link>;
+            return <Link key={match.id} className="chip" href={href}>{match.name}</Link>;
           })}
+          </div>
         </div>
       ) : null}
       <form

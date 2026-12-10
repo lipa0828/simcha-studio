@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CardView } from "@/components/CardView";
+import { Reveal } from "@/components/Reveal";
 import { Gallery } from "@/components/Gallery";
 import { navCategories } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default async function HomePage() {
     <div className="wrap">
       <section className="hero">
         <div>
-          <p className="eyebrow">{siteConfig.tagline}</p>
+          <p className="eyebrow">{t(locale, "tagline")}</p>
           <h1>{t(locale, "heroTitle")}</h1>
           <p className="lede">{t(locale, "heroLede")}</p>
           <div className="hero-actions">
@@ -40,12 +41,13 @@ export default async function HomePage() {
           </div>
         </div>
         {hero ? (
-          <Link href={`/editor/${hero.id}`} className="hero-card" aria-label={`Edit ${hero.name}`}>
+          <Link href={`/editor/${hero.id}`} className="hero-card float-card" aria-label={`Edit ${hero.name}`}>
             <CardView template={hero} state={sampleState(hero)} />
           </Link>
         ) : null}
       </section>
 
+      <Reveal>
       <section className="bento" aria-label="Highlights">
         <Link className="bento-card bento-make" href="/start">
           <p className="eyebrow">{t(locale, "bentoAi")}</p>
@@ -71,12 +73,14 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Every simcha has a shelf</h2>
-            <p>The same occasions a family actually sends.</p>
+            <h2>{t(locale, "shelfTitle")}</h2>
+            <p>{t(locale, "shelfLede")}</p>
           </div>
         </div>
         <div className="shelf">
@@ -91,17 +95,20 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
+      <Reveal>
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Designs families keep</h2>
-            <p>Moody photographs, double rules, parchment, and florals. All original.</p>
+            <h2>{t(locale, "designsTitle")}</h2>
+            <p>{t(locale, "designsLede")}</p>
           </div>
-          <Link href="/free">See free cards</Link>
+          <Link href="/free">{t(locale, "seeFree")}</Link>
         </div>
         <Gallery templates={featured} />
       </section>
+      </Reveal>
 
     </div>
   );

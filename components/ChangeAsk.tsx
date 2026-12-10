@@ -35,8 +35,9 @@ export function ChangeAsk({
         test: sessionStorage.getItem("simcha-owner-test") === "1",
       }),
     });
-    const payload = (await response.json().catch(() => null)) as { reply?: string; patch?: CardPatch | null; error?: string } | null;
-    if (payload?.patch) onPatch(payload.patch);
+    const payload = (await response.json().catch(() => null)) as { reply?: string; patch?: CardPatch | null; error?: string; refused?: boolean; upload?: boolean } | null;
+    if (payload?.upload) window.dispatchEvent(new CustomEvent("simcha-add-picture"));
+    if (payload?.patch && !payload.refused) onPatch(payload.patch);
     setReply(payload?.reply || payload?.error || "");
     setMessage("");
     setBusy(false);

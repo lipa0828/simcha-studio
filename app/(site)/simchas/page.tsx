@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { navCategories } from "@/lib/categories";
 import { ogImage, pageMetadata } from "@/lib/seo";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { getAllTemplates } from "@/lib/templates";
 
 export function generateMetadata(): Metadata {
@@ -14,14 +16,15 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default function SimchasPage() {
+export default async function SimchasPage() {
+  const locale = await getLocale();
   const templates = getAllTemplates();
   return (
     <div className="wrap">
       <div className="page-title">
-        <p className="eyebrow">Simchas</p>
-        <h1>Choose the celebration</h1>
-        <p className="lede">From a Friday-night shalom zachor to the last sheva brachos.</p>
+        <p className="eyebrow">{t(locale, "simchas")}</p>
+        <h1>{t(locale, "simchasTitle")}</h1>
+        <p className="lede">{t(locale, "simchasLede")}</p>
       </div>
       <div className="shelf">
         {navCategories.map((category) => {
@@ -34,7 +37,7 @@ export default function SimchasPage() {
                 <small>{category.hebrew}</small>
                 <strong>{category.label}</strong>
               </span>
-              <em>{count} designs</em>
+              <em>{count} {t(locale, "designsCount")}</em>
             </Link>
           );
         })}
