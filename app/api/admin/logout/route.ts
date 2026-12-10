@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE } from "@/lib/auth";
+import { clearSessionCookie, guardAdmin } from "@/lib/auth";
 
-export async function POST() {
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function POST(request: Request) {
+  const denied = await guardAdmin(request, { mutate: true });
+  if (denied) return denied;
   const response = NextResponse.json({ ok: true });
-  response.cookies.set(ADMIN_COOKIE, "", { httpOnly: true, path: "/", maxAge: 0 });
+  clearSessionCookie(response, request);
   return response;
 }

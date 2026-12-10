@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { guardAdmin } from "@/lib/auth";
 import { dataDir } from "@/lib/paths";
 import { validateTemplate } from "@/lib/validate-template";
 import type { Template } from "@/lib/types";
@@ -10,7 +10,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const denied = await guardAdmin(request, { mutate: true });
+  if (denied) return denied;
   const form = await request.formData();
   const jsonFile = form.get("template");
   const image = form.get("image");
@@ -32,10 +33,13 @@ export async function POST(request: Request) {
     const type = image.type;
     const ext = type === "image/png" ? ".png" : type === "image/webp" ? ".webp" : type === "image/jpeg" ? ".jpg" : "";
     if (!ext) return NextResponse.json({ error: "Use a JPEG, PNG, or WebP image." }, { status: 400 });
-    const uploads = path.join(dataDir(), "uploads");
-    fs.mkdirSync(uploads, { recursive: true });
+    if (!/^[a-z0-9-]{3,64}$/.test(template.id)) return NextResponse.json({ error: "That design id is not allowed." }, { status: 400 });
+    const uploads = path.resolve(dataDir(), "uploads");
     const filename = `${template.id}${ext}`;
-    fs.writeFileSync(path.join(uploads, filename), Buffer.from(await image.arrayBuffer()));
+    const dest = path.resolve(uploads, filename);
+    if (!dest.startsWith(uploads + path.sep)) return NextResponse.json({ error: "That image path is not allowed." }, { status: 400 });
+    fs.mkdirSync(uploads, { recursive: true });
+    fs.writeFileSync(dest, Buffer.from(await image.arrayBuffer()));
     template.art = { kind: "photo", src: `/api/media/${filename}`, overlay: template.art.kind === "photo" ? template.art.overlay || "top-dark" : "top-dark" };
   }
 

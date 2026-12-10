@@ -1,4 +1,5 @@
 import { HEBREW_FONTS } from "./fields";
+import { plainText } from "./plain-text";
 import type { Nusach, Template, TemplateBlock } from "./types";
 
 export const PANEL_PRESETS = [
@@ -266,13 +267,13 @@ function palette(preset: PanelPreset): { ink: boolean; title: string; body: stri
 function applyWording(base: NusachText, patch: string | Partial<NusachText> | undefined): NusachText {
   if (!patch) return base;
   if (typeof patch === "string") {
-    const text = patch.slice(0, 800);
+    const text = plainText(patch, 800);
     return { chassidish: text, ashkenaz: text, short: text };
   }
   return {
-    chassidish: typeof patch.chassidish === "string" ? patch.chassidish.slice(0, 800) : base.chassidish,
-    ashkenaz: typeof patch.ashkenaz === "string" ? patch.ashkenaz.slice(0, 800) : base.ashkenaz,
-    short: typeof patch.short === "string" ? patch.short.slice(0, 800) : base.short,
+    chassidish: typeof patch.chassidish === "string" ? plainText(patch.chassidish, 800) : base.chassidish,
+    ashkenaz: typeof patch.ashkenaz === "string" ? plainText(patch.ashkenaz, 800) : base.ashkenaz,
+    short: typeof patch.short === "string" ? plainText(patch.short, 800) : base.short,
   };
 }
 
@@ -324,7 +325,7 @@ export function buildTemplate(spec: DesignSpec, id: string): Template | null {
   return {
     id,
     category: spec.category,
-    name: spec.name.slice(0, 80),
+    name: plainText(spec.name, 80) || "New card",
     style: photo.kind === "photo" ? "moody" : preset === "parchment" ? "parchment" : preset === "torn-slate" ? "torn" : "formal",
     featured: false,
     free: true,

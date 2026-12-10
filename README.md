@@ -56,10 +56,10 @@ The repo includes a `Dockerfile` and `railway.toml`. Railway should use the Dock
 
 1. Create a Railway project from this repository.
 2. Confirm the builder is Dockerfile.
-3. Set `ADMIN_PASSWORD` in the service variables.
-4. Optional: set `SITE_URL` (or `NEXT_PUBLIC_SITE_URL`) if the public origin is not `https://simcha.autopilotlabs.dev`. Link previews use this origin for absolute `og:image` URLs. Shipped preview JPEGs live in `public/og`.
-5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages, uploaded templates, and the design assistant survive deploys.
-6. For the design assistant, set `AI_API_KEY`, `AI_BASE_URL=https://api.x.ai/v1`, `AI_MODEL=grok-4.3`, and `AI_IMAGE_MODEL=grok-imagine-image`. With no `AI_API_KEY`, the panel says so and the rest of the site still runs.
+3. Set `ADMIN_PASSWORD` in the service variables. Optional: set `ADMIN_PATH` to a long unlisted slug so `/admin` is not found.
+4. Optional: set `SITE_URL` (or `NEXT_PUBLIC_SITE_URL`) if the public origin is not `https://simcha.autopilotlabs.dev`. Link previews use this origin for absolute `og:image` URLs. Shipped preview JPEGs live in `public/og`. A design published from the desk also gets its own JPEG under the data volume.
+5. Add a volume mounted at `/app/data` and set `DATA_DIR=/app/data` so messages, uploaded templates, the design assistant, and those preview JPEGs survive deploys.
+6. For the design assistant, set `AI_API_KEY`, `AI_BASE_URL=https://api.x.ai/v1`, `AI_MODEL=grok-4.3`, and `AI_IMAGE_MODEL=grok-imagine-image`. Image generation posts `model` and `prompt` only. With no key, the panel says so and the rest of the site still runs. The public editor helper can change only the open card.
 7. Generate a domain. The server listens on `0.0.0.0` and Railway's `PORT`.
 8. Give the service at least 1 GB of RAM. A status video keeps one Chromium page and one ffmpeg encode at a time. ffmpeg is on the image PATH. Video files are written under the container temp directory and removed after they expire. They do not need the data volume.
 

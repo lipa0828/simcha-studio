@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CardView } from "@/components/CardView";
 import { categoryLabel } from "@/lib/categories";
 import { sampleState } from "@/lib/samples";
+import { adminCsrf, setAdminCsrf } from "@/lib/admin-csrf";
 import type { AssistantState } from "@/lib/assistant-types";
 
 type Payload = AssistantState & { error?: string };
@@ -17,7 +18,8 @@ export function DesignAssistant() {
   async function load() {
     const response = await fetch("/api/admin/ai");
     if (response.status === 401) return;
-    const body = (await response.json()) as Payload;
+    const body = (await response.json()) as Payload & { csrf?: string };
+    if (body.csrf) setAdminCsrf(body.csrf);
     setState(body);
   }
 
@@ -30,15 +32,16 @@ export function DesignAssistant() {
     setError("");
     const response = await fetch("/api/admin/ai", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-csrf-token": adminCsrf() },
       body: JSON.stringify(body),
     });
-    const payload = (await response.json().catch(() => null)) as Payload | null;
+    const payload = (await response.json().catch(() => null)) as (Payload & { csrf?: string }) | null;
     if (!response.ok || !payload) {
       setError("The desk could not reach the assistant.");
       setBusy(false);
       return;
     }
+    if (payload.csrf) setAdminCsrf(payload.csrf);
     setState(payload);
     if (payload.error) setError(payload.error);
     setBusy(false);

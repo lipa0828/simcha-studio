@@ -100,23 +100,44 @@ export async function generateBackground(prompt: string): Promise<Buffer | null>
     "No letters, no words, no calligraphy, no logo, no watermark, no brand mark.",
     "Do not copy any existing card company or its artwork.",
   ].join(" ");
+  // xAI's image endpoint rejects size and quality. Send only model and prompt.
   const response = await postJson(`${cfg.baseUrl}/images/generations`, cfg.apiKey, {
     model: cfg.imageModel,
     prompt: safe,
-    n: 1,
-    size: "1024x1024",
-    response_format: "b64_json",
   });
   if (!response.ok) return null;
-  const data = (await response.json()) as { data?: { b64_json?: string; url?: string }[] };
+  const data = (await response.json()) as {
+    data?: { b64_json?: string; b64?: string; url?: string }[];
+    b64_json?: string;
+    url?: string;
+  };
   const first = data.data?.[0];
-  if (first?.b64_json) return Buffer.from(first.b64_json, "base64");
-  if (first?.url) {
-    const image = await fetch(first.url, { signal: AbortSignal.timeout(30000) });
-    if (!image.ok) return null;
-    return Buffer.from(await image.arrayBuffer());
+  const b64 = first?.b64_json || first?.b64 || data.b64_json;
+  if (typeof b64 === "string" && b64.length > 32 && b64.length < 12_000_000) return Buffer.from(b64, "base64");
+  const imageUrl = first?.url || data.url;
+  if (typeof imageUrl !== "string") return null;
+  return fetchAllowedImage(imageUrl, cfg.baseUrl);
+}
+
+async function fetchAllowedImage(imageUrl: string, baseUrl: string): Promise<Buffer | null> {
+  let parsed: URL;
+  let api: URL;
+  try {
+    parsed = new URL(imageUrl);
+    api = new URL(baseUrl);
+  } catch {
+    return null;
   }
-  return null;
+  const host = parsed.hostname.toLowerCase();
+  const allowed = host === api.hostname.toLowerCase() || host === "x.ai" || host.endsWith(".x.ai");
+  if (parsed.protocol !== "https:" || !allowed) return null;
+  const image = await fetch(parsed, { signal: AbortSignal.timeout(30000), redirect: "error" });
+  if (!image.ok) return null;
+  const type = image.headers.get("content-type") || "";
+  if (!type.startsWith("image/")) return null;
+  const bytes = Buffer.from(await image.arrayBuffer());
+  if (bytes.length < 32 || bytes.length > 8_000_000) return null;
+  return bytes;
 }
 
 async function postJson(url: string, apiKey: string, body: unknown): Promise<Response> {

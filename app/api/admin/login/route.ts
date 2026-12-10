@@ -1,22 +1,28 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, tokenForPassword } from "@/lib/auth";
+import { issueSession, passwordsMatch, setSessionCookie } from "@/lib/auth";
+import { clientIp, loginLocked, noteLoginFailure, noteLoginSuccess } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   if (!process.env.ADMIN_PASSWORD) {
     return NextResponse.json({ error: "Set ADMIN_PASSWORD on the server before signing in." }, { status: 500 });
   }
+  const ip = clientIp(request);
+  if (loginLocked(ip)) {
+    return NextResponse.json({ error: "Too many tries. Wait fifteen minutes." }, { status: 429 });
+  }
   const body = (await request.json().catch(() => null)) as { password?: string } | null;
-  const token = tokenForPassword(String(body?.password || ""));
-  if (!token) return NextResponse.json({ error: "That password does not match." }, { status: 401 });
-  const response = NextResponse.json({ ok: true });
-  response.cookies.set(ADMIN_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 7,
-  });
+  const given = String(body?.password || "").slice(0, 200);
+  if (!passwordsMatch(given)) {
+    noteLoginFailure(ip);
+    return NextResponse.json({ error: "That password does not match." }, { status: 401 });
+  }
+  noteLoginSuccess(ip);
+  const session = issueSession();
+  const response = NextResponse.json({ ok: true, csrf: session.csrf });
+  response.headers.set("Cache-Control", "no-store");
+  setSessionCookie(response, request, session.token, session.maxAge);
   return response;
 }

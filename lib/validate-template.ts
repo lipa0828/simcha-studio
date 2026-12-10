@@ -1,5 +1,6 @@
 import { leafCategories, occasionCategories } from "./categories";
-import type { Template } from "./types";
+import { plainText } from "./plain-text";
+import type { Template, TemplateBlock } from "./types";
 
 const presets = new Set([
   "ivory-double",
@@ -22,7 +23,8 @@ export function validateTemplate(input: unknown): { ok: true; template: Template
   if (!categories.has(value.category)) {
     return { ok: false, error: `category must be one of: ${[...categories].join(", ")}.` };
   }
-  if (!value.name || typeof value.name !== "string") return { ok: false, error: "name is required." };
+  const name = plainText(value.name, 80);
+  if (!name) return { ok: false, error: "name is required." };
   if (!value.art || (value.art.kind !== "photo" && value.art.kind !== "panel")) {
     return { ok: false, error: "art.kind must be photo or panel." };
   }
@@ -35,10 +37,20 @@ export function validateTemplate(input: unknown): { ok: true; template: Template
   for (const block of value.blocks) {
     if (!block?.id || !block.nusach) return { ok: false, error: "Each block needs an id and a nusach object." };
   }
+  const blocks: TemplateBlock[] = value.blocks.map((block) => ({
+    ...block,
+    nusach: {
+      chassidish: plainText(block.nusach?.chassidish, 800),
+      ashkenaz: plainText(block.nusach?.ashkenaz, 800),
+      short: plainText(block.nusach?.short, 800),
+    },
+  }));
   return {
     ok: true,
     template: {
       ...value,
+      name,
+      blocks,
       free: value.free !== false,
       featured: Boolean(value.featured),
       style: value.style || (value.art.kind === "panel" ? "formal" : "moody"),

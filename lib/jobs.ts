@@ -7,6 +7,7 @@ import type { CardState } from "./types";
 export type ExportJob = {
   templateId: string;
   state: CardState;
+  preset?: string;
 };
 
 function jobsDir(): string {

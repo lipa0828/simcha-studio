@@ -21,6 +21,7 @@ import {
   systemPrompt,
 } from "./ai";
 import { dataDir } from "./paths";
+import { plainText } from "./plain-text";
 import { loadTemplates } from "./templates";
 import type { Template } from "./types";
 import { validateTemplate } from "./validate-template";
@@ -183,11 +184,17 @@ async function maybePhoto(id: string, prompt: string, notes: string[]): Promise<
       notes.push("Image generation did not return a picture, so this draft uses an original panel.");
       return undefined;
     }
-    const uploads = path.join(dataDir(), "uploads");
-    fs.mkdirSync(uploads, { recursive: true });
     const ext = image[0] === 0x89 && image[1] === 0x50 ? "png" : "jpg";
     const filename = `${id}.${ext}`;
-    fs.writeFileSync(path.join(uploads, filename), image);
+    if (!/^[a-z0-9-]{3,64}\.(png|jpg)$/.test(filename)) {
+      notes.push("The picture could not be stored, so this draft uses an original panel.");
+      return undefined;
+    }
+    const uploads = path.resolve(dataDir(), "uploads");
+    const dest = path.resolve(uploads, filename);
+    if (!dest.startsWith(uploads + path.sep)) return undefined;
+    fs.mkdirSync(uploads, { recursive: true });
+    fs.writeFileSync(dest, image);
     return `/api/media/${filename}`;
   } catch {
     notes.push("Image generation failed, so this draft uses an original panel.");
@@ -215,7 +222,7 @@ async function applyCreate(action: RawAction, templates: Template[], notes: stri
   const taken = takenIds(templates);
   for (let index = 0; index < count; index += 1) {
     const preset = PANEL_PRESETS[(PANEL_PRESETS.indexOf(start) + index) % PANEL_PRESETS.length] as PanelPreset;
-    const baseName = String(action.name || `${categoryLabel(category)} ${preset}`).slice(0, 70);
+    const baseName = plainText(action.name, 70) || `${categoryLabel(category)} ${preset}`;
     const name = count > 1 ? `${baseName} ${index + 1}` : baseName;
     const id = slugId(category, name, taken);
     taken.add(id);
@@ -249,15 +256,15 @@ function applyWording(template: Template, wording: WordingPatch | undefined): Te
     const patch = wording[block.id];
     if (!patch) return block;
     if (typeof patch === "string") {
-      const text = patch.slice(0, 800);
+      const text = plainText(patch, 800);
       return { ...block, nusach: { chassidish: text, ashkenaz: text, short: text } };
     }
     return {
       ...block,
       nusach: {
-        chassidish: typeof patch.chassidish === "string" ? patch.chassidish.slice(0, 800) : block.nusach.chassidish,
-        ashkenaz: typeof patch.ashkenaz === "string" ? patch.ashkenaz.slice(0, 800) : block.nusach.ashkenaz,
-        short: typeof patch.short === "string" ? patch.short.slice(0, 800) : block.nusach.short,
+        chassidish: typeof patch.chassidish === "string" ? plainText(patch.chassidish, 800) : block.nusach.chassidish,
+        ashkenaz: typeof patch.ashkenaz === "string" ? plainText(patch.ashkenaz, 800) : block.nusach.ashkenaz,
+        short: typeof patch.short === "string" ? plainText(patch.short, 800) : block.nusach.short,
       },
     };
   });
@@ -291,7 +298,7 @@ function applyEdit(action: RawAction, templates: Template[], notes: string[]): s
       })),
     };
   }
-  if (action.name) template = { ...template, name: String(action.name).slice(0, 80) };
+  if (action.name) template = { ...template, name: plainText(action.name, 80) || template.name };
   template = applyWording(template, action.wording);
   rememberDraft(template, `Edited “${found.matches[0].name}”. The live card stays as it is until you publish.`, template.id);
   return template.name;

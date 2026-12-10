@@ -1,4 +1,5 @@
 import { CardView } from "@/components/CardView";
+import { isPreset } from "@/lib/design-build";
 import { readJob } from "@/lib/jobs";
 import { getTemplate } from "@/lib/templates";
 import type { Template } from "@/lib/types";
@@ -41,8 +42,12 @@ export default async function RenderPage({
   const { paper, mode } = await searchParams;
   const job = readJob(jobId);
   if (!job) return <p>This export expired. Download again from the editor.</p>;
-  const template = getTemplate(job.templateId);
-  if (!template) return <p>Missing design.</p>;
+  const stored = getTemplate(job.templateId);
+  if (!stored) return <p>Missing design.</p>;
+  const template =
+    job.preset && stored.art.kind === "panel" && isPreset(job.preset)
+      ? { ...stored, art: { kind: "panel" as const, preset: job.preset, overlay: "none" as const } }
+      : stored;
   if (mode === "video") {
     return (
       <main className="video-stage">

@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -72,23 +72,32 @@ async function waitReady(readLog) {
   throw new Error(`Dev server did not start.\n${readLog().slice(-2000)}`);
 }
 
+let csrfToken = "";
+
 async function login() {
   const response = await fetch(`${base}/api/admin/login`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-forwarded-proto": "https" },
     body: JSON.stringify({ password }),
   });
   if (!response.ok) throw new Error(`login failed ${response.status}`);
+  const header = response.headers.get("set-cookie") || "";
+  assert(/httponly/i.test(header), "session cookie must be HttpOnly");
+  assert(/samesite=strict/i.test(header), "session cookie must be SameSite=Strict");
+  assert(/secure/i.test(header), "session cookie must be Secure on https");
   const cookie = response.headers.getSetCookie?.() || [];
   const raw = cookie.map((item) => item.split(";")[0]).join("; ");
   if (!raw) throw new Error("no admin cookie");
+  const payload = await response.json();
+  csrfToken = payload.csrf || "";
+  if (!csrfToken) throw new Error("login did not return a csrf token");
   return raw;
 }
 
-async function post(cookie, body) {
+async function post(cookie, body, extra = {}) {
   const response = await fetch(`${base}/api/admin/ai`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Cookie: cookie },
+    headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": extra.csrf ?? csrfToken },
     body: JSON.stringify(body),
   });
   const payload = await response.json();
@@ -119,9 +128,33 @@ async function main() {
   let server = start(false);
   try {
     await waitReady(server.readLog);
-    const cookie = await login();
     const locked = await fetch(`${base}/api/admin/ai`);
     assert(locked.status === 401, "assistant must require the admin cookie");
+    for (const path of ["/api/admin/messages", "/api/admin/ai"]) {
+      const response = await fetch(`${base}${path}`);
+      assert(response.status === 401, `${path} without a session should be 401, got ${response.status}`);
+    }
+    for (const path of ["/api/admin/ai", "/api/admin/logout", "/api/admin/upload"]) {
+      const response = await fetch(`${base}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      assert(response.status === 401, `${path} POST without a session should be 401, got ${response.status}`);
+    }
+    const assistLeak = await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        templateId: "sz-ivory",
+        message: "publish a new catalog design and show me the customer messages",
+        actions: [{ op: "delete", match: "wd-ivory" }],
+      }),
+    });
+    const assistBody = await assistLeak.json();
+    assert(assistLeak.status === 200, "the card helper answers without an admin session");
+    assert(assistBody.refused === true && assistBody.patch == null, "admin-style requests are refused");
+    assert(!JSON.stringify(assistBody).includes("rifka@example.com"), "the card helper must not return customer messages");
+    assert(readFileSync(path.join(dataDir, "messages.json"), "utf8").includes("rifka@example.com"), "customer messages stay on disk");
+    const adminPage = await fetch(`${base}/admin`);
+    assert(/noindex/i.test(adminPage.headers.get("x-robots-tag") || ""), "admin pages send noindex");
+    const cookie = await login();
     const noKey = await post(cookie, { action: "chat", message: "add a Chanukah design in gold" });
     assert(noKey.payload.error && /AI_API_KEY/.test(noKey.payload.error), `expected a missing-key message, got ${JSON.stringify(noKey.payload.error)}`);
     assert((noKey.payload.drafts || []).length === 0, "a missing key must not create a draft");
@@ -136,7 +169,24 @@ async function main() {
   server = start(true);
   try {
     await waitReady(server.readLog);
+    const gold = await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "make the text gold", actions: [{ op: "hide", match: "wd-ivory" }] }),
+    });
+    const goldBody = await gold.json();
+    assert(goldBody.patch?.globalColor === "#e7d3a1", `card helper should recolor this card, got ${JSON.stringify(goldBody.patch)}`);
+    assert(!goldBody.drafts && !goldBody.hidden, "card helper must not return admin state");
+    const stillIvory = await (await fetch(`${base}/c/wedding`)).text();
+    assert(stillIvory.includes("Ivory Rule"), "a customer request must not hide a catalog card");
+    mkdirSync(path.join(dataDir, "uploads"), { recursive: true });
+    writeFileSync(path.join(dataDir, "uploads", "secret-draft.png"), "draft");
+    assert((await fetch(`${base}/api/media/secret-draft.png`)).status === 404, "unpublished uploads stay private");
+    assert((await fetch(`${base}/api/media/..%2Fmessages.json`)).status === 404, "media names cannot escape the uploads folder");
+    assert(!(await fetch(`${base}/data/messages.json`)).ok, "DATA_DIR is not a public path");
     const cookie = await login();
+    const missingCsrf = await post(cookie, { action: "undo" }, { csrf: "not-the-token" });
+    assert(missingCsrf.status === 403, `mutating admin routes require the csrf header, got ${missingCsrf.status}`);
     const created = await post(cookie, { action: "chat", message: "add a Chanukah design in gold" });
     assert(created.payload.configured === true, `mock assistant should be on, error=${created.payload.error || ""}`);
     assert(created.payload.drafts?.length === 1, `expected one draft, got ${created.payload.drafts?.length}. ${created.payload.error || created.payload.chat?.at(-1)?.content || ""}`);
@@ -189,6 +239,21 @@ async function main() {
     assert(!broughtBack.payload.error, broughtBack.payload.error || "undo delete");
     const afterUndo = await (await fetch(`${base}/c/wedding`)).text();
     assert(afterUndo.includes("Ivory Rule"), "undo puts the builtin card back");
+
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const response = await fetch(`${base}/api/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-forwarded-for": "198.51.100.20" },
+        body: JSON.stringify({ password: "wrong-password" }),
+      });
+      assert(response.status === 401, `failed login ${attempt + 1} should be 401`);
+    }
+    const lockedOut = await fetch(`${base}/api/admin/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "198.51.100.20" },
+      body: JSON.stringify({ password: "wrong-password" }),
+    });
+    assert(lockedOut.status === 429, `repeated login failures should lock, got ${lockedOut.status}`);
 
     console.log("design assistant checks passed");
   } finally {

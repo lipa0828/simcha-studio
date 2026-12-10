@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBrowser, resetBrowser } from "@/lib/browser";
 import { cleanCardState } from "@/lib/card-request";
 import { deleteJob, writeJob } from "@/lib/jobs";
+import { isPreset } from "@/lib/design-build";
 import { getTemplate } from "@/lib/templates";
 import type { CardState } from "@/lib/types";
 
@@ -19,12 +20,14 @@ export async function POST(request: Request) {
       scale?: number;
       globalColor?: string | null;
       overrides?: unknown;
+      preset?: string;
     };
     const template = getTemplate(String(body.templateId || ""));
     if (!template) return NextResponse.json({ error: "Unknown design." }, { status: 404 });
     const format = body.format === "pdf" ? "pdf" : "png";
     const state: CardState = cleanCardState(body);
-    jobId = writeJob({ templateId: template.id, state });
+    const preset = template.art.kind === "panel" && isPreset(String(body.preset || "")) ? body.preset : undefined;
+    jobId = writeJob({ templateId: template.id, state, preset });
     const port = process.env.PORT || "3000";
     const url = `http://127.0.0.1:${port}/render/${jobId}${format === "pdf" ? "?paper=letter" : ""}`;
     const browser = await getBrowser();

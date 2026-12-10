@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DesignAssistant } from "@/components/DesignAssistant";
+import { adminCsrf, setAdminCsrf } from "@/lib/admin-csrf";
 
 type Message = { id: string; at: string; name: string; email: string; phone?: string; simcha?: string; message: string };
 
@@ -18,8 +19,9 @@ export function AdminClient() {
       setAuthed(false);
       return;
     }
-    const body = (await response.json()) as { messages: Message[] };
+    const body = (await response.json()) as { messages: Message[]; csrf?: string };
     setMessages(body.messages || []);
+    if (body.csrf) setAdminCsrf(body.csrf);
     setAuthed(true);
   }
 
@@ -35,11 +37,12 @@ export function AdminClient() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password }),
     });
+    const body = (await response.json().catch(() => null)) as { error?: string; csrf?: string } | null;
     if (!response.ok) {
-      const body = (await response.json().catch(() => null)) as { error?: string } | null;
       setError(body?.error || "Sign-in failed.");
       return;
     }
+    if (body?.csrf) setAdminCsrf(body.csrf);
     setPassword("");
     await refresh();
   }
@@ -49,7 +52,7 @@ export function AdminClient() {
     setError("");
     setNotice("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/admin/upload", { method: "POST", body: form });
+    const response = await fetch("/api/admin/upload", { method: "POST", body: form, headers: { "x-csrf-token": adminCsrf() } });
     const body = (await response.json().catch(() => null)) as { error?: string; id?: string } | null;
     if (!response.ok) {
       setError(body?.error || "Upload failed.");
@@ -96,7 +99,7 @@ export function AdminClient() {
         <button
           type="button"
           onClick={async () => {
-            await fetch("/api/admin/logout", { method: "POST" });
+            await fetch("/api/admin/logout", { method: "POST", headers: { "x-csrf-token": adminCsrf() } });
             setAuthed(false);
           }}
         >

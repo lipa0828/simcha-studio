@@ -13,7 +13,7 @@ export function Footer() {
         <Link href="/occasions">Occasions</Link>
         <Link href="/free">Free Cards</Link>
         <Link href="/contact">Contact Us</Link>
-        <Link href="/admin">Admin</Link>
+        {process.env.ADMIN_PATH ? null : <Link href="/admin">Admin</Link>}
       </nav>
       <p className="footer-note">Original designs and wording. Hebrew reads right to left, and an English address stays in English.</p>
     </footer>

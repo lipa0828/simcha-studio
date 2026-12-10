@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
 import { StatusVideoPanel } from "@/components/StatusVideoPanel";
+import type { CardPatch } from "@/lib/card-patch";
 import { categoryLabel } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
@@ -20,6 +22,7 @@ export function EditorClient({ template }: { template: Template }) {
   const [selected, setSelected] = useState("title");
   const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
+  const [preset, setPreset] = useState<string | null>(null);
   const [videoStyle, setVideoStyle] = useState<VideoStyleId>("reveal");
   const [music, setMusic] = useState<MusicChoice>("simcha");
   const [audioFile, setAudioFile] = useState<File | null>(null);
@@ -38,7 +41,11 @@ export function EditorClient({ template }: { template: Template }) {
     () => ({ values, nusach, scale, globalColor, overrides }),
     [values, nusach, scale, globalColor, overrides],
   );
-  const blocks = resolveBlocks(template, state);
+  const shown = useMemo(() => {
+    if (!preset || template.art.kind !== "panel") return template;
+    return { ...template, art: { kind: "panel" as const, preset, overlay: "none" as const } };
+  }, [template, preset]);
+  const blocks = resolveBlocks(shown, state);
   const selectedBlock = template.blocks.find((block) => block.id === selected) || template.blocks[0];
   const resolved = blocks.find((block) => block.id === selectedBlock?.id);
   const override: BlockOverride = overrides[selectedBlock?.id || ""] || {};
@@ -76,7 +83,7 @@ export function EditorClient({ template }: { template: Template }) {
       const response = await fetch("/api/export", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId: template.id, format, ...state }),
+        body: JSON.stringify({ templateId: template.id, format, ...state, preset }),
       });
       if (!response.ok) {
         const payload = (await response.json().catch(() => null)) as { error?: string } | null;
@@ -340,11 +347,29 @@ export function EditorClient({ template }: { template: Template }) {
               </label>
             </div>
           ) : null}
+          <CardHelper
+            templateId={template.id}
+            state={state}
+            onPatch={(patch: CardPatch) => {
+              if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
+              if (patch.nusach) changeNusach(patch.nusach);
+              if (typeof patch.scale === "number") setScale(patch.scale);
+              if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
+              if (patch.preset) setPreset(patch.preset);
+              if (patch.overrides) {
+                setOverrides((current) => {
+                  const next = { ...current };
+                  for (const [id, value] of Object.entries(patch.overrides || {})) next[id] = { ...next[id], ...value };
+                  return next;
+                });
+              }
+            }}
+          />
         </form>
 
         <div className="preview-column">
           <div className="preview-frame">
-            <CardView template={template} state={state} interactive selectedId={selected} onSelect={setSelected} />
+            <CardView template={shown} state={state} interactive selectedId={selected} onSelect={setSelected} />
           </div>
           <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
         </div>

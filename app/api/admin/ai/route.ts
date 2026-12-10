@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { currentCsrf, guardAdmin } from "@/lib/auth";
 import {
   assistantState,
   cancelDelete,
@@ -16,19 +16,16 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-async function guard() {
-  if (!(await isAdmin())) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
-  return null;
-}
-
-export async function GET() {
-  const denied = await guard();
+export async function GET(request: Request) {
+  const denied = await guardAdmin(request);
   if (denied) return denied;
-  return NextResponse.json(assistantState());
+  const response = NextResponse.json({ ...assistantState(), csrf: await currentCsrf() });
+  response.headers.set("Cache-Control", "no-store");
+  return response;
 }
 
 export async function POST(request: Request) {
-  const denied = await guard();
+  const denied = await guardAdmin(request, { mutate: true });
   if (denied) return denied;
   const body = (await request.json().catch(() => null)) as { action?: string; message?: string; id?: string; ideaId?: string } | null;
   const action = body?.action || "chat";
