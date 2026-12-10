@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readSession } from "@/lib/auth";
 import { validateCardPatch } from "@/lib/card-patch";
 import { encodeCardLink } from "@/lib/card-link";
 import { startConversation } from "@/lib/conversations";
@@ -16,7 +17,8 @@ export async function POST(request: Request) {
   if (!assistAllowed(clientIp(request))) {
     return NextResponse.json({ error: "Too many requests. Wait a few minutes." }, { status: 429 });
   }
-  const body = (await request.json().catch(() => null)) as { message?: unknown; answers?: GuideAnswers; design?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { message?: unknown; answers?: GuideAnswers; design?: unknown; test?: unknown } | null;
+  const ownerTest = body?.test === true && Boolean(await readSession());
   const message = plainText(body?.message, 400);
   if (!message) return NextResponse.json({ error: "Tell me about the simcha in a sentence." }, { status: 400 });
   if (isNonCardIntent(message)) {
@@ -25,6 +27,7 @@ export async function POST(request: Request) {
       user: message,
       assistant: "I can only fill your card. I can't change the catalog.",
       refused: true,
+      test: ownerTest,
     });
     return NextResponse.json({
       reply: "I can only fill your card. I can't change the catalog.",
@@ -53,6 +56,7 @@ export async function POST(request: Request) {
       user: message,
       assistant: "Pick a simcha and I'll fill a card.",
       refused: false,
+      test: ownerTest,
     });
     return NextResponse.json({ reply: "Pick a simcha and I'll fill a card.", patch: null, templateId: null, refused: false, conversationId });
   }
@@ -63,6 +67,7 @@ export async function POST(request: Request) {
       user: message,
       assistant: "That design is not available.",
       refused: true,
+      test: ownerTest,
     });
     return NextResponse.json({ reply: "That design is not available.", patch: null, templateId: null, refused: true, conversationId });
   }
@@ -80,6 +85,7 @@ export async function POST(request: Request) {
     assistant: reply,
     refused: false,
     outcome: "card-made",
+    test: ownerTest,
   });
   const editorPath = `/editor/${template.id}?d=${encodeCardLink({
     values: patch.values || {},

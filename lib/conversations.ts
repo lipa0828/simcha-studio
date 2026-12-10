@@ -19,6 +19,7 @@ export type ConvEvent = {
   text?: string;
   refused?: boolean;
   outcome?: ConvOutcome;
+  test?: boolean;
 };
 
 export type Conversation = {
@@ -31,6 +32,7 @@ export type Conversation = {
   updatedAt: string;
   outcome: ConvOutcome | "";
   turns: { at: string; role: "user" | "assistant"; text: string; refused: boolean }[];
+  test?: boolean;
 };
 
 const OUTCOMES = new Set<ConvOutcome>(["card-made", "downloaded-png", "downloaded-pdf", "downloaded-video", "abandoned", "refused"]);
@@ -77,6 +79,7 @@ export function startConversation(input: {
   assistant: string;
   refused: boolean;
   outcome?: ConvOutcome;
+  test?: boolean;
 }): string {
   const id = crypto.randomBytes(16).toString("hex");
   const at = new Date().toISOString();
@@ -90,6 +93,7 @@ export function startConversation(input: {
     style: input.style,
     role: "user",
     text: input.user.slice(0, 2000),
+    test: input.test || undefined,
   });
   appendConversation({
     id,
@@ -103,10 +107,11 @@ export function startConversation(input: {
     text: input.assistant.slice(0, 2000),
     refused: input.refused,
     outcome: input.refused ? "refused" : undefined,
+    test: input.test || undefined,
   });
   const outcome = input.refused ? "refused" : input.outcome;
   if (outcome) {
-    appendConversation({ id, at, kind: "outcome", page: input.page, templateId: input.templateId, category: input.category, style: input.style, outcome });
+    appendConversation({ id, at, kind: "outcome", page: input.page, templateId: input.templateId, category: input.category, style: input.style, outcome, test: input.test || undefined });
   }
   return id;
 }
@@ -145,6 +150,7 @@ export function conversationsSince(since: string): Conversation[] {
       updatedAt: event.at,
       outcome: "" as ConvOutcome | "",
       turns: [],
+      test: false,
     };
     current.updatedAt = event.at;
     if (event.templateId) current.templateId = event.templateId;
@@ -153,14 +159,17 @@ export function conversationsSince(since: string): Conversation[] {
     if (event.kind === "turn" && event.role && event.text) {
       current.turns.push({ at: event.at, role: event.role, text: event.text, refused: Boolean(event.refused) });
     }
+    if (event.test) current.test = true;
     if (event.outcome) current.outcome = event.outcome;
     if (!current.outcome && current.turns.some((turn) => turn.refused)) current.outcome = "refused";
     grouped.set(event.id, current);
   }
-  return [...grouped.values()].map((conversation) => ({
-    ...conversation,
-    outcome: conversation.outcome || "abandoned",
-  }));
+  return [...grouped.values()]
+    .filter((conversation) => !conversation.test)
+    .map(({ test: _test, ...conversation }) => ({
+      ...conversation,
+      outcome: conversation.outcome || "abandoned",
+    }));
 }
 
 export type Insights = {

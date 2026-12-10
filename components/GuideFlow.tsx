@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardView } from "@/components/CardView";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { useLocale } from "@/components/LocaleProvider";
 import { encodeCardLink } from "@/lib/card-link";
+import { StatusPhone } from "@/components/StatusPhone";
 import { ChangeAsk } from "@/components/ChangeAsk";
+import { testSample } from "@/lib/test-samples";
+import type { MusicChoice } from "@/lib/video/catalog";
 import { guideMedia, guideNusach, guidePatch, guideValues, pickDesigns, readGuideAnswers, type GuideAnswers, type GuideDensity, type GuideDesign, type GuideLanguage, type GuideStyle } from "@/lib/guide";
 import type { CardPatch } from "@/lib/card-patch";
 import { sampleState } from "@/lib/samples";
@@ -36,6 +39,51 @@ export function GuideFlow({
   const [notice, setNotice] = useState("");
   const [tweak, setTweak] = useState<CardPatch>({});
   const tweakPast = useState<CardPatch[]>([])[0];
+  const [previewMusic, setPreviewMusic] = useState<MusicChoice | null>(null);
+
+  useEffect(() => {
+    function run(detail: { action?: string; slug?: string }) {
+      if (detail.action === "clear") {
+        setAnswers({ language: "hebrew", style: "chassidish" });
+        setPhase("form");
+        setSentence("");
+        setPicked([]);
+        return;
+      }
+      const sample = testSample(detail.slug || "shalom-zachor");
+      const next: GuideAnswers = {
+        category: sample.slug,
+        names: sample.names,
+        parents: sample.parents,
+        when: sample.when,
+        address: sample.address,
+        time: sample.time,
+        language: sample.language,
+        style: "chassidish",
+        density: "wording",
+      };
+      setAnswers(next);
+      if (detail.action === "make") {
+        const options = pickDesigns(designs, next, 4);
+        setPicked(options.length ? options : designs.slice(0, 4));
+        setChosen((options[0] || designs[0])?.id || "");
+        setPhase("examples");
+      } else {
+        setPhase("form");
+      }
+    }
+    try {
+      const saved = sessionStorage.getItem("simcha-test-action");
+      if (saved) run(JSON.parse(saved) as { action?: string; slug?: string });
+    } catch {
+      // Ignore a damaged test note.
+    }
+    function onEvent(event: Event) {
+      run((event as CustomEvent<{ action?: string; slug?: string }>).detail || {});
+    }
+    window.addEventListener("simcha-test", onEvent);
+    return () => window.removeEventListener("simcha-test", onEvent);
+  }, [designs]);
 
   function set<K extends keyof GuideAnswers>(key: K, value: GuideAnswers[K]) {
     setAnswers((current) => ({ ...current, [key]: value }));
@@ -53,7 +101,7 @@ export function GuideFlow({
       const response = await fetch("/api/guide", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: line, answers }),
+        body: JSON.stringify({ message: line, answers, test: sessionStorage.getItem("simcha-owner-test") === "1" }),
       });
       const payload = (await response.json().catch(() => null)) as { answers?: GuideAnswers; error?: string } | null;
       next = { ...next, ...(payload?.answers || readGuideAnswers(line, answers)) };
@@ -153,6 +201,17 @@ export function GuideFlow({
             );
           })}
         </div>
+        {selected && previewState ? (
+          <StatusPhone
+            templateId={selected.id}
+            name={selected.name}
+            state={previewState}
+            music={previewMusic || guideMedia(answers.category || selected.category, answers.style).music}
+            videoStyle={guideMedia(answers.category || selected.category, answers.style).videoStyle}
+            onMusic={setPreviewMusic}
+            still={<CardView template={selected} state={previewState} />}
+          />
+        ) : null}
         {selected ? (
           <ChangeAsk
             templateId={selected.id}

@@ -326,6 +326,26 @@ async function main() {
     const adminPage = await fetch(`${base}/${adminPath}`);
     assert(adminPage.status === 200 && /noindex/i.test(adminPage.headers.get("x-robots-tag") || ""), "the secret path opens the desk");
     const cookie = await login();
+    const homeHtml = await (await fetch(`${base}/`)).text();
+    assert(!homeHtml.includes("Fill test data"), "customers do not see the test bar");
+    const deskHtml = await (await fetch(`${base}/${adminPath}`, { headers: { Cookie: cookie } })).text();
+    assert(deskHtml.includes("Fill test data") && deskHtml.includes("Make test card now"), "a signed-in owner sees the test bar");
+    await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "chanukah PUBLIC-SHOULD-REMAIN-9f3", test: true }),
+    });
+    await fetch(`${base}/api/guide`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie },
+      body: JSON.stringify({ message: "chanukah OWNER-TEST-MARKER-9f3", test: true }),
+    });
+    const digestAfter = await (await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`, {
+      headers: { Authorization: "Bearer digest-test-secret" },
+    })).json();
+    const digestText = JSON.stringify(digestAfter);
+    assert(digestText.includes("PUBLIC-SHOULD-REMAIN-9f3"), "a customer test flag is ignored");
+    assert(!digestText.includes("OWNER-TEST-MARKER-9f3"), "owner test cards stay out of the digest");
     const noKey = await post(cookie, { action: "chat", message: "add a Chanukah design in gold" });
     assert(noKey.payload.error && /AI_API_KEY/.test(noKey.payload.error), `expected a missing-key message, got ${JSON.stringify(noKey.payload.error)}`);
     assert((noKey.payload.drafts || []).length === 0, "a missing key must not create a draft");

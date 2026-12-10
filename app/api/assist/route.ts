@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readSession } from "@/lib/auth";
 import { assistCard } from "@/lib/card-assist";
 import { patchIsEmpty } from "@/lib/card-patch";
 import { startConversation } from "@/lib/conversations";
@@ -14,7 +15,8 @@ export async function POST(request: Request) {
   }
   const length = Number(request.headers.get("content-length") || 0);
   if (length > 12_000) return NextResponse.json({ error: "That request is too large." }, { status: 413 });
-  const body = (await request.json().catch(() => null)) as { templateId?: unknown; message?: unknown; state?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { templateId?: unknown; message?: unknown; state?: unknown; test?: unknown } | null;
+  const ownerTest = body?.test === true && Boolean(await readSession());
   if (!body || typeof body.message !== "string") return NextResponse.json({ error: "Write a short request." }, { status: 400 });
   if (body.message.length > 400) return NextResponse.json({ error: "Keep the request under 400 characters." }, { status: 400 });
   const templateId = typeof body.templateId === "string" ? body.templateId : "";
@@ -31,6 +33,7 @@ export async function POST(request: Request) {
       assistant: result.reply,
       refused: result.refused,
       outcome: !result.refused && result.patch && !patchIsEmpty(result.patch) ? "card-made" : undefined,
+      test: ownerTest,
     });
     return NextResponse.json({ ...result, conversationId });
   } catch (error) {

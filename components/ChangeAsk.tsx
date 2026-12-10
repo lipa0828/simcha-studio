@@ -28,7 +28,12 @@ export function ChangeAsk({
     const response = await fetch("/api/assist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ templateId, message: request.slice(0, 400), state: {} }),
+      body: JSON.stringify({
+        templateId,
+        message: request.slice(0, 400),
+        state: {},
+        test: sessionStorage.getItem("simcha-owner-test") === "1",
+      }),
     });
     const payload = (await response.json().catch(() => null)) as { reply?: string; patch?: CardPatch | null; error?: string } | null;
     if (payload?.patch) onPatch(payload.patch);

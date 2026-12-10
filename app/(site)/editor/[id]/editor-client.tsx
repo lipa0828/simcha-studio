@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { StatusPhone } from "@/components/StatusPhone";
 import { ChangeAsk } from "@/components/ChangeAsk";
 import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
@@ -14,7 +15,8 @@ import { categoryLabel } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
-import { MUSIC_TRACKS, type MusicChoice, type VideoStyleId } from "@/lib/video/catalog";
+import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
+import { testSample } from "@/lib/test-samples";
 import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
@@ -158,6 +160,31 @@ export function EditorClient({ template, initial }: { template: Template; initia
     window.addEventListener("simcha-card-patch", onPatch);
     return () => window.removeEventListener("simcha-card-patch", onPatch);
   }, []);
+
+  useEffect(() => {
+    function apply() {
+      try {
+        const raw = sessionStorage.getItem("simcha-test-action");
+        if (!raw) return;
+        const detail = JSON.parse(raw) as { action?: string; slug?: string };
+        if (detail.action === "clear") {
+          setValues({});
+          return;
+        }
+        if (detail.action !== "fill") return;
+        const sample = testSample(detail.slug || "");
+        if (sample.templateId !== template.id) return;
+        const next: Record<string, string> = {};
+        for (const key of template.fields) if (sample.values[key]) next[key] = sample.values[key];
+        setValues(next);
+      } catch {
+        // A bad test payload should not block the editor.
+      }
+    }
+    apply();
+    window.addEventListener("simcha-test", apply);
+    return () => window.removeEventListener("simcha-test", apply);
+  }, [template.id, template.fields]);
 
   useEffect(() => {
     cancelRef.current = false;
@@ -343,34 +370,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>
               {busy === "pdf" ? "Preparing PDF…" : "Download PDF"}
             </button>
-            <button type="button" className="video-download" disabled={busy !== null} onClick={() => void downloadVideo()}>
-              {busy === "video" ? "Making video…" : "Download video for status"}
-            </button>
           </div>
-          {videoProgress > 0 ? (
-            <div className="video-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(videoProgress * 100)} aria-label="Video progress">
-              <div className="video-progress-track">
-                <span style={{ width: `${Math.round(videoProgress * 100)}%` }} />
-              </div>
-              {videoPhase ? <em>{videoPhase}</em> : null}
-            </div>
-          ) : null}
-          {readyFile?.mime === "video/mp4" ? (
-            <div className="track-swap" role="group" aria-label="Other music">
-              {MUSIC_TRACKS.filter((track) => track.src).map((track) => (
-                <button
-                  key={track.id}
-                  type="button"
-                  className={music === track.id ? "is-on" : ""}
-                  disabled={busy !== null}
-                  onClick={() => void downloadVideo(track.id)}
-                >
-                  {track.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-          {readyFile ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
+          {readyFile && readyFile.mime !== "video/mp4" ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
         </div>
       </div>
       {error ? <p className="error-note">{error}</p> : null}
@@ -657,6 +658,18 @@ export function EditorClient({ template, initial }: { template: Template; initia
             <CardView template={shown} state={state} interactive selectedId={selected} onSelect={setSelected} />
           </div>
           <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
+          <StatusPhone
+            templateId={template.id}
+            name={template.name}
+            state={state}
+            music={music}
+            videoStyle={videoStyle}
+            onMusic={(id) => {
+              musicPinned.current = true;
+              setMusic(id);
+            }}
+            still={<CardView template={shown} state={state} />}
+          />
         </div>
       </div>
     </div>
