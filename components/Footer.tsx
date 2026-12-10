@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
 import { copyrightYear, rightsLine } from "@/lib/copyright";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { siteConfig } from "@/site.config";
 
 export async function Footer() {
-  const jar = await cookies();
-  const reserved = rightsLine(jar.get("simcha_lang")?.value);
+  const locale = await getLocale();
+  const reserved = rightsLine(locale);
   return (
     <footer className="site-footer">
       <div>
@@ -13,13 +14,13 @@ export async function Footer() {
         <p>{siteConfig.tagline}</p>
       </div>
       <nav>
-        <Link href="/simchas">Simchas</Link>
-        <Link href="/occasions">Occasions</Link>
-        <Link href="/free">Free Cards</Link>
-        <Link href="/contact">Contact Us</Link>
-        {process.env.ADMIN_PATH ? null : <Link href="/admin">Admin</Link>}
+        <Link href="/simchas">{t(locale, "simchas")}</Link>
+        <Link href="/occasions">{t(locale, "occasions")}</Link>
+        <Link href="/free">{t(locale, "free")}</Link>
+        <Link href="/contact">{t(locale, "contact")}</Link>
+        {process.env.ADMIN_PATH ? null : <Link href="/admin">{t(locale, "admin")}</Link>}
       </nav>
-      <p className="footer-note">Original designs and wording. Hebrew reads right to left, and an English address stays in English.</p>
+      <p className="footer-note">{t(locale, "rightsNote")}</p>
       <p className="footer-copy">© {copyrightYear()} {siteConfig.name} · {reserved}</p>
     </footer>
   );

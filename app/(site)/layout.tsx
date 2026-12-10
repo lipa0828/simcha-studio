@@ -1,3 +1,4 @@
+import { AskBar } from "@/components/AskBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main>{children}</main>
       <Footer />
+      <AskBar />
     </>
   );
 }

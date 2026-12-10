@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { navCategories } from "@/lib/categories";
 import { siteConfig } from "@/site.config";
+import { useLocale } from "./LocaleProvider";
 import { Logo } from "./Logo";
 
 const LEAVES: Record<string, string> = {
@@ -17,15 +18,16 @@ const LEAVES: Record<string, string> = {
   lchaim: "L'chaim",
 };
 
-const TOP = [
-  { href: "/simchas", label: "Simchas" },
-  { href: "/occasions", label: "Occasions" },
-  { href: "/videos", label: "Videos" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/free", label: "Free Cards" },
+const TOP: { href: string; key: "simchas" | "occasions" | "videos" | "contact" | "free" }[] = [
+  { href: "/simchas", key: "simchas" },
+  { href: "/occasions", key: "occasions" },
+  { href: "/videos", key: "videos" },
+  { href: "/contact", key: "contact" },
+  { href: "/free", key: "free" },
 ];
 
 export function Header() {
+  const { locale, setLocale, text } = useLocale();
   const [sheet, setSheet] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const pinned = useRef(false);
@@ -102,12 +104,16 @@ export function Header() {
           aria-controls="site-menu"
           onClick={() => setSheet((value) => !value)}
         >
-          Menu
+          {text("menu")}
         </button>
+        <div className="lang-switch" role="group" aria-label="Language">
+          <button type="button" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>English</button>
+          <button type="button" aria-pressed={locale === "yi"} onClick={() => setLocale("yi")}>אידיש</button>
+        </div>
         <nav className="top-nav" aria-label="Primary">
           {TOP.map((item) => (
             <Link key={item.href} href={item.href} className={item.href === "/free" ? "free-btn" : undefined}>
-              {item.label}
+              {text(item.key)}
             </Link>
           ))}
         </nav>
@@ -148,7 +154,7 @@ export function Header() {
           <nav id="site-menu" className="nav-sheet-panel" aria-label="Mobile" onClick={(event) => event.stopPropagation()}>
             {TOP.map((item) => (
               <Link key={item.href} href={item.href} onClick={() => setSheet(false)}>
-                {item.label}
+                {text(item.key)}
               </Link>
             ))}
           </nav>

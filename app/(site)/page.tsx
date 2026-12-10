@@ -5,6 +5,8 @@ import { Gallery } from "@/components/Gallery";
 import { navCategories } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
 import { sampleState } from "@/lib/samples";
+import { t } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
 import { getAllTemplates } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
 
@@ -19,7 +21,8 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const locale = await getLocale();
   const templates = getAllTemplates();
   const featured = templates.filter((template) => template.featured).slice(0, 8);
   const hero = templates.find((template) => template.id === "sz-midnight") || featured[0];
@@ -29,13 +32,11 @@ export default function HomePage() {
       <section className="hero">
         <div>
           <p className="eyebrow">{siteConfig.tagline}</p>
-          <h1>A tzetel for the simcha, finished before Shabbos.</h1>
-          <p className="lede">
-            Pick a design, type the names, the parsha, and the address. The card updates while you write. Download a sharp PNG and a letter-size PDF, with Hebrew set right to left.
-          </p>
+          <h1>{t(locale, "heroTitle")}</h1>
+          <p className="lede">{t(locale, "heroLede")}</p>
           <div className="hero-actions">
-            <Link className="btn solid" href="/start">Make my card</Link>
-            <Link className="btn ghost" href="/simchas">Browse simchas</Link>
+            <Link className="btn solid" href="/start">{t(locale, "makeCard")}</Link>
+            <Link className="btn ghost" href="/simchas">{t(locale, "browse")}</Link>
           </div>
         </div>
         {hero ? (
@@ -47,26 +48,26 @@ export default function HomePage() {
 
       <section className="bento" aria-label="Highlights">
         <Link className="bento-card bento-make" href="/start">
-          <p className="eyebrow">Make my card with AI</p>
-          <h2>Tell us the simcha. We set the card.</h2>
-          <p>Names, parsha, address, and the wording, in one step.</p>
+          <p className="eyebrow">{t(locale, "bentoAi")}</p>
+          <h2>{t(locale, "bentoAiTitle")}</h2>
+          <p>{t(locale, "bentoAiBody")}</p>
         </Link>
         <Link className="bento-card" href="/simchas">
-          <p className="eyebrow">Categories</p>
-          <h2>Every simcha</h2>
-          <p>From a shalom zachor to sheva brachos.</p>
+          <p className="eyebrow">{t(locale, "bentoCats")}</p>
+          <h2>{t(locale, "bentoCatsTitle")}</h2>
+          <p>{t(locale, "bentoCatsBody")}</p>
         </Link>
         <Link className="bento-card" href="/videos">
-          <p className="eyebrow">Videos</p>
-          <h2>Status films</h2>
-          <p>A short vertical video with music matched to the occasion.</p>
+          <p className="eyebrow">{t(locale, "bentoVid")}</p>
+          <h2>{t(locale, "bentoVidTitle")}</h2>
+          <p>{t(locale, "bentoVidBody")}</p>
         </Link>
         <div className="bento-card bento-wide">
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">{t(locale, "how")}</p>
           <div className="steps">
-            <article className="step"><span>01</span><h3>Pick a design</h3><p>Each card already has Hebrew wording for that simcha.</p></article>
-            <article className="step"><span>02</span><h3>Type your details</h3><p>Names, parsha, time, hall, and a street address in English.</p></article>
-            <article className="step"><span>03</span><h3>Download</h3><p>A high-resolution PNG for WhatsApp, and a letter-size PDF to print.</p></article>
+            <article className="step"><span>01</span><h3>{t(locale, "step1")}</h3><p>{t(locale, "step1b")}</p></article>
+            <article className="step"><span>02</span><h3>{t(locale, "step2")}</h3><p>{t(locale, "step2b")}</p></article>
+            <article className="step"><span>03</span><h3>{t(locale, "step3")}</h3><p>{t(locale, "step3b")}</p></article>
           </div>
         </div>
       </section>

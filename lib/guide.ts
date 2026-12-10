@@ -174,11 +174,32 @@ export function preferCustomerScript(source: string, extracted: GuideAnswers, fa
   return { answers, reask };
 }
 
+export function rankDesigns(designs: GuideDesign[], answers: GuideAnswers): GuideDesign[] {
+  const pool = designs.filter((design) => !answers.category || design.category === answers.category);
+  return (pool.length ? pool : designs).slice().sort((a, b) => score(b, answers) - score(a, answers) || a.id.localeCompare(b.id));
+}
+
 export function pickDesign(designs: GuideDesign[], answers: GuideAnswers, lockedId?: string): GuideDesign | null {
   if (lockedId) return designs.find((design) => design.id === lockedId) || null;
-  const pool = designs.filter((design) => !answers.category || design.category === answers.category);
-  const ranked = (pool.length ? pool : designs).slice().sort((a, b) => score(b, answers) - score(a, answers));
-  return ranked[0] || null;
+  return rankDesigns(designs, answers)[0] || null;
+}
+
+export function pickDesigns(designs: GuideDesign[], answers: GuideAnswers, count = 4): GuideDesign[] {
+  const ranked = rankDesigns(designs, answers);
+  const picked: GuideDesign[] = [];
+  const seen = new Set<string>();
+  for (const design of ranked) {
+    const key = `${design.art}-${design.style}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(design);
+    if (picked.length >= count) return picked;
+  }
+  for (const design of ranked) {
+    if (picked.length >= count) break;
+    if (!picked.some((item) => item.id === design.id)) picked.push(design);
+  }
+  return picked;
 }
 
 function score(design: GuideDesign, answers: GuideAnswers): number {

@@ -134,6 +134,31 @@ export function EditorClient({ template, initial }: { template: Template; initia
   }, [template.id, template.style]);
 
   useEffect(() => {
+    function onPatch(event: Event) {
+      const patch = (event as CustomEvent<CardPatch>).detail;
+      if (!patch) return;
+      note();
+      if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
+      if (patch.nusach) setNusach(patch.nusach);
+      if (typeof patch.scale === "number") setScale(patch.scale);
+      if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
+      if (patch.preset) setPreset(patch.preset);
+      if (patch.frame) setFrame(patch.frame);
+      if (patch.background !== undefined) setBackground(patch.background);
+      if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
+      if (patch.overrides) {
+        setOverrides((current) => {
+          const next = { ...current };
+          for (const [id, value] of Object.entries(patch.overrides || {})) next[id] = { ...next[id], ...value };
+          return next;
+        });
+      }
+    }
+    window.addEventListener("simcha-card-patch", onPatch);
+    return () => window.removeEventListener("simcha-card-patch", onPatch);
+  }, []);
+
+  useEffect(() => {
     cancelRef.current = false;
     function onKey(event: KeyboardEvent) {
       if (!(event.ctrlKey || event.metaKey)) return;
