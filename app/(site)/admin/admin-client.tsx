@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DesignAssistant } from "@/components/DesignAssistant";
 
 type Message = { id: string; at: string; name: string; email: string; phone?: string; simcha?: string; message: string };
 
@@ -76,6 +77,7 @@ export function AdminClient() {
   }
 
   return (
+    <>
     <div className="admin-layout">
       <form className="admin-card" onSubmit={upload}>
         <h2>Add a design</h2>
@@ -116,5 +118,7 @@ export function AdminClient() {
         </div>
       </div>
     </div>
+    <DesignAssistant />
+    </>
   );
 }
