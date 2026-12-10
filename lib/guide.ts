@@ -102,7 +102,7 @@ export function validateGuideExtraction(input: unknown): GuideAnswers {
   return out;
 }
 
-export async function extractGuideAnswers(text: string, current: GuideAnswers = {}): Promise<{ answers: GuideAnswers; reask: boolean }> {
+export async function extractGuideAnswers(text: string, current: GuideAnswers = {}, notes = ""): Promise<{ answers: GuideAnswers; reask: boolean }> {
   const fallback = readGuideAnswers(text, current);
   if (!assistantReady()) return { answers: fallback, reask: false };
   try {
@@ -119,7 +119,8 @@ export async function extractGuideAnswers(text: string, current: GuideAnswers = 
           "Copy names, parsha, time, and place verbatim in the script the customer used. Never transliterate Hebrew or Yiddish into English.",
           "Do not write Horowitz, Parshat, Maariv, or 'half an hour' if they wrote those words in Hebrew letters.",
           "If the card language is Hebrew or Yiddish, names, father, mother, when, and time must be Hebrew letters. A street they typed in English may stay in English.",
-        ].join("\n"),
+          notes,
+        ].filter(Boolean).join("\n"),
       },
       { role: "user", content: text.slice(0, 400) },
     ]);

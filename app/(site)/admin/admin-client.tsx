@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CustomerQuestions } from "@/components/CustomerQuestions";
 import { DesignAssistant } from "@/components/DesignAssistant";
 import { adminCsrf, setAdminCsrf } from "@/lib/admin-csrf";
 
@@ -122,6 +123,7 @@ export function AdminClient() {
       </div>
     </div>
     <DesignAssistant />
+    <CustomerQuestions />
     </>
   );
 }

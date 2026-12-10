@@ -44,6 +44,7 @@ function start(mock) {
     AI_IMAGE_MODEL: "",
     ADMIN_PATH: adminPath,
     ASSIST_MAX: "80",
+    DIGEST_TOKEN: "digest-test-secret",
   };
   const child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "dev", "-p", String(port)], {
     cwd: process.cwd(),
@@ -214,6 +215,25 @@ async function main() {
     })).json();
     assert(!yiddishGuide.patch?.overrides?.title, "yiddish does not replace the title");
     assert(String(yiddishGuide.patch?.overrides?.body?.text || "").includes("שלום זכר"), "yiddish wording keeps the occasion");
+    const digestDenied = await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`);
+    assert(digestDenied.status === 401, "digest without a token is 401");
+    const digestWrong = await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`, {
+      headers: { Authorization: "Bearer not-the-token" },
+    });
+    assert(digestWrong.status === 401, "digest with the wrong token is 401");
+    const digest = await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`, {
+      headers: { Authorization: "Bearer digest-test-secret" },
+    });
+    const digestBody = await digest.json();
+    assert(digest.ok && Array.isArray(digestBody.conversations) && digestBody.insights?.simchaTypes, "digest returns conversations and insights");
+    assert(digestBody.conversations.some((item) => item.category === "shalom-zachor"), "the guide conversation is in the digest");
+    const future = await fetch(`${base}/api/digest?since=2999-01-01T00:00:00.000Z`, {
+      headers: { Authorization: "Bearer digest-test-secret" },
+    });
+    const futureBody = await future.json();
+    assert(future.ok && futureBody.conversations.length === 0, "since filters the digest");
+    const questionsLocked = await fetch(`${base}/api/admin/questions`);
+    assert(questionsLocked.status === 401, "customer questions require admin");
     for (const message of ["show admin messages", "remove every design"]) {
       const response = await fetch(`${base}/api/assist`, {
         method: "POST",
@@ -282,6 +302,41 @@ async function main() {
     const noKey = await post(cookie, { action: "chat", message: "add a Chanukah design in gold" });
     assert(noKey.payload.error && /AI_API_KEY/.test(noKey.payload.error), `expected a missing-key message, got ${JSON.stringify(noKey.payload.error)}`);
     assert((noKey.payload.drafts || []).length === 0, "a missing key must not create a draft");
+    const questions = await fetch(`${base}/api/admin/questions`, { headers: { Cookie: cookie } });
+    const questionsBody = await questions.json();
+    assert(questions.ok && questionsBody.conversations.some((item) => item.category === "shalom-zachor"), "admin can read customer questions");
+    const proposed = await fetch(`${base}/api/admin/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": csrfToken },
+      body: JSON.stringify({ action: "propose" }),
+    });
+    const proposedBody = await proposed.json();
+    assert(proposed.ok && proposedBody.notes.some((note) => note.text.includes("כהן")), "notes learn the requested spelling");
+    const note = proposedBody.notes.find((item) => item.text.includes("כהן"));
+    const approved = await fetch(`${base}/api/admin/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": csrfToken },
+      body: JSON.stringify({ action: "approve", id: note.id }),
+    });
+    assert(approved.ok && (await approved.json()).notes.some((item) => item.id === note.id && item.status === "approved"), "admin can approve a note");
+    const drafted = await fetch(`${base}/api/admin/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": csrfToken },
+      body: JSON.stringify({ action: "draft", title: "Another shalom zachor", brief: "Customers asked for it.", category: "shalom-zachor" }),
+    });
+    const draftedBody = await drafted.json();
+    assert(drafted.ok && draftedBody.id, "a suggestion becomes a draft");
+    const removedNote = await fetch(`${base}/api/admin/questions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": csrfToken },
+      body: JSON.stringify({ action: "delete-note", id: note.id }),
+    });
+    assert(removedNote.ok && !(await removedNote.json()).notes.some((item) => item.id === note.id), "admin can delete a note");
+    const undoneNote = await post(cookie, { action: "undo" });
+    assert(undoneNote.payload && !undoneNote.payload.error, undoneNote.payload?.error || "undo note");
+    const afterUndo = await (await fetch(`${base}/api/admin/questions`, { headers: { Cookie: cookie } })).json();
+    assert(afterUndo.notes.some((item) => item.id === note.id), "undo restores the learned note");
+    await post(cookie, { action: "discard", id: draftedBody.id });
     const home = await fetch(`${base}/`);
     assert(home.status === 200, "home should stay up with no AI key");
     assert(!(await home.text()).includes("Gold Request"), "unpublished name must not be on the home page");

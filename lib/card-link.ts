@@ -8,6 +8,7 @@ export type CardLinkState = {
   overrides?: Overrides;
   videoStyle?: VideoStyleId;
   music?: MusicChoice;
+  conversationId?: string;
 };
 
 export function encodeCardLink(state: CardLinkState): string {
@@ -52,6 +53,7 @@ export function decodeCardLink(value: string | undefined, fields: string[]): Car
       overrides,
       videoStyle: typeof parsed.videoStyle === "string" && isVideoStyle(parsed.videoStyle) ? parsed.videoStyle : undefined,
       music: typeof parsed.music === "string" && isMusicChoice(parsed.music) && parsed.music !== "upload" ? parsed.music : undefined,
+      conversationId: typeof parsed.conversationId === "string" && /^[a-f0-9]{32}$/.test(parsed.conversationId) ? parsed.conversationId : undefined,
     };
   } catch {
     return null;

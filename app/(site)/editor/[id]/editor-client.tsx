@@ -201,6 +201,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
       const blob = await response.blob();
       const filename = `${template.id}.${format}`;
       setReadyFile({ blob, filename, mime: format === "pdf" ? "application/pdf" : "image/png" });
+      if (initial?.conversationId) {
+        void fetch("/api/conversations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: initial.conversationId, outcome: format === "pdf" ? "downloaded-pdf" : "downloaded-png" }),
+        });
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -257,6 +264,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
       const blob = await fileRes.blob();
       const filename = `${template.id}-status.mp4`;
       setReadyFile({ blob, filename, mime: "video/mp4" });
+      if (initial?.conversationId) {
+        void fetch("/api/conversations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: initial.conversationId, outcome: "downloaded-video" }),
+        });
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;

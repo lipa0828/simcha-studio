@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { assistCard } from "@/lib/card-assist";
+import { patchIsEmpty } from "@/lib/card-patch";
+import { startConversation } from "@/lib/conversations";
 import { assistAllowed, clientIp } from "@/lib/rate-limit";
+import { getTemplate } from "@/lib/templates";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +21,18 @@ export async function POST(request: Request) {
   if (!/^[a-z0-9-]{3,64}$/.test(templateId)) return NextResponse.json({ error: "Unknown design." }, { status: 404 });
   try {
     const result = await assistCard(templateId, body.message, body.state ?? {});
-    return NextResponse.json(result);
+    const template = getTemplate(templateId);
+    const conversationId = startConversation({
+      page: "editor",
+      templateId,
+      category: template?.category,
+      style: template?.style,
+      user: body.message,
+      assistant: result.reply,
+      refused: result.refused,
+      outcome: !result.refused && result.patch && !patchIsEmpty(result.patch) ? "card-made" : undefined,
+    });
+    return NextResponse.json({ ...result, conversationId });
   } catch (error) {
     const message = error instanceof Error ? error.message : "The helper failed.";
     return NextResponse.json({ reply: message, patch: null, refused: false, configured: true }, { status: 502 });

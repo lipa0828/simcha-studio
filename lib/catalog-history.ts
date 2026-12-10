@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { readNotes, writeNotes, type LearnedNote } from "./learned-notes";
 import { dataDir } from "./paths";
 import { readDrafts, readState, removeDraft, studioDir, writeDraft, writeState } from "./studio-store";
 import type { Template } from "./types";
@@ -17,6 +18,7 @@ export type CatalogVersion = {
   hidden: Record<string, HiddenSnap>;
   deleted: Record<string, HiddenSnap>;
   drafts: DraftRecord[];
+  notes?: LearnedNote[];
 };
 
 type HistoryFile = { cursor: number; versions: CatalogVersion[] };
@@ -70,11 +72,18 @@ function capture(summary: string, source: CatalogVersion["source"]): CatalogVers
     hidden: state.hidden,
     deleted: state.deleted,
     drafts: readDrafts(),
+    notes: readNotes(),
   };
 }
 
 function overlayKey(version: CatalogVersion): string {
-  return JSON.stringify({ custom: version.custom, hidden: version.hidden, deleted: version.deleted, drafts: version.drafts });
+  return JSON.stringify({
+    custom: version.custom,
+    hidden: version.hidden,
+    deleted: version.deleted,
+    drafts: version.drafts,
+    notes: version.notes || [],
+  });
 }
 
 function apply(version: CatalogVersion): void {
@@ -98,6 +107,7 @@ function apply(version: CatalogVersion): void {
   for (const draft of version.drafts || []) {
     if (/^[a-z0-9-]{3,64}$/.test(draft.id)) writeDraft(draft);
   }
+  if (Array.isArray(version.notes)) writeNotes(version.notes);
 }
 
 export function beginCatalogChange(): void {
