@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
+import { publishedOgExists } from "@/lib/og-preview";
 import { getSiteUrl } from "@/lib/site-url";
 import { siteConfig } from "@/site.config";
 
@@ -23,6 +24,7 @@ export function existingOg(publicPath: string): string {
 
 export function ogImage(kind: "c" | "editor" | "page", id: string): string {
   if (!/^[a-z0-9-]+$/i.test(id)) return "/og/default.jpg";
+  if (kind === "editor" && publishedOgExists(id)) return `/api/og/${id}`;
   return existingOg(`/og/${kind}/${id}.jpg`);
 }
 

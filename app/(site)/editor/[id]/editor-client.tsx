@@ -79,6 +79,23 @@ export function EditorClient({ template }: { template: Template }) {
   }
 
   useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("simcha-guide");
+      if (!raw) return;
+      sessionStorage.removeItem("simcha-guide");
+      const saved = JSON.parse(raw) as { templateId?: string; values?: Record<string, string>; nusach?: Nusach; videoStyle?: VideoStyleId; music?: MusicChoice };
+      if (saved.templateId !== template.id) return;
+      note();
+      if (saved.values) setValues(saved.values);
+      if (saved.nusach) setNusach(saved.nusach);
+      if (saved.videoStyle) setVideoStyle(saved.videoStyle);
+      if (saved.music && saved.music !== "upload") setMusic(saved.music);
+    } catch {
+      // A bad saved draft should not block the editor.
+    }
+  }, [template.id]);
+
+  useEffect(() => {
     cancelRef.current = false;
     function onKey(event: KeyboardEvent) {
       if (!(event.ctrlKey || event.metaKey)) return;
@@ -237,6 +254,7 @@ export function EditorClient({ template }: { template: Template }) {
             {template.name}
           </p>
           <h1>{template.name}</h1>
+          <p className="crumb"><Link href={`/start?design=${template.id}`}>Do it for me</Link></p>
         </div>
         <div className="download-stack">
           <div className="download-bar">

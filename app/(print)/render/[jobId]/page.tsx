@@ -48,6 +48,15 @@ export default async function RenderPage({
     job.preset && stored.art.kind === "panel" && isPreset(job.preset)
       ? { ...stored, art: { kind: "panel" as const, preset: job.preset, overlay: "none" as const } }
       : stored;
+  if (mode === "og") {
+    return (
+      <main className="og-stage">
+        <div className="og-card">
+          <CardView template={template} state={job.state} />
+        </div>
+      </main>
+    );
+  }
   if (mode === "video") {
     return (
       <main className="video-stage">

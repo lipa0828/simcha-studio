@@ -3,6 +3,8 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { guardAdmin } from "@/lib/auth";
 import { beginCatalogChange, commitCatalogChange } from "@/lib/catalog-history";
+import { writeOgPreview } from "@/lib/og-preview";
+import { getTemplate } from "@/lib/templates";
 import { dataDir } from "@/lib/paths";
 import { validateTemplate } from "@/lib/validate-template";
 import type { Template } from "@/lib/types";
@@ -49,5 +51,7 @@ export async function POST(request: Request) {
   beginCatalogChange();
   fs.writeFileSync(path.join(customDir, `${template.id}.json`), JSON.stringify(template, null, 2));
   commitCatalogChange(`Uploaded “${template.name}”. Undo removes it from the shelf.`, "manual");
+  const saved = getTemplate(template.id);
+  if (saved) await writeOgPreview(saved);
   return NextResponse.json({ ok: true, id: template.id });
 }

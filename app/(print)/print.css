@@ -1,4 +1,14 @@
 .print-root { margin: 0; background: transparent; }
+.og-stage {
+  width: 1200px;
+  height: 630px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f1e7;
+  overflow: hidden;
+}
+.og-card { height: 560px; width: calc(560px * 0.75); }
 .png-stage { min-height: 100vh; display: flex; justify-content: center; background: transparent; }
 .png-card { width: 1200px; }
 .paper-sheet {

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { currentCsrf, guardAdmin } from "@/lib/auth";
+import { writeOgPreview } from "@/lib/og-preview";
+import { getTemplate } from "@/lib/templates";
 import {
   assistantState,
   cancelDelete,
@@ -33,7 +35,13 @@ export async function POST(request: Request) {
   if (action === "chat") return NextResponse.json(await chat(String(body?.message || "")));
   if (action === "ideas") return NextResponse.json(await suggestFromCustomers());
   if (action === "create-idea") return NextResponse.json(await createIdea(String(body?.ideaId || "")));
-  if (action === "publish") return NextResponse.json(publishDraft(String(body?.id || "")));
+  if (action === "publish") {
+    const id = String(body?.id || "");
+    const result = publishDraft(id);
+    const template = getTemplate(id);
+    if (template && !result.error) await writeOgPreview(template);
+    return NextResponse.json(result);
+  }
   if (action === "discard") return NextResponse.json(discardDraft(String(body?.id || "")));
   if (action === "confirm-delete") return NextResponse.json(confirmDelete(String(body?.id || "")));
   if (action === "cancel-delete") return NextResponse.json(cancelDelete(String(body?.id || "")));

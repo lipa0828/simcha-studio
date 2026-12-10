@@ -299,6 +299,18 @@ textarea { min-height: 88px; resize: vertical; }
 .ai-idea p, .ai-row span { margin: 0; }
 .ai-desk button.is-solid { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
 .ai-desk button:disabled { opacity: 0.55; cursor: not-allowed; }
+.guide { display: grid; gap: 14px; max-width: 720px; margin: 0 auto 48px; }
+.guide h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+.guide-chat, .guide-block, .guide-ready { display: grid; gap: 10px; }
+.guide-choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.guide-choice { text-align: left; min-height: 64px; border-radius: 16px; padding: 14px 16px; background: var(--white); border: 1px solid var(--line); }
+.guide-choice small { display: block; color: var(--gold); font-family: var(--hebrew); }
+.guide-choice strong { font-size: 1.15rem; }
+.guide-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-go { min-height: 56px; font-size: 1.1rem; }
+.guide-preview { width: min(280px, 70%); margin: 0 auto; }
+.guide-progress { margin: 0; color: var(--ink-soft); }
+@media (min-width: 720px) { .guide-choices { grid-template-columns: 1fr 1fr; } }
 .card-helper { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .card-helper textarea { min-height: 64px; }
 

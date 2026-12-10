@@ -34,8 +34,8 @@ export default function HomePage() {
             Pick a design, type the names, the parsha, and the address. The card updates while you write. Download a sharp PNG and a letter-size PDF, with Hebrew set right to left.
           </p>
           <div className="hero-actions">
-            <Link className="btn solid" href="/simchas">Browse simchas</Link>
-            <Link className="btn ghost" href="/c/its-a-boy">It&apos;s a Boy</Link>
+            <Link className="btn solid" href="/start">Make my card</Link>
+            <Link className="btn ghost" href="/simchas">Browse simchas</Link>
           </div>
         </div>
         {hero ? (
