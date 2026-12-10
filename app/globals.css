@@ -308,6 +308,18 @@ textarea { min-height: 88px; resize: vertical; }
 .guide-choice strong { font-size: 1.15rem; }
 .guide-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .guide-go { min-height: 56px; font-size: 1.1rem; }
+.whatsapp-box { display: grid; gap: 8px; margin-top: 10px; }
+.whatsapp-send {
+  min-height: 56px;
+  border: 0;
+  border-radius: 999px;
+  background: #128c7e;
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 12px 18px;
+}
+.share-page { display: grid; gap: 12px; max-width: 640px; }
+.share-download { justify-self: start; min-height: 56px; display: inline-flex; align-items: center; }
 .guide-preview { width: min(280px, 70%); margin: 0 auto; }
 .guide-progress { margin: 0; color: var(--ink-soft); }
 @media (min-width: 720px) { .guide-choices { grid-template-columns: 1fr 1fr; } }

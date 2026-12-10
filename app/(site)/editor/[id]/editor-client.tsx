@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
+import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { StatusVideoPanel } from "@/components/StatusVideoPanel";
+import { matchSoundtrack } from "@/lib/video/match";
 import type { CardPatch } from "@/lib/card-patch";
 import { categoryLabel } from "@/lib/categories";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
@@ -23,8 +25,12 @@ export function EditorClient({ template }: { template: Template }) {
   const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
   const [preset, setPreset] = useState<string | null>(null);
-  const [videoStyle, setVideoStyle] = useState<VideoStyleId>("reveal");
-  const [music, setMusic] = useState<MusicChoice>("simcha");
+  const opening = matchSoundtrack({ category: template.category, style: template.style });
+  const [videoStyle, setVideoStyle] = useState<VideoStyleId>(opening.videoStyle);
+  const [music, setMusic] = useState<MusicChoice>(opening.music);
+  const [musicReason, setMusicReason] = useState(opening.reason);
+  const [readyFile, setReadyFile] = useState<{ blob: Blob; filename: string; mime: string } | null>(null);
+  const musicPinned = useRef(false);
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
@@ -90,10 +96,31 @@ export function EditorClient({ template }: { template: Template }) {
       if (saved.nusach) setNusach(saved.nusach);
       if (saved.videoStyle) setVideoStyle(saved.videoStyle);
       if (saved.music && saved.music !== "upload") setMusic(saved.music);
+      musicPinned.current = true;
     } catch {
       // A bad saved draft should not block the editor.
     }
   }, [template.id]);
+
+  useEffect(() => {
+    let cancel = false;
+    void fetch("/api/soundtrack", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: template.id, mood: template.style }),
+    })
+      .then((response) => response.json())
+      .then((payload: { music?: MusicChoice; videoStyle?: VideoStyleId; reason?: string }) => {
+        if (cancel || musicPinned.current || !payload?.music || !payload.videoStyle) return;
+        setMusic(payload.music);
+        setVideoStyle(payload.videoStyle);
+        if (payload.reason) setMusicReason(payload.reason);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancel = true;
+    };
+  }, [template.id, template.style]);
 
   useEffect(() => {
     cancelRef.current = false;
@@ -171,10 +198,12 @@ export function EditorClient({ template }: { template: Template }) {
         throw new Error(payload?.error || "Download failed.");
       }
       const blob = await response.blob();
+      const filename = `${template.id}.${format}`;
+      setReadyFile({ blob, filename, mime: format === "pdf" ? "application/pdf" : "image/png" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${template.id}.${format}`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -225,10 +254,12 @@ export function EditorClient({ template }: { template: Template }) {
       const fileRes = await fetch(`/api/video/${payload.id}/file`, { cache: "no-store" });
       if (!fileRes.ok) throw new Error("The video file was not ready.");
       const blob = await fileRes.blob();
+      const filename = `${template.id}-status.mp4`;
+      setReadyFile({ blob, filename, mime: "video/mp4" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${template.id}-status.mp4`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -276,6 +307,7 @@ export function EditorClient({ template }: { template: Template }) {
               {videoPhase ? <em>{videoPhase}</em> : null}
             </div>
           ) : null}
+          {readyFile ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
         </div>
       </div>
       {error ? <p className="error-note">{error}</p> : null}
@@ -294,11 +326,18 @@ export function EditorClient({ template }: { template: Template }) {
 
           <StatusVideoPanel
             styleId={videoStyle}
-            onStyle={setVideoStyle}
+            onStyle={(id) => {
+              musicPinned.current = true;
+              setVideoStyle(id);
+            }}
             music={music}
-            onMusic={setMusic}
+            onMusic={(id) => {
+              musicPinned.current = true;
+              setMusic(id);
+            }}
             file={audioFile}
             onFile={setAudioFile}
+            reason={musicReason}
           />
 
           <div className="field-grid">

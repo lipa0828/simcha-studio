@@ -38,7 +38,7 @@ npm start
 1. Choose a simcha in the second header row.
 2. Open a design. Load the sample if you want a starting point, then replace the names, parsha, time, hall, and street address.
 3. Switch nusach (Chassidish, Ashkenaz, Short), change size and color, and nudge any line up or down.
-4. Download PNG, PDF, or a video for WhatsApp status. The video is a vertical MP4 of this card. Pick Reveal, Glow, or Sparkle, then Simcha, Niggun, Hora, no music, or your own audio file. Preview a track before you render.
+4. Download PNG, PDF, or a video for WhatsApp status. The video is a vertical MP4 of this card. The studio picks a track and animation for the simcha (Simcha for a joyful wedding, Niggun when it is calm, Hora for an upbeat bar mitzvah). You can still change them. After a file is ready, Send to WhatsApp shares it from the phone, or opens WhatsApp with a link that lasts seven days.
 
 Hebrew is set right to left. A line that starts with English, such as a street address, stays left to right.
 

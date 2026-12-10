@@ -159,6 +159,37 @@ async function main() {
     assert((await fetch(`${base}/api/og/not-a-real-design`)).status === 404, "unknown designs have no preview");
     const editorHtml = await (await fetch(`${base}/editor/sz-ivory`)).text();
     assert(editorHtml.includes("/api/og/sz-ivory"), "the editor page points WhatsApp at the generated preview");
+    const weddingTrack = await fetch(`${base}/api/soundtrack`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "wd-chuppah" }),
+    });
+    const weddingBody = await weddingTrack.json();
+    assert(weddingBody.music === "simcha" && weddingBody.videoStyle === "glow", `wedding should use Simcha, got ${weddingBody.music}`);
+    const mitzvah = await (await fetch(`${base}/api/soundtrack`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "bm-navy" }),
+    })).json();
+    assert(mitzvah.music === "hora", "bar mitzvah should use Hora");
+    const bris = await (await fetch(`${base}/api/soundtrack`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "br-ivory" }),
+    })).json();
+    assert(bris.music === "niggun", "a quiet bris should use Niggun");
+    const png = new Blob([Buffer.alloc(64, 7)], { type: "image/png" });
+    const form = new FormData();
+    form.set("file", png, "card.png");
+    form.set("templateId", "sz-ivory");
+    form.set("phone", "+1 (555) 123-4567");
+    const shared = await fetch(`${base}/api/share`, { method: "POST", body: form });
+    const sharedBody = await shared.json();
+    assert(shared.ok && sharedBody.whatsapp.includes("wa.me/15551234567"), "WhatsApp fallback includes the phone number");
+    const sharePage = await (await fetch(`${base}/share/${sharedBody.id}`)).text();
+    assert(sharePage.includes("og:image") || sharePage.includes("og:image:url") || sharePage.includes("/api/og/") || sharePage.includes("/og/"), "the share page has an Open Graph image");
+    assert((await fetch(`${base}/api/share/${sharedBody.id}`)).status === 200, "the shared file can be downloaded");
+    assert((await fetch(`${base}/api/share/not-a-real-id`)).status === 404, "share ids are exact");
     const assistLeak = await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

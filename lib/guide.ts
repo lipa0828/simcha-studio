@@ -1,5 +1,6 @@
 import type { CardPatch } from "./card-patch";
 import { isMusicChoice, isVideoStyle, type MusicChoice, type VideoStyleId } from "./video/catalog";
+import { matchSoundtrack } from "./video/match";
 
 export type GuideLanguage = "hebrew" | "yiddish" | "english";
 export type GuideStyle = "chassidish" | "modern";
@@ -101,10 +102,8 @@ export function guideNusach(language: GuideLanguage | undefined): "chassidish" |
 }
 
 export function guideMedia(category: string | undefined, style: GuideStyle | undefined): { videoStyle: VideoStyleId; music: MusicChoice } {
-  if (category === "bar-mitzvah" || category === "upsherin") return { videoStyle: "reveal", music: "hora" };
-  if (category === "wedding" || category === "sheva-brachos") return { videoStyle: "glow", music: "simcha" };
-  if (style === "modern") return { videoStyle: "sparkle", music: "simcha" };
-  return { videoStyle: "reveal", music: "niggun" };
+  const match = matchSoundtrack({ category, style, mood: style === "modern" ? "festive" : style === "chassidish" ? "calm" : "" });
+  return { videoStyle: match.videoStyle, music: match.music };
 }
 
 export function guidePatch(fields: string[], answers: GuideAnswers): CardPatch {

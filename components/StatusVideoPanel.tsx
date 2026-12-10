@@ -10,9 +10,10 @@ type Props = {
   onMusic: (id: MusicChoice) => void;
   file: File | null;
   onFile: (file: File | null) => void;
+  reason?: string;
 };
 
-export function StatusVideoPanel({ styleId, onStyle, music, onMusic, file, onFile }: Props) {
+export function StatusVideoPanel({ styleId, onStyle, music, onMusic, file, onFile, reason }: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const uploadUrl = useRef<string | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -101,6 +102,7 @@ export function StatusVideoPanel({ styleId, onStyle, music, onMusic, file, onFil
           />
         </label>
       ) : null}
+      {reason ? <p className="form-note">{reason} You can still pick another track or animation.</p> : null}
       <p className="form-note">A vertical video of this card, about 15 seconds, with the Hebrew just as it is here. Tracks in the list are original pieces made for the studio.</p>
     </fieldset>
   );
