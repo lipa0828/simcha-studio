@@ -1,5 +1,192 @@
 [
   {
+    "id": "sz-pic-bris-booties",
+    "category": "shalom-zachor",
+    "name": "Baby Blue Booties",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/bris-booties.jpg",
+      "bgImage": "/cards/bris-booties.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.999999999999996,
+        "y": 26,
+        "w": 43,
+        "h": 47
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "parsha",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50.5,
+        "y": 29.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50.5,
+        "y": 35.4,
+        "width": 37,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שלום זכר",
+          "ashkenaz": "שלום זכר",
+          "short": "שלום זכר",
+          "yi": "שלום זכר"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50.5,
+        "y": 44.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nפון הולדת בני למזל טוב"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50.5,
+        "y": 53.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה {parsha}",
+          "ashkenaz": "ליל {parsha}",
+          "short": "{parsha}",
+          "yi": "וואס וועט פארקומען אי״ה\nליל {parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50.5,
+        "y": 60.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "בבית {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין שטוב {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50.5,
+        "y": 67.4,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50.5,
+        "y": 71.1,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "sz-pic-kraft-linen",
     "category": "shalom-zachor",
     "name": "Kraft and Linen",
@@ -6681,6 +6868,195 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-pic-bris-booties",
+    "category": "vach-nacht",
+    "name": "Baby Blue Booties",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/bris-booties.jpg",
+      "bgImage": "/cards/bris-booties.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.999999999999996,
+        "y": 26,
+        "w": 43,
+        "h": 47
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50.5,
+        "y": 29.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50.5,
+        "y": 35.4,
+        "width": 37,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט",
+          "yi": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50.5,
+        "y": 44.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב\nאתכבד בזה להזמין את כל\nמע״כ לבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nפון וואך נאכט און קריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50.5,
+        "y": 53.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה {parsha}",
+          "ashkenaz": "{parsha}",
+          "short": "{parsha}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50.5,
+        "y": 60.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50.5,
+        "y": 67.4,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50.5,
+        "y": 71.1,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8A6A32",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -14182,6 +14558,195 @@
     ]
   },
   {
+    "id": "br-pic-bris-booties",
+    "category": "bris",
+    "name": "Baby Blue Booties",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/bris-booties.jpg",
+      "bgImage": "/cards/bris-booties.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.999999999999996,
+        "y": 26,
+        "w": 43,
+        "h": 47
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "mohel",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50.5,
+        "y": 29.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50.5,
+        "y": 35.4,
+        "width": 37,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "ברית מילה",
+          "ashkenaz": "ברית מילה",
+          "short": "ברית מילה",
+          "yi": "ברית מילה"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50.5,
+        "y": 44.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב\nאתכבד בזה להזמין את כל\nמע״כ לבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בני למזל טוב",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nצום ברית פון מיין זון\nשיכנס לבריתו של אברהם אבינו"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50.5,
+        "y": 53.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה למחרתו\n{time}",
+          "ashkenaz": "למחרתו\n{time}",
+          "short": "{time}",
+          "yi": "וואס וועט פארקומען אי״ה למחרתו\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50.5,
+        "y": 60.8,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50.5,
+        "y": 67.4,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50.5,
+        "y": 71.1,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "br-pic-kraft-linen",
     "category": "bris",
     "name": "Kraft and Linen",
@@ -20757,6 +21322,195 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "up-pic-upsherin-scissors",
+    "category": "upsherin",
+    "name": "Scissors & Honey",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/upsherin-scissors.jpg",
+      "bgImage": "/cards/upsherin-scissors.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.000000000000004,
+        "y": 26,
+        "w": 46,
+        "h": 50
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "child",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51,
+        "y": 29.5,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51,
+        "y": 36,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שמחת האפשערן",
+          "ashkenaz": "שמחת האפשערן",
+          "short": "שמחת האפשערן",
+          "yi": "שמחת האפשערן"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51,
+        "y": 46,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי {child} נ״י לגיל שלש\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי {child} נ״י לגיל שלש",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nאז מיין זון {child} נ״י איז געווארן דריי יאר"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51,
+        "y": 55,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה {parsha}",
+          "ashkenaz": "{parsha}",
+          "short": "{hebrewDate}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51,
+        "y": 63,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51,
+        "y": 70,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51,
+        "y": 74,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8A6A32",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -34001,6 +34755,579 @@
     ]
   },
   {
+    "id": "wd-pic-ivory-roses",
+    "category": "wedding",
+    "name": "Ivory Roses",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/ivory-roses.jpg",
+      "bgImage": "/cards/ivory-roses.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 26,
+        "y": 31,
+        "w": 48,
+        "h": 49.00000000000001
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mother",
+      "mechutan",
+      "mechutenes",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 34.4,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 40.8,
+        "width": 42,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#4A3B2A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שמחת הנישואין",
+          "ashkenaz": "שמחת הנישואין",
+          "short": "שמחת הנישואין",
+          "yi": "שמחת הנישואין"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 50.6,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#4A3B2A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 59.4,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#4A3B2A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
+          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 67.3,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 74.1,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#4A3B2A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 78,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wd-pic-marble-brass",
+    "category": "wedding",
+    "name": "Pearl Lace",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/marble-brass.jpg",
+      "bgImage": "/cards/marble-brass.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 37,
+        "y": 24,
+        "w": 39,
+        "h": 54
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mother",
+      "mechutan",
+      "mechutenes",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 56.5,
+        "y": 27.8,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#A08C6A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 56.5,
+        "y": 34.8,
+        "width": 33,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 5.2,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שמחת הנישואין",
+          "ashkenaz": "שמחת הנישואין",
+          "short": "שמחת הנישואין",
+          "yi": "שמחת הנישואין"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 56.5,
+        "y": 45.6,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 56.5,
+        "y": 55.3,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
+          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 56.5,
+        "y": 64,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#A08C6A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 56.5,
+        "y": 71.5,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 56.5,
+        "y": 75.8,
+        "width": 31,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#A08C6A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wd-pic-navy-laurel",
+    "category": "wedding",
+    "name": "Navy Laurel",
+    "style": "moody",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/navy-laurel.jpg",
+      "bgImage": "/cards/navy-laurel.jpg",
+      "overlay": "flatlay",
+      "ink": "light",
+      "zone": {
+        "x": 26,
+        "y": 24,
+        "w": 42.00000000000001,
+        "h": 54
+      },
+      "plate": "dark"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mother",
+      "mechutan",
+      "mechutenes",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 47,
+        "y": 27.8,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.35,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0.14em",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 47,
+        "y": 34.8,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Suez One",
+        "size": 6.4,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.05,
+        "nusach": {
+          "chassidish": "שמחת הנישואין",
+          "ashkenaz": "שמחת הנישואין",
+          "short": "שמחת הנישואין",
+          "yi": "שמחת הנישואין"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 47,
+        "y": 45.6,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 47,
+        "y": 55.3,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
+          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 47,
+        "y": 64,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 47,
+        "y": 71.5,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 47,
+        "y": 75.8,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 2.45,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "wd-pic-kraft-linen",
     "category": "wedding",
     "name": "Kraft and Linen",
@@ -34765,197 +36092,6 @@
     ]
   },
   {
-    "id": "wd-pic-ivory-roses",
-    "category": "wedding",
-    "name": "Ivory Roses",
-    "style": "floral",
-    "featured": true,
-    "free": true,
-    "aspect": {
-      "w": 3,
-      "h": 4
-    },
-    "art": {
-      "kind": "photo",
-      "src": "/cards/ivory-roses.jpg",
-      "bgImage": "/cards/ivory-roses.jpg",
-      "overlay": "flatlay",
-      "ink": "dark",
-      "zone": {
-        "x": 26,
-        "y": 31,
-        "w": 48,
-        "h": 49.00000000000001
-      },
-      "plate": "cream"
-    },
-    "fields": [
-      "family",
-      "father",
-      "av",
-      "mother",
-      "mechutan",
-      "mechutenes",
-      "chosson",
-      "kallah",
-      "parsha",
-      "hebrewDate",
-      "time",
-      "place",
-      "address",
-      "free1"
-    ],
-    "blocks": [
-      {
-        "id": "kicker",
-        "label": "Opening",
-        "x": 50,
-        "y": 34.4,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.35,
-        "color": "#B08D57",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ב״ה",
-          "ashkenaz": "ב״ה",
-          "short": "ב״ה",
-          "yi": "ב״ה"
-        }
-      },
-      {
-        "id": "title",
-        "label": "Title",
-        "x": 50,
-        "y": 40.8,
-        "width": 42,
-        "align": "center",
-        "dir": "rtl",
-        "font": "David Libre",
-        "size": 6.4,
-        "color": "#4A3B2A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.08,
-        "nusach": {
-          "chassidish": "שמחת הנישואין",
-          "ashkenaz": "שמחת הנישואין",
-          "short": "שמחת הנישואין",
-          "yi": "שמחת הנישואין"
-        }
-      },
-      {
-        "id": "body",
-        "label": "Invitation",
-        "x": 50,
-        "y": 50.6,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3,
-        "color": "#4A3B2A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
-          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
-          "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
-        }
-      },
-      {
-        "id": "detail",
-        "label": "Date and time",
-        "x": 50,
-        "y": 59.4,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 2.75,
-        "color": "#4A3B2A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
-          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
-          "short": "{chosson}\n{kallah}",
-          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
-        }
-      },
-      {
-        "id": "place",
-        "label": "Place and address",
-        "x": 50,
-        "y": 67.3,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Heebo",
-        "size": 2.6,
-        "color": "#B08D57",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "באולם {place}\n{address}",
-          "ashkenaz": "{place}\n{address}",
-          "short": "{place}",
-          "yi": "אין זאל {place}\n{address}"
-        }
-      },
-      {
-        "id": "names",
-        "label": "Names",
-        "x": 50,
-        "y": 74.1,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3.05,
-        "color": "#4A3B2A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
-          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
-          "short": "{father}",
-          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
-        }
-      },
-      {
-        "id": "free",
-        "label": "Free line",
-        "x": 50,
-        "y": 78,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.45,
-        "color": "#B08D57",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{free1}",
-          "ashkenaz": "{free1}",
-          "short": "{free1}",
-          "yi": "{free1}"
-        }
-      }
-    ]
-  },
-  {
     "id": "wd-pic-cotton-ribbon",
     "category": "wedding",
     "name": "Cotton Ribbon",
@@ -35338,197 +36474,6 @@
     ]
   },
   {
-    "id": "wd-pic-marble-brass",
-    "category": "wedding",
-    "name": "Pearl Lace",
-    "style": "floral",
-    "featured": true,
-    "free": true,
-    "aspect": {
-      "w": 3,
-      "h": 4
-    },
-    "art": {
-      "kind": "photo",
-      "src": "/cards/marble-brass.jpg",
-      "bgImage": "/cards/marble-brass.jpg",
-      "overlay": "flatlay",
-      "ink": "dark",
-      "zone": {
-        "x": 37,
-        "y": 24,
-        "w": 39,
-        "h": 54
-      },
-      "plate": "cream"
-    },
-    "fields": [
-      "family",
-      "father",
-      "av",
-      "mother",
-      "mechutan",
-      "mechutenes",
-      "chosson",
-      "kallah",
-      "parsha",
-      "hebrewDate",
-      "time",
-      "place",
-      "address",
-      "free1"
-    ],
-    "blocks": [
-      {
-        "id": "kicker",
-        "label": "Opening",
-        "x": 56.5,
-        "y": 27.8,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.35,
-        "color": "#A08C6A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ב״ה",
-          "ashkenaz": "ב״ה",
-          "short": "ב״ה",
-          "yi": "ב״ה"
-        }
-      },
-      {
-        "id": "title",
-        "label": "Title",
-        "x": 56.5,
-        "y": 34.8,
-        "width": 33,
-        "align": "center",
-        "dir": "rtl",
-        "font": "David Libre",
-        "size": 5.2,
-        "color": "#4A4034",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.08,
-        "nusach": {
-          "chassidish": "שמחת הנישואין",
-          "ashkenaz": "שמחת הנישואין",
-          "short": "שמחת הנישואין",
-          "yi": "שמחת הנישואין"
-        }
-      },
-      {
-        "id": "body",
-        "label": "Invitation",
-        "x": 56.5,
-        "y": 45.6,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3,
-        "color": "#4A4034",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
-          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
-          "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
-        }
-      },
-      {
-        "id": "detail",
-        "label": "Date and time",
-        "x": 56.5,
-        "y": 55.3,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 2.75,
-        "color": "#4A4034",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
-          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
-          "short": "{chosson}\n{kallah}",
-          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
-        }
-      },
-      {
-        "id": "place",
-        "label": "Place and address",
-        "x": 56.5,
-        "y": 64,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Heebo",
-        "size": 2.6,
-        "color": "#A08C6A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "באולם {place}\n{address}",
-          "ashkenaz": "{place}\n{address}",
-          "short": "{place}",
-          "yi": "אין זאל {place}\n{address}"
-        }
-      },
-      {
-        "id": "names",
-        "label": "Names",
-        "x": 56.5,
-        "y": 71.5,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3.05,
-        "color": "#4A4034",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
-          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
-          "short": "{father}",
-          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
-        }
-      },
-      {
-        "id": "free",
-        "label": "Free line",
-        "x": 56.5,
-        "y": 75.8,
-        "width": 31,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.45,
-        "color": "#A08C6A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{free1}",
-          "ashkenaz": "{free1}",
-          "short": "{free1}",
-          "yi": "{free1}"
-        }
-      }
-    ]
-  },
-  {
     "id": "wd-pic-champagne-silk",
     "category": "wedding",
     "name": "Golden Wheat",
@@ -35898,197 +36843,6 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#8C8C8C",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{free1}",
-          "ashkenaz": "{free1}",
-          "short": "{free1}",
-          "yi": "{free1}"
-        }
-      }
-    ]
-  },
-  {
-    "id": "wd-pic-navy-laurel",
-    "category": "wedding",
-    "name": "Navy Laurel",
-    "style": "moody",
-    "featured": true,
-    "free": true,
-    "aspect": {
-      "w": 3,
-      "h": 4
-    },
-    "art": {
-      "kind": "photo",
-      "src": "/cards/navy-laurel.jpg",
-      "bgImage": "/cards/navy-laurel.jpg",
-      "overlay": "flatlay",
-      "ink": "light",
-      "zone": {
-        "x": 26,
-        "y": 24,
-        "w": 42.00000000000001,
-        "h": 54
-      },
-      "plate": "dark"
-    },
-    "fields": [
-      "family",
-      "father",
-      "av",
-      "mother",
-      "mechutan",
-      "mechutenes",
-      "chosson",
-      "kallah",
-      "parsha",
-      "hebrewDate",
-      "time",
-      "place",
-      "address",
-      "free1"
-    ],
-    "blocks": [
-      {
-        "id": "kicker",
-        "label": "Opening",
-        "x": 47,
-        "y": 27.8,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Heebo",
-        "size": 2.35,
-        "color": "#C9A961",
-        "weight": 400,
-        "tracking": "0.14em",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ב״ה",
-          "ashkenaz": "ב״ה",
-          "short": "ב״ה",
-          "yi": "ב״ה"
-        }
-      },
-      {
-        "id": "title",
-        "label": "Title",
-        "x": 47,
-        "y": 34.8,
-        "width": 36,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Suez One",
-        "size": 6.4,
-        "color": "#F4E7C4",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.05,
-        "nusach": {
-          "chassidish": "שמחת הנישואין",
-          "ashkenaz": "שמחת הנישואין",
-          "short": "שמחת הנישואין",
-          "yi": "שמחת הנישואין"
-        }
-      },
-      {
-        "id": "body",
-        "label": "Invitation",
-        "x": 47,
-        "y": 45.6,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3,
-        "color": "#F4E7C4",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת נישואי בנינו",
-          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כבוד קרובינו ידידינו ומכירינו",
-          "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אונזערע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער חתונה פון אונזער זון"
-        }
-      },
-      {
-        "id": "detail",
-        "label": "Date and time",
-        "x": 47,
-        "y": 55.3,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 2.75,
-        "color": "#F4E7C4",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}\nקבלת פנים {time}",
-          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}\n{time}",
-          "short": "{chosson}\n{kallah}",
-          "yi": "החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}\nקבלת פנים {time}"
-        }
-      },
-      {
-        "id": "place",
-        "label": "Place and address",
-        "x": 47,
-        "y": 64,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Heebo",
-        "size": 2.6,
-        "color": "#C9A961",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "באולם {place}\n{address}",
-          "ashkenaz": "{place}\n{address}",
-          "short": "{place}",
-          "yi": "אין זאל {place}\n{address}"
-        }
-      },
-      {
-        "id": "names",
-        "label": "Names",
-        "x": 47,
-        "y": 71.5,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3.05,
-        "color": "#F4E7C4",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "המצפים לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
-          "ashkenaz": "המצפים לקבל פניכם באהבה\n{father}",
-          "short": "{father}",
-          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
-        }
-      },
-      {
-        "id": "free",
-        "label": "Free line",
-        "x": 47,
-        "y": 75.8,
-        "width": 34,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Bellefair",
-        "size": 2.45,
-        "color": "#C9A961",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -40466,6 +41220,193 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sb-pic-sheva-brachos-kiddush",
+    "category": "sheva-brachos",
+    "name": "Silver Kiddush & Roses",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/sheva-brachos-kiddush.jpg",
+      "bgImage": "/cards/sheva-brachos-kiddush.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.000000000000004,
+        "y": 28.999999999999996,
+        "w": 46.5,
+        "h": 46
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.2,
+        "y": 32.2,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8C8C8C",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.2,
+        "y": 38.2,
+        "width": 40.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "סעודת שבע ברכות",
+          "ashkenaz": "סעודת שבע ברכות",
+          "short": "סעודת שבע ברכות",
+          "yi": "סעודת שבע ברכות"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.2,
+        "y": 47.4,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כל קרובינו ידידינו ומכירינו\nלבוא ולהשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להזמין את כל קרובינו ידידינו ומכירינו",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nמיר לאדן איין אלע קרובים ידידים ומכירים\nזיך מיטפרייען ביי דער סעודה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.2,
+        "y": 55.7,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "לכבוד החתן {chosson} נ״י והכלה {kallah} תחי׳\nשתתקיים אי״ה {parsha}",
+          "ashkenaz": "{chosson}\n{kallah}\n{hebrewDate}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "לכבוד החתן {chosson} נ״י און די כלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.2,
+        "y": 63,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8C8C8C",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.2,
+        "y": 69.5,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#4A4034",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפים לקבל פניכם באהבה\n{father}",
+          "ashkenaz": "{father}",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.2,
+        "y": 73.2,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8C8C8C",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -46804,6 +47745,195 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kg-pic-girl-kiddush",
+    "category": "kiddush",
+    "name": "Blush Booties & Pearls",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/girl-kiddush.jpg",
+      "bgImage": "/cards/girl-kiddush.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 27,
+        "y": 25,
+        "w": 49,
+        "h": 50
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "child",
+      "parsha",
+      "time",
+      "shul",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.5,
+        "y": 28.5,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B76E79",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.5,
+        "y": 35,
+        "width": 43,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#6B3A44",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "קידושא רבא",
+          "ashkenaz": "קידושא רבא",
+          "short": "קידושא רבא",
+          "yi": "קידושא רבא"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.5,
+        "y": 45,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#6B3A44",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בתי למזל טוב\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבשמחת הולדת בתי למזל טוב",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nפון הולדת בתי למזל טוב"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.5,
+        "y": 54,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#6B3A44",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שיתקיים אי״ה {parsha}\nלאחר התפילה",
+          "ashkenaz": "{parsha}\nלאחר התפילה",
+          "short": "{parsha}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}\nנאך דאווענען"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.5,
+        "y": 62,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B76E79",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "בבית המדרש {shul}\n{address}",
+          "ashkenaz": "{shul}\n{address}",
+          "short": "{shul}",
+          "yi": "אין בית המדרש {shul}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.5,
+        "y": 69,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#6B3A44",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.5,
+        "y": 73,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B76E79",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -53225,6 +54355,190 @@
     ]
   },
   {
+    "id": "ss-pic-shabbos-silver",
+    "category": "shabbos-schedule",
+    "name": "Shabbos Silver",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/shabbos-silver.jpg",
+      "bgImage": "/cards/shabbos-silver.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 27,
+        "y": 26,
+        "w": 46,
+        "h": 49
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "shul",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 29.4,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8C8C8C",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 35.8,
+        "width": 40,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3A3A3A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שבת שבע ברכות",
+          "ashkenaz": "שבת שבע ברכות",
+          "short": "שבת שבע ברכות",
+          "yi": "שבת שבע ברכות"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 45.6,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3A3A3A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "הדלקת נרות {time}\nמנחה וקבלת שבת\nסעודת ליל שבת\nשחרית\nקידושא רבא\nמנחה וסעודה שלישית\nמעריב והבדלה",
+          "ashkenaz": "הדלקת נרות {time}\nמנחה וקבלת שבת\nשחרית\nקידושא רבא",
+          "short": "הדלקת נרות {time}\nשחרית",
+          "yi": "הדלקת נרות {time}\nמנחה וקבלת שבת\nסעודת ליל שבת\nשחרית\nקידושא רבא\nמנחה וסעודה שלישית\nמעריב והבדלה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 54.4,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3A3A3A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{parsha}",
+          "ashkenaz": "{parsha}",
+          "short": "{parsha}",
+          "yi": "{parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 62.3,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8C8C8C",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{shul}\n{address}",
+          "ashkenaz": "{shul}\n{address}",
+          "short": "{address}",
+          "yi": "{shul}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 69.1,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3A3A3A",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 73,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8C8C8C",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "ss-pic-kraft-linen",
     "category": "shabbos-schedule",
     "name": "Kraft and Linen",
@@ -54868,190 +56182,6 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#B08A4A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{free1}",
-          "ashkenaz": "{free1}",
-          "short": "{free1}",
-          "yi": "{free1}"
-        }
-      }
-    ]
-  },
-  {
-    "id": "ss-pic-shabbos-silver",
-    "category": "shabbos-schedule",
-    "name": "Shabbos Silver",
-    "style": "floral",
-    "featured": true,
-    "free": true,
-    "aspect": {
-      "w": 3,
-      "h": 4
-    },
-    "art": {
-      "kind": "photo",
-      "src": "/cards/shabbos-silver.jpg",
-      "bgImage": "/cards/shabbos-silver.jpg",
-      "overlay": "flatlay",
-      "ink": "dark",
-      "zone": {
-        "x": 27,
-        "y": 26,
-        "w": 46,
-        "h": 49
-      },
-      "plate": "cream"
-    },
-    "fields": [
-      "shul",
-      "parsha",
-      "hebrewDate",
-      "time",
-      "place",
-      "address",
-      "free1"
-    ],
-    "blocks": [
-      {
-        "id": "kicker",
-        "label": "Opening",
-        "x": 50,
-        "y": 29.4,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.35,
-        "color": "#8C8C8C",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "ב״ה",
-          "ashkenaz": "ב״ה",
-          "short": "ב״ה",
-          "yi": "ב״ה"
-        }
-      },
-      {
-        "id": "title",
-        "label": "Title",
-        "x": 50,
-        "y": 35.8,
-        "width": 40,
-        "align": "center",
-        "dir": "rtl",
-        "font": "David Libre",
-        "size": 6.4,
-        "color": "#3A3A3A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.08,
-        "nusach": {
-          "chassidish": "שבת שבע ברכות",
-          "ashkenaz": "שבת שבע ברכות",
-          "short": "שבת שבע ברכות",
-          "yi": "שבת שבע ברכות"
-        }
-      },
-      {
-        "id": "body",
-        "label": "Invitation",
-        "x": 50,
-        "y": 45.6,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3,
-        "color": "#3A3A3A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "הדלקת נרות {time}\nמנחה וקבלת שבת\nסעודת ליל שבת\nשחרית\nקידושא רבא\nמנחה וסעודה שלישית\nמעריב והבדלה",
-          "ashkenaz": "הדלקת נרות {time}\nמנחה וקבלת שבת\nשחרית\nקידושא רבא",
-          "short": "הדלקת נרות {time}\nשחרית",
-          "yi": "הדלקת נרות {time}\nמנחה וקבלת שבת\nסעודת ליל שבת\nשחרית\nקידושא רבא\nמנחה וסעודה שלישית\nמעריב והבדלה"
-        }
-      },
-      {
-        "id": "detail",
-        "label": "Date and time",
-        "x": 50,
-        "y": 54.4,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 2.75,
-        "color": "#3A3A3A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{parsha}",
-          "ashkenaz": "{parsha}",
-          "short": "{parsha}",
-          "yi": "{parsha}"
-        }
-      },
-      {
-        "id": "place",
-        "label": "Place and address",
-        "x": 50,
-        "y": 62.3,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Heebo",
-        "size": 2.6,
-        "color": "#8C8C8C",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{shul}\n{address}",
-          "ashkenaz": "{shul}\n{address}",
-          "short": "{address}",
-          "yi": "{shul}\n{address}"
-        }
-      },
-      {
-        "id": "names",
-        "label": "Names",
-        "x": 50,
-        "y": 69.1,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Frank Ruhl Libre",
-        "size": 3.05,
-        "color": "#3A3A3A",
-        "weight": 400,
-        "tracking": "0",
-        "lineHeight": 1.38,
-        "nusach": {
-          "chassidish": "{free1}",
-          "ashkenaz": "{free1}",
-          "short": "{free1}",
-          "yi": "{free1}"
-        }
-      },
-      {
-        "id": "free",
-        "label": "Free line",
-        "x": 50,
-        "y": 73,
-        "width": 38,
-        "align": "center",
-        "dir": "rtl",
-        "font": "Noto Rashi Hebrew",
-        "size": 2.45,
-        "color": "#8C8C8C",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -65336,6 +66466,195 @@
     ]
   },
   {
+    "id": "tn-pic-tenoyim-porcelain",
+    "category": "tenoyim",
+    "name": "Porcelain & Silk",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/tenoyim-porcelain.jpg",
+      "bgImage": "/cards/tenoyim-porcelain.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.999999999999996,
+        "y": 26,
+        "w": 45.5,
+        "h": 49.5
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mechutan",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.7,
+        "y": 29.5,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.7,
+        "y": 35.9,
+        "width": 39.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "מסיבת התנאים",
+          "ashkenaz": "מסיבת התנאים",
+          "short": "מסיבת התנאים",
+          "yi": "מסיבת התנאים"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.7,
+        "y": 45.8,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להתכבד את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחתי אצל",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להתכבד את כל קרובי ידידי ומכירי",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי די תנאים"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.7,
+        "y": 54.7,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "לרגל ארוסי בני החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nבת מחותני מו״ה {mechutan} הי״ו\nיתקיים אי״ה {parsha}",
+          "ashkenaz": "החתן {chosson} נ״י\nהכלה {kallah} תחי׳\n{hebrewDate}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "לכבוד ארוסי בני החתן {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nוואס וועט פארקומען אי״ה {parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.7,
+        "y": 62.6,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.7,
+        "y": 69.6,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.7,
+        "y": 73.5,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "tn-pic-kraft-linen",
     "category": "tenoyim",
     "name": "Kraft and Linen",
@@ -71551,6 +72870,195 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vo-pic-tenoyim-porcelain",
+    "category": "vort",
+    "name": "Porcelain & Silk",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/tenoyim-porcelain.jpg",
+      "bgImage": "/cards/tenoyim-porcelain.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 28.999999999999996,
+        "y": 26,
+        "w": 45.5,
+        "h": 49.5
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mechutan",
+      "chosson",
+      "kallah",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.7,
+        "y": 29.5,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.7,
+        "y": 35.9,
+        "width": 39.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "סעודת הווארט",
+          "ashkenaz": "סעודת הווארט",
+          "short": "סעודת הווארט",
+          "yi": "סעודת הווארט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.7,
+        "y": 45.8,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nהננו בזה להתכבד את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחתי אצל",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nהננו בזה להתכבד את כל קרובי ידידי ומכירי",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביים ווארט"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.7,
+        "y": 54.7,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "לרגל ארוסי בני החתן הבה״ח {chosson} נ״י\nעב״ג הכלה {kallah} תחי׳\nיתקיים אי״ה {parsha}",
+          "ashkenaz": "{chosson} נ״י\n{kallah} תחי׳\n{hebrewDate}",
+          "short": "{chosson}\n{kallah}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.7,
+        "y": 62.6,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.7,
+        "y": 69.6,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.7,
+        "y": 73.5,
+        "width": 37.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B08D57",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,
@@ -84007,6 +85515,194 @@
         "font": "Noto Rashi Hebrew",
         "size": 2.45,
         "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bv-pic-aufruf-pekelach",
+    "category": "bavarfen",
+    "name": "Organza Pekelach",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/aufruf-pekelach.jpg",
+      "bgImage": "/cards/aufruf-pekelach.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 30,
+        "y": 26,
+        "w": 42,
+        "h": 46
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mechutan",
+      "chosson",
+      "kallah",
+      "parsha",
+      "time",
+      "shul",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51,
+        "y": 29.2,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51,
+        "y": 35.2,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "שמחת הבאווארפן",
+          "ashkenaz": "שמחת הבאווארפן",
+          "short": "שמחת הבאווארפן",
+          "yi": "שמחת הבאווארפן"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51,
+        "y": 44.4,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nלרגל נישואי בני החתן הבה״ח {chosson} נ״י\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלשמחת האויפרוף והקידוש",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nלרגל נישואי בני החתן הבה״ח {chosson} נ״י",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nצום אויפרוף און קידוש\nלכבוד מיין זון החתן {chosson} נ״י"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51,
+        "y": 52.7,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{parsha}",
+          "ashkenaz": "{parsha}",
+          "short": "{parsha}",
+          "yi": "{parsha}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51,
+        "y": 60,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#8A6A32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "בבית המדרש {shul}\n{address}",
+          "ashkenaz": "{shul}\n{address}",
+          "short": "{shul}",
+          "yi": "אין בית המדרש {shul}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51,
+        "y": 66.5,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51,
+        "y": 70.2,
+        "width": 34,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8A6A32",
         "weight": 400,
         "tracking": "0",
         "lineHeight": 1.38,

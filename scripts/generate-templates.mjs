@@ -471,6 +471,34 @@ const ZONES = {
   "espresso-botanical": { box: [0.26, 0.24, 0.70, 0.78], ink: "#F6E7C8", accent: "#C9A961", plate: "dark" },
   "tefillin-ivory": { box: [0.30, 0.26, 0.73, 0.75], ink: "#3B2A1E", accent: "#B08D57", plate: "cream" },
   "tefillin-navy": { box: [0.27, 0.24, 0.735, 0.725], ink: "#F4E7C4", accent: "#C9A961", plate: "dark" },
+  "bris-booties": { box: [0.29, 0.26, 0.72, 0.73], ink: "#3B2A1E", accent: "#8A6A32", plate: "cream" },
+  "girl-kiddush": { box: [0.27, 0.25, 0.76, 0.75], ink: "#6B3A44", accent: "#B76E79", plate: "cream" },
+  "upsherin-scissors": { box: [0.28, 0.26, 0.74, 0.76], ink: "#3B2A1E", accent: "#8A6A32", plate: "cream" },
+  "tenoyim-porcelain": { box: [0.29, 0.26, 0.745, 0.755], ink: "#3B2A1E", accent: "#B08D57", plate: "cream" },
+  "aufruf-pekelach": { box: [0.30, 0.26, 0.72, 0.72], ink: "#3B2A1E", accent: "#8A6A32", plate: "cream" },
+  "sheva-brachos-kiddush": { box: [0.28, 0.29, 0.745, 0.75], ink: "#4A4034", accent: "#8C8C8C", plate: "cream" },
+};
+const EVENTS = [
+  ["bris-booties", "Baby Blue Booties", ["bris", "shalom-zachor", "vach-nacht"]],
+  ["girl-kiddush", "Blush Booties & Pearls", ["kiddush"]],
+  ["upsherin-scissors", "Scissors & Honey", ["upsherin"]],
+  ["tenoyim-porcelain", "Porcelain & Silk", ["tenoyim", "vort"]],
+  ["aufruf-pekelach", "Organza Pekelach", ["bavarfen"]],
+  ["sheva-brachos-kiddush", "Silver Kiddush & Roses", ["sheva-brachos"]],
+];
+const LEADS = {
+  "shalom-zachor": ["bris-booties"],
+  "vach-nacht": ["bris-booties"],
+  bris: ["bris-booties"],
+  kiddush: ["girl-kiddush"],
+  upsherin: ["upsherin-scissors"],
+  tenoyim: ["tenoyim-porcelain"],
+  vort: ["tenoyim-porcelain"],
+  bavarfen: ["aufruf-pekelach"],
+  "sheva-brachos": ["sheva-brachos-kiddush"],
+  "bar-mitzvah": ["tefillin-ivory", "tefillin-navy"],
+  wedding: ["ivory-roses", "marble-brass", "navy-laurel"],
+  "shabbos-schedule": ["shabbos-silver"],
 };
 const TEFILLIN = [
   ["tefillin-ivory", "Tefillin & Linen", "picture"],
@@ -499,13 +527,24 @@ function placeInZone(blocks, zone) {
 }
 const cardDir = join(root, "public", "cards");
 mkdirSync(cardDir, { recursive: true });
-writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify([...PICTURES, ...TEFILLIN].map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
+writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify([...PICTURES, ...TEFILLIN, ...EVENTS.map(([slug, name]) => [slug, name, "picture"])].map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
 for (const [slug, name, style] of TEFILLIN) {
   if (!existsSync(join(cardDir, `${slug}.jpg`))) continue;
   const id = `bm-pic-${slug}`;
   if (taken.has(id)) continue;
   taken.add(id);
   designs.push([id, "bar-mitzvah", name, style, `/cards/${slug}.jpg`, true]);
+}
+for (const [slug, name, categories] of EVENTS) {
+  if (!existsSync(join(cardDir, `${slug}.jpg`))) continue;
+  for (const category of categories) {
+    const prefix = modernCategories[category];
+    if (!prefix) continue;
+    const id = `${prefix}-pic-${slug}`;
+    if (taken.has(id)) continue;
+    taken.add(id);
+    designs.push([id, category, name, "picture", `/cards/${slug}.jpg`, true]);
+  }
 }
 for (const [category, prefix] of Object.entries(modernCategories)) {
   for (const [slug, name, style] of PICTURES) {
@@ -518,8 +557,10 @@ for (const [category, prefix] of Object.entries(modernCategories)) {
 }
 
 function shelfRank(row) {
-  const [id, , , styleKey, src] = row;
-  if (String(id).includes("-pic-tefillin")) return -2;
+  const [id, category, , styleKey, src] = row;
+  const slug = String(id).split("-pic-")[1] || "";
+  const lead = (LEADS[category] || []).indexOf(slug);
+  if (lead >= 0) return -20 + lead;
   if (String(id).includes("-pic-")) return -1;
   if (String(id).includes("-mod-")) return 0;
   if (typeof src === "string" && (src.includes("/art/flat-") || src.includes("/art/modern-"))) return 1;

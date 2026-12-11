@@ -68,5 +68,35 @@
     "file": "/cards/tefillin-navy.jpg",
     "name": "Midnight Tefillin",
     "style": "picture"
+  },
+  {
+    "file": "/cards/bris-booties.jpg",
+    "name": "Baby Blue Booties",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/girl-kiddush.jpg",
+    "name": "Blush Booties & Pearls",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/upsherin-scissors.jpg",
+    "name": "Scissors & Honey",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/tenoyim-porcelain.jpg",
+    "name": "Porcelain & Silk",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/aufruf-pekelach.jpg",
+    "name": "Organza Pekelach",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/sheva-brachos-kiddush.jpg",
+    "name": "Silver Kiddush & Roses",
+    "style": "picture"
   }
 ]
