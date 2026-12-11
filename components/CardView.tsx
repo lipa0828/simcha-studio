@@ -23,6 +23,8 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
   const art = template.art;
   const bleed = state.background || (art.kind === "photo" ? art.bgImage || art.src : "");
   const ink = art.kind === "photo" ? art.ink || "dark" : "dark";
+  const zone = art.kind === "photo" ? art.zone : undefined;
+  const plate = art.kind === "photo" ? art.plate || (ink === "light" ? "dark" : "cream") : "cream";
   function drag(event: ReactPointerEvent, image: CardImage, mode: "move" | "resize") {
     if (!interactive || !onImageChange) return;
     event.preventDefault();
@@ -49,10 +51,17 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
   }
   return (
     <article
-      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} ${bleed ? "has-bleed" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
+      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} plate-${plate} ${bleed ? "has-bleed" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
-      style={{ aspectRatio: `${template.aspect.w} / ${template.aspect.h}`, ["--accent" as string]: state.accent || undefined }}
+      style={{
+        aspectRatio: `${template.aspect.w} / ${template.aspect.h}`,
+        ["--accent" as string]: state.accent || undefined,
+        ["--zone-x" as string]: zone ? `${zone.x}%` : undefined,
+        ["--zone-y" as string]: zone ? `${zone.y}%` : undefined,
+        ["--zone-w" as string]: zone ? `${zone.w}%` : undefined,
+        ["--zone-h" as string]: zone ? `${zone.h}%` : undefined,
+      }}
     >
       {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}

@@ -24,8 +24,23 @@ export function generateMetadata(): Metadata {
 export default async function HomePage() {
   const locale = await getLocale();
   const templates = shelfTemplates(getAllTemplates());
-  const wall = templates.filter((template) => template.art.kind === "photo" || template.id.includes("-mod-") || template.id.includes("-pic-")).slice(0, 16);
-  const featured = templates.filter((template) => template.featured && template.art.kind === "photo").slice(0, 8);
+  const pictures = templates.filter((template) => template.id.includes("-pic-"));
+  const wall: typeof pictures = [];
+  const byCategory = new Map<string, typeof pictures>();
+  for (const template of pictures) {
+    const list = byCategory.get(template.category) || [];
+    list.push(template);
+    byCategory.set(template.category, list);
+  }
+  const categories = [...byCategory.keys()];
+  for (let pass = 0; wall.length < 16 && pass < 3; pass += 1) {
+    for (const category of categories) {
+      const card = byCategory.get(category)?.[pass];
+      if (card) wall.push(card);
+      if (wall.length >= 16) break;
+    }
+  }
+  const featured = (pictures.length ? pictures : templates.filter((template) => template.art.kind === "photo")).slice(0, 8);
   const pills = ["shalom-zachor", "vach-nacht", "bris", "kiddush", "upsherin", "bar-mitzvah", "tenoyim", "bavarfen", "shabbos-schedule", "wedding", "sheva-brachos"]
     .map((slug) => getCategory(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));

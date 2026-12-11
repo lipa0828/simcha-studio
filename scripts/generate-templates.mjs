@@ -450,12 +450,47 @@ const PICTURES = [
   ["ivory-roses", "Ivory Roses", "picture"],
   ["cotton-ribbon", "Cotton Ribbon", "picture"],
   ["sage-eucalyptus", "Sage Eucalyptus", "picture"],
-  ["marble-brass", "Marble and Brass", "picture"],
-  ["champagne-silk", "Champagne Silk", "picture"],
+  ["marble-brass", "Pearl Lace", "picture"],
+  ["champagne-silk", "Golden Wheat", "picture"],
   ["shabbos-silver", "Shabbos Silver", "picture"],
   ["navy-laurel", "Navy Laurel", "pictureLight"],
   ["espresso-botanical", "Espresso Botanical", "pictureLight"],
 ];
+const ZONES = {
+  "kraft-linen": { box: [0.22, 0.36, 0.78, 0.74], ink: "#3B2A1E", accent: "#6B4F36", plate: "solid" },
+  "blush-peony": { box: [0.27, 0.28, 0.73, 0.76], ink: "#6B3A44", accent: "#B76E79", plate: "cream" },
+  "olive-seal": { box: [0.28, 0.33, 0.76, 0.86], ink: "#3F3A24", accent: "#6B6A3A", plate: "cream" },
+  "terra-pampas": { box: [0.34, 0.36, 0.66, 0.84], ink: "#5A3326", accent: "#A8563A", plate: "cream" },
+  "ivory-roses": { box: [0.26, 0.31, 0.74, 0.80], ink: "#4A3B2A", accent: "#B08D57", plate: "cream" },
+  "cotton-ribbon": { box: [0.28, 0.27, 0.73, 0.77], ink: "#2F3E52", accent: "#7C93AB", plate: "cream" },
+  "sage-eucalyptus": { box: [0.31, 0.28, 0.69, 0.74], ink: "#2E2E2A", accent: "#7A8A72", plate: "cream" },
+  "marble-brass": { box: [0.37, 0.24, 0.76, 0.78], ink: "#4A4034", accent: "#A08C6A", plate: "cream" },
+  "champagne-silk": { box: [0.24, 0.24, 0.68, 0.80], ink: "#4E3A1E", accent: "#B08A4A", plate: "cream" },
+  "shabbos-silver": { box: [0.27, 0.26, 0.73, 0.75], ink: "#3A3A3A", accent: "#8C8C8C", plate: "cream" },
+  "navy-laurel": { box: [0.26, 0.24, 0.68, 0.78], ink: "#F4E7C4", accent: "#C9A961", plate: "dark" },
+  "espresso-botanical": { box: [0.26, 0.24, 0.70, 0.78], ink: "#F6E7C8", accent: "#C9A961", plate: "dark" },
+};
+function placeInZone(blocks, zone) {
+  const [x0, y0, x1, y1] = zone.box;
+  const center = ((x0 + x1) / 2) * 100;
+  const width = Math.max(28, (x1 - x0) * 100 - 6);
+  const fracs = { kicker: 0.07, title: 0.2, body: 0.4, detail: 0.58, place: 0.74, names: 0.88, free: 0.96 };
+  const top = y0 * 100;
+  const span = (y1 - y0) * 100;
+  return blocks.map((block) => {
+    const frac = fracs[block.id];
+    if (frac == null) return block;
+    const soft = block.id === "kicker" || block.id === "place" || block.id === "free";
+    return {
+      ...block,
+      x: Math.round(center * 10) / 10,
+      y: Math.round((top + span * frac) * 10) / 10,
+      width: Math.round((block.id === "title" ? width : width - 2) * 10) / 10,
+      color: soft ? zone.accent : zone.ink,
+      size: block.id === "title" ? (width < 36 ? 5.2 : 6.4) : block.size,
+    };
+  });
+}
 const cardDir = join(root, "public", "cards");
 mkdirSync(cardDir, { recursive: true });
 writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify(PICTURES.map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
@@ -518,6 +553,16 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
       nusach,
     });
   }
+  const slug = String(id).includes("-pic-") ? String(id).split("-pic-")[1] : "";
+  const zone = ZONES[slug];
+  const placed = zone ? placeInZone(blocks, zone) : blocks;
+  const art = style.art(src);
+  if (zone && art.kind === "photo") {
+    const [x0, y0, x1, y1] = zone.box;
+    art.zone = { x: x0 * 100, y: y0 * 100, w: (x1 - x0) * 100, h: (y1 - y0) * 100 };
+    art.plate = zone.plate;
+    art.ink = zone.plate === "dark" ? "light" : "dark";
+  }
   return {
     id,
     category,
@@ -526,9 +571,9 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
     featured,
     free: true,
     aspect: { w: 3, h: 4 },
-    art: style.art(src),
+    art,
     fields: fields[category],
-    blocks,
+    blocks: placed,
   };
 });
 

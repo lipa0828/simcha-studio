@@ -424,9 +424,10 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .overlay-center-light .card-scrim { background: radial-gradient(ellipse at 50% 48%, rgba(255,252,248,.9) 0%, rgba(255,252,248,.62) 38%, rgba(255,252,248,0) 70%); }
 .overlay-center-dark .card-scrim { background: radial-gradient(ellipse at 50% 46%, rgba(28,10,18,.8) 0%, rgba(28,10,18,.55) 36%, rgba(28,10,18,.08) 70%); }
 .overlay-sky .card-scrim { background: linear-gradient(to bottom, rgba(6,14,28,.5) 0%, rgba(6,14,28,.42) 24%, rgba(6,14,28,.62) 42%, rgba(6,14,28,.28) 56%, rgba(6,14,28,0) 72%); }
-.overlay-flatlay .card-scrim { inset: 12% 13% 10%; border-radius: 2px; background: rgba(247, 241, 230, 0.9); box-shadow: 0 16px 32px rgba(40, 30, 18, 0.16); }
-.overlay-flatlay.ink-light .card-scrim { background: rgba(22, 18, 16, 0.78); }
-.overlay-flatlay .card-frame { inset: 14% 16% 12%; border: 1px solid rgba(176, 137, 72, 0.55); }
+.overlay-flatlay .card-scrim { inset: auto; left: var(--zone-x, 14%); top: var(--zone-y, 14%); width: var(--zone-w, 72%); height: var(--zone-h, 74%); border-radius: 2px; background: rgba(247, 241, 230, 0.55); box-shadow: 0 12px 28px rgba(40, 30, 18, 0.08); }
+.overlay-flatlay.plate-solid .card-scrim { background: rgba(247, 241, 230, 0.93); }
+.overlay-flatlay.plate-dark .card-scrim { background: transparent; box-shadow: none; }
+.overlay-flatlay .card-frame { inset: auto; left: calc(var(--zone-x, 14%) + 1.6%); top: calc(var(--zone-y, 14%) + 1.6%); width: calc(var(--zone-w, 72%) - 3.2%); height: calc(var(--zone-h, 74%) - 3.2%); border: 1px solid rgba(176, 137, 72, 0.45); }
 .overlay-top-dark .card-line,
 .overlay-top-soft .card-line,
 .overlay-sky .card-line,
