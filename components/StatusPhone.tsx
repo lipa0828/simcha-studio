@@ -34,7 +34,10 @@ export function StatusPhone({
   const [src, setSrc] = useState("");
   const [paused, setPaused] = useState(true);
   const [error, setError] = useState("");
+  const [library, setLibrary] = useState<{ id: string; title: string }[]>([]);
+  const [previewId, setPreviewId] = useState("");
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const previewRef = useRef<HTMLAudioElement | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
 
@@ -107,6 +110,33 @@ export function StatusPhone({
     };
   }, [src]);
 
+  useEffect(() => {
+    let cancel = false;
+    void fetch("/api/music")
+      .then((response) => response.json())
+      .then((payload: { tracks?: { id: string; title: string }[] }) => {
+        if (!cancel) setLibrary(Array.isArray(payload?.tracks) ? payload.tracks : []);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancel = true;
+      previewRef.current?.pause();
+    };
+  }, []);
+
+  function previewTrack(id: string, url: string) {
+    const audio = previewRef.current;
+    if (!audio) return;
+    if (previewId === id && !audio.paused) {
+      audio.pause();
+      setPreviewId("");
+      return;
+    }
+    audio.src = url;
+    setPreviewId(id);
+    void audio.play().catch(() => setPreviewId(""));
+  }
+
   function togglePreview() {
     const video = videoRef.current;
     if (!video || !src) return;
@@ -164,11 +194,23 @@ export function StatusPhone({
         <button type="button" className="btn solid" disabled={!file} onClick={download}>{text("statusDownload")}</button>
         {file ? <SendWhatsApp file={file} templateId={templateId} /> : null}
       </div>
+      <audio ref={previewRef} preload="none" onEnded={() => setPreviewId("")} />
       <div className="track-swap" role="group" aria-label={text("otherMusic")}>
         {MUSIC_TRACKS.filter((item) => item.src).map((item) => (
-          <button key={item.id} type="button" className={music === item.id ? "is-on" : ""} disabled={hold || !file} onClick={() => onMusic(item.id)}>
-            {item.label}
-          </button>
+          <span key={item.id} className="track-choice">
+            <button type="button" className={music === item.id ? "is-on" : ""} disabled={hold || !file} onClick={() => onMusic(item.id)}>
+              {item.label}
+            </button>
+            <button type="button" className="track-preview" onClick={() => previewTrack(item.id, item.src || "")}>{previewId === item.id ? text("statusPause") : text("statusPlay")}</button>
+          </span>
+        ))}
+        {library.map((item) => (
+          <span key={item.id} className="track-choice">
+            <button type="button" className={music === `studio:${item.id}` ? "is-on" : ""} disabled={hold || !file} onClick={() => onMusic(`studio:${item.id}`)}>
+              {item.title}
+            </button>
+            <button type="button" className="track-preview" onClick={() => previewTrack(item.id, `/api/music/${item.id}`)}>{previewId === item.id ? text("statusPause") : text("statusPlay")}</button>
+          </span>
         ))}
       </div>
     </div>

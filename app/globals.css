@@ -682,7 +682,11 @@ main { animation: page-in 420ms ease; }
 .change-ask textarea { min-height: 96px; border-radius: 16px; border: 0; padding: 14px; font-size: 1.05rem; }
 .change-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .change-chips button { border-radius: 999px; border: 1px solid rgba(224,196,138,0.5); background: transparent; color: #e0c48a; padding: 8px 12px; }
-.track-swap { display: flex; flex-wrap: wrap; gap: 6px; }
+.track-swap { display: flex; flex-wrap: wrap; gap: 8px; }
+.track-choice { display: inline-flex; align-items: center; gap: 4px; }
+.track-preview { border: 0; background: transparent; color: var(--ink-soft); font-size: 0.78rem; text-decoration: underline; padding: 6px; }
+.music-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.music-row input[type="text"], .music-row input:not([type]) { min-height: 40px; }
 .track-swap button { border-radius: 999px; border: 1px solid rgba(40, 30, 18, 0.28); background: #fffdf8; color: var(--ink); padding: 6px 10px; font-size: 0.82rem; }
 .track-swap button:disabled { opacity: 0.72; }
 .track-swap button.is-on { background: var(--charcoal); color: var(--cream); }

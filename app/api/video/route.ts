@@ -3,7 +3,7 @@ import path from "path";
 import { NextResponse } from "next/server";
 import { cleanCardState } from "@/lib/card-request";
 import { getTemplate } from "@/lib/templates";
-import { bundledMusicPath, inspectAudio } from "@/lib/video/audio";
+import { inspectAudio, resolveMusicPath } from "@/lib/video/audio";
 import { isMusicChoice, isVideoStyle, type MusicChoice, type VideoStyleId } from "@/lib/video/catalog";
 import { createVideoJob, jobDir, release, sweepVideos, tryAcquire, updateVideoJob } from "@/lib/video/jobs";
 import { renderStatusVideo } from "@/lib/video/render";
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       fs.writeFileSync(audioPath, Buffer.from(await audio.arrayBuffer()));
       await inspectAudio(audioPath);
     } else if (music !== "none") {
-      audioPath = bundledMusicPath(music);
+      audioPath = resolveMusicPath(music);
       if (!audioPath || !fs.existsSync(audioPath)) throw new VideoRequestError(500, "That music track is missing on the server.");
     }
 

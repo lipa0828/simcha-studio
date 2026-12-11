@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f6e7c8"/>
+      <path d="M0 7h14M7 0v14" stroke="rgba(90,70,40,0.08)" stroke-width="1"/>
+    </pattern></defs>
+  <rect width="900" height="1200" fill="url(#weave)"/>
+  <path d="M430 70 q20 40 0 70" stroke="#8a6a32" fill="none" stroke-width="3"/>
+  <path d="M470 70 q-16 36 4 68" stroke="#a67c4e" fill="none" stroke-width="2"/>
+  <ellipse cx="450" cy="150" rx="18" ry="8" fill="none" stroke="#6b4520" stroke-width="3"/>
+  <rect x="150" y="188" width="600" height="860" rx="18" fill="#efd7b0"/>
+  <rect x="176" y="214" width="548" height="808" rx="8" fill="none" stroke="#b08948" stroke-width="2" stroke-dasharray="7 6"/>
+  <g transform="translate(70 980) rotate(-18)">
+        <path d="M40 80 C10 40 20 10 70 0 C40 30 50 60 40 80Z" fill="#6d7a52"/>
+        <path d="M70 0 C110 20 120 70 80 90 C90 50 80 20 70 0Z" fill="#8a9468"/>
+        <path d="M55 70 C40 40 80 30 90 10" stroke="#5c6844" fill="none" stroke-width="2"/>
+      </g>
+</svg>

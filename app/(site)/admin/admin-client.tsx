@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CustomerQuestions } from "@/components/CustomerQuestions";
 import { DesignAssistant } from "@/components/DesignAssistant";
 import { adminCsrf, setAdminCsrf } from "@/lib/admin-csrf";
@@ -27,6 +27,79 @@ function PrintOrders() {
           <div>{order.phone}</div>
         </article>
       ))}
+    </section>
+  );
+}
+
+function MusicLibrary() {
+  const [tracks, setTracks] = useState<{ id: string; title: string; tags: string[]; enabled: boolean }[]>([]);
+  const [title, setTitle] = useState("");
+  const [tags, setTags] = useState("");
+  const [note, setNote] = useState("");
+  const preview = useRef<HTMLAudioElement | null>(null);
+
+  async function load() {
+    const response = await fetch("/api/admin/music");
+    if (!response.ok) return;
+    const body = (await response.json()) as { tracks: { id: string; title: string; tags: string[]; enabled: boolean }[] };
+    setTracks(body.tracks || []);
+  }
+
+  useEffect(() => {
+    void load();
+    return () => preview.current?.pause();
+  }, []);
+
+  async function upload(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    form.set("title", title);
+    form.set("tags", tags);
+    const response = await fetch("/api/admin/music", { method: "POST", body: form, headers: { "x-csrf-token": adminCsrf() } });
+    const body = (await response.json().catch(() => null)) as { error?: string } | null;
+    setNote(response.ok ? "Track saved." : body?.error || "Upload failed.");
+    if (response.ok) {
+      setTitle("");
+      setTags("");
+      event.currentTarget.reset();
+      await load();
+    }
+  }
+
+  async function save(id: string, patch: { title?: string; enabled?: boolean; tags?: string[] }) {
+    await fetch("/api/admin/music", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", "x-csrf-token": adminCsrf() },
+      body: JSON.stringify({ id, ...patch }),
+    });
+    await load();
+  }
+
+  return (
+    <section className="admin-card">
+      <h2>Music library</h2>
+      <p className="form-note">These tracks appear in the status-video picker. Nothing plays until someone presses preview.</p>
+      <audio ref={preview} preload="none" />
+      {tracks.map((track) => (
+        <article key={track.id} className="music-row">
+          <input aria-label={`Title for ${track.title}`} defaultValue={track.title} onBlur={(event) => void save(track.id, { title: event.target.value })} />
+          <label>
+            <input type="checkbox" checked={track.enabled} onChange={(event) => void save(track.id, { enabled: event.target.checked })} /> On
+          </label>
+          <button type="button" onClick={() => { const audio = preview.current; if (!audio) return; audio.src = `/api/admin/music/${track.id}`; void audio.play(); }}>Preview</button>
+          <button type="button" onClick={() => void fetch(`/api/admin/music?id=${track.id}`, { method: "DELETE", headers: { "x-csrf-token": adminCsrf() } }).then(load)}>Delete</button>
+        </article>
+      ))}
+      <form onSubmit={upload}>
+        <label>
+          <span>New track</span>
+          <input name="file" type="file" accept="audio/mp4,audio/mpeg,audio/wav,audio/aac,audio/ogg,.m4a,.mp3,.wav,.aac,.ogg" required />
+        </label>
+        <input value={title} placeholder="Title" onChange={(event) => setTitle(event.target.value)} />
+        <input value={tags} placeholder="Tags, comma separated" onChange={(event) => setTags(event.target.value)} />
+        <button type="submit">Upload track</button>
+      </form>
+      {note ? <p className="form-note">{note}</p> : null}
     </section>
   );
 }
@@ -149,6 +222,7 @@ export function AdminClient() {
     <DesignAssistant />
     <CustomerQuestions />
     <PrintOrders />
+    <MusicLibrary />
     </>
   );
 }

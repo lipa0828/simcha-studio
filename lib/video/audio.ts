@@ -1,6 +1,7 @@
 import { spawn } from "child_process";
 import fs from "fs";
 import path from "path";
+import { enabledTrackFile } from "@/lib/music-library";
 import { MUSIC_TRACKS, type MusicTrackId } from "./catalog";
 
 export function ffmpegBin(): string {
@@ -21,6 +22,12 @@ export function bundledMusicPath(id: MusicTrackId): string | null {
   const track = MUSIC_TRACKS.find((item) => item.id === id);
   if (!track?.src) return null;
   return path.join(process.cwd(), "public", track.src);
+}
+
+export function resolveMusicPath(id: string): string | null {
+  if (id.startsWith("studio:")) return enabledTrackFile(id.slice("studio:".length))?.file || null;
+  if (id === "none" || id === "upload") return null;
+  return bundledMusicPath(id as MusicTrackId);
 }
 
 export function inspectAudio(file: string): Promise<{ duration: number }> {

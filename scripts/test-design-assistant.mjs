@@ -366,6 +366,18 @@ async function main() {
     assert(!homeHtml.includes("Fill test data"), "customers do not see the test bar");
     const deskHtml = await (await fetch(`${base}/${adminPath}`, { headers: { Cookie: cookie } })).text();
     assert(deskHtml.includes("Fill test data") && deskHtml.includes("Make test card now"), "a signed-in owner sees the test bar");
+    const publicMusic = await (await fetch(`${base}/api/music`)).json();
+    assert(publicMusic.tracks?.some((track) => track.id === "track-1" && track.title), "the seeded status track is listed");
+    const seededAudio = await fetch(`${base}/api/music/track-1`);
+    assert(seededAudio.status === 200 && /audio/.test(seededAudio.headers.get("content-type") || ""), "the seeded track can be played");
+    assert((await fetch(`${base}/api/admin/music`, { method: "POST" })).status === 401, "music upload requires the admin desk");
+    const renamed = await fetch(`${base}/api/admin/music`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Cookie: cookie, "x-csrf-token": csrfToken },
+      body: JSON.stringify({ id: "track-1", title: "Isaac track" }),
+    });
+    const renamedBody = await renamed.json();
+    assert(renamed.ok && renamedBody.track?.title === "Isaac track", "an owner can rename the seeded track");
     await fetch(`${base}/api/guide`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

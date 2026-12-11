@@ -27,14 +27,14 @@ export const MUSIC_TRACKS = [
 ] as const;
 
 export type MusicTrackId = (typeof MUSIC_TRACKS)[number]["id"];
-export type MusicChoice = MusicTrackId | "upload";
+export type MusicChoice = MusicTrackId | "upload" | `studio:${string}`;
 
 export function isVideoStyle(value: string): value is VideoStyleId {
   return VIDEO_STYLES.some((style) => style.id === value);
 }
 
 export function isMusicChoice(value: string): value is MusicChoice {
-  return value === "upload" || MUSIC_TRACKS.some((track) => track.id === value);
+  return value === "upload" || MUSIC_TRACKS.some((track) => track.id === value) || /^studio:[a-z0-9-]{2,40}$/.test(value);
 }
 
 export function styleBlurb(id: VideoStyleId): string {
