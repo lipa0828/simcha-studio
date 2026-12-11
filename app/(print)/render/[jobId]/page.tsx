@@ -10,6 +10,7 @@ function plateTone(template: Template): "light" | "dark" {
   if (template.art.kind === "panel") {
     return presetTone(template.art.preset);
   }
+  if (template.art.overlay === "flatlay") return template.art.ink === "light" ? "dark" : "light";
   return template.art.overlay === "cream-wash" || template.art.overlay === "center-light" ? "light" : "dark";
 }
 
@@ -18,7 +19,7 @@ function VideoPlate({ template }: { template: Template }) {
   if (template.art.kind === "photo") {
     return (
       <div className={`video-plate tone-${tone}`} data-plate>
-        <img src={template.art.src} alt="" />
+        <img src={template.art.bgImage || template.art.src} alt="" />
         <div className="video-plate-shade" />
       </div>
     );

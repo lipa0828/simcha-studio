@@ -21,7 +21,10 @@ export function validateTemplate(input: unknown): { ok: true; template: Template
   if (!value.art || (value.art.kind !== "photo" && value.art.kind !== "panel")) {
     return { ok: false, error: "art.kind must be photo or panel." };
   }
-  if (value.art.kind === "photo" && !value.art.src) return { ok: false, error: "A photo design needs art.src, or upload an image with it." };
+  if (value.art.kind === "photo" && !value.art.src && !value.art.bgImage) return { ok: false, error: "A photo design needs art.src, or upload an image with it." };
+  if (value.art.kind === "photo" && value.art.bgImage && !/^\/cards\/[a-z0-9-]+\.jpg$/.test(value.art.bgImage)) {
+    return { ok: false, error: "bgImage must be a /cards/*.jpg photograph." };
+  }
   if (value.art.kind === "panel" && !presets.has(value.art.preset)) {
     return { ok: false, error: `art.preset must be one of: ${[...presets].join(", ")}.` };
   }

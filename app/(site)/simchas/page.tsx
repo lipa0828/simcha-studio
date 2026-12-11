@@ -4,7 +4,7 @@ import { navCategories } from "@/lib/categories";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { getAllTemplates } from "@/lib/templates";
+import { getAllTemplates, shelfTemplates } from "@/lib/templates";
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
 
 export default async function SimchasPage() {
   const locale = await getLocale();
-  const templates = getAllTemplates();
+  const templates = shelfTemplates(getAllTemplates());
   return (
     <div className="wrap">
       <div className="page-title">

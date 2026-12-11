@@ -3,7 +3,7 @@ import { Gallery } from "@/components/Gallery";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { getAllTemplates } from "@/lib/templates";
+import { getAllTemplates, shelfTemplates } from "@/lib/templates";
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
@@ -17,7 +17,7 @@ export function generateMetadata(): Metadata {
 
 export default async function FreePage() {
   const locale = await getLocale();
-  const templates = getAllTemplates().filter((template) => template.free !== false);
+  const templates = shelfTemplates(getAllTemplates().filter((template) => template.free !== false));
   return (
     <div className="wrap">
       <div className="page-title">

@@ -41,12 +41,36 @@ export function getTemplate(id: string): Template | undefined {
   return getAllTemplates().find((template) => template.id === id);
 }
 
+const PLAIN_PRESETS = new Set([
+  "ivory-double",
+  "parchment",
+  "linen",
+  "laid",
+  "classic-border",
+  "minimal",
+  "soft-blue",
+  "kraft",
+  "watercolor",
+  "embossed",
+  "candle-glow",
+  "deckle",
+]);
+
+export function isPlainPanel(template: Template): boolean {
+  return template.art.kind === "panel" && PLAIN_PRESETS.has(template.art.preset);
+}
+
+/** Browse shelves keep photographs and richer papers. Plain solid panels stay editable by link. */
+export function shelfTemplates(list: Template[]): Template[] {
+  const visual = list.filter((template) => !isPlainPanel(template));
+  return visual.length ? visual : list;
+}
+
 export function templatesForSlug(slug: string): Template[] {
   const category = getCategory(slug);
   const all = getAllTemplates();
-  if (category?.children?.length) {
-    const children = new Set(category.children);
-    return all.filter((template) => children.has(template.category));
-  }
-  return all.filter((template) => template.category === slug);
+  const matched = category?.children?.length
+    ? all.filter((template) => new Set(category.children).has(template.category))
+    : all.filter((template) => template.category === slug);
+  return shelfTemplates(matched);
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "/cards/kraft-linen.jpg",
+    "name": "Kraft and Linen",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/blush-peony.jpg",
+    "name": "Blush Peonies",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/olive-seal.jpg",
+    "name": "Olive Wax Seal",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/terra-pampas.jpg",
+    "name": "Terracotta Arch",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/ivory-roses.jpg",
+    "name": "Ivory Roses",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/cotton-ribbon.jpg",
+    "name": "Cotton Ribbon",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/sage-eucalyptus.jpg",
+    "name": "Sage Eucalyptus",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/marble-brass.jpg",
+    "name": "Marble and Brass",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/champagne-silk.jpg",
+    "name": "Champagne Silk",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/shabbos-silver.jpg",
+    "name": "Shabbos Silver",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/navy-laurel.jpg",
+    "name": "Navy Laurel",
+    "style": "pictureLight"
+  },
+  {
+    "file": "/cards/espresso-botanical.jpg",
+    "name": "Espresso Botanical",
+    "style": "pictureLight"
+  }
+]

@@ -162,7 +162,7 @@ function cardHtml(template, width, height) {
   const preset = art.kind === "panel" ? art.preset : "none";
   const overlay = art.overlay || "none";
   const photo = art.kind === "photo"
-    ? `<img class="card-photo" src="${dataUri(art.src, "image/jpeg")}" alt="" />`
+    ? `<img class="card-photo" src="${dataUri(art.bgImage || art.src, "image/jpeg")}" alt="" />`
     : "";
   const torn = art.kind === "panel" && art.preset === "torn-slate" ? `<div class="torn-sheet"></div>` : "";
   const grain = art.kind === "panel" && art.preset === "parchment" ? `<div class="paper-grain"></div>` : "";

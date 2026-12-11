@@ -1,7 +1,7 @@
 export type Nusach = "chassidish" | "ashkenaz" | "short" | "yi";
 
 export type Art =
-  | { kind: "photo"; src: string; overlay: string }
+  | { kind: "photo"; src: string; overlay: string; bgImage?: string; ink?: "dark" | "light" }
   | { kind: "panel"; preset: string; overlay: "none" };
 
 export type TemplateBlock = {

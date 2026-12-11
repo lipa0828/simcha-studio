@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { CATEGORY_FIELDS, INVITATION } from "../lib/invitation-copy.mjs";
@@ -281,6 +281,16 @@ const styles = {
       { lineHeight: { title: 1.05 }, width: { title: 70, body: 68 } },
     ),
   },
+  picture: {
+    bucket: "floral",
+    art: (src) => ({ kind: "photo", src, bgImage: src, overlay: "flatlay", ink: "dark" }),
+    look: pack(fullY, inkColors, inkFonts, displaySizes, { lineHeight: { title: 1.08 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
+  },
+  pictureLight: {
+    bucket: "moody",
+    art: (src) => ({ kind: "photo", src, bgImage: src, overlay: "flatlay", ink: "light" }),
+    look: pack(fullY, lightColors, moodyFonts, displaySizes, { tracking: { kicker: "0.14em" }, lineHeight: { title: 1.05 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
+  },
   candle: {
     bucket: "parchment",
     art: () => ({ kind: "panel", preset: "candle-glow", overlay: "none" }),
@@ -432,8 +442,36 @@ for (const [category, prefix] of Object.entries(modernCategories)) {
 }
 
 const plainStyles = new Set(["ivory", "parchment", "linen", "laid", "classic", "minimal", "baby"]);
+const PICTURES = [
+  ["kraft-linen", "Kraft and Linen", "picture"],
+  ["blush-peony", "Blush Peonies", "picture"],
+  ["olive-seal", "Olive Wax Seal", "picture"],
+  ["terra-pampas", "Terracotta Arch", "picture"],
+  ["ivory-roses", "Ivory Roses", "picture"],
+  ["cotton-ribbon", "Cotton Ribbon", "picture"],
+  ["sage-eucalyptus", "Sage Eucalyptus", "picture"],
+  ["marble-brass", "Marble and Brass", "picture"],
+  ["champagne-silk", "Champagne Silk", "picture"],
+  ["shabbos-silver", "Shabbos Silver", "picture"],
+  ["navy-laurel", "Navy Laurel", "pictureLight"],
+  ["espresso-botanical", "Espresso Botanical", "pictureLight"],
+];
+const cardDir = join(root, "public", "cards");
+mkdirSync(cardDir, { recursive: true });
+writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify(PICTURES.map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
+for (const [category, prefix] of Object.entries(modernCategories)) {
+  for (const [slug, name, style] of PICTURES) {
+    if (!existsSync(join(cardDir, `${slug}.jpg`))) continue;
+    const id = `${prefix}-pic-${slug}`;
+    if (taken.has(id)) continue;
+    taken.add(id);
+    designs.push([id, category, name, style, `/cards/${slug}.jpg`, true]);
+  }
+}
+
 function shelfRank(row) {
   const [id, , , styleKey, src] = row;
+  if (String(id).includes("-pic-")) return -1;
   if (String(id).includes("-mod-")) return 0;
   if (typeof src === "string" && (src.includes("/art/flat-") || src.includes("/art/modern-"))) return 1;
   if (typeof src === "string") return 2;

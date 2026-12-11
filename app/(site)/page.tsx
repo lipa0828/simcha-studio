@@ -7,7 +7,7 @@ import { getCategory, navCategories } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { getAllTemplates } from "@/lib/templates";
+import { getAllTemplates, shelfTemplates } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
 
 export function generateMetadata(): Metadata {
@@ -23,9 +23,9 @@ export function generateMetadata(): Metadata {
 
 export default async function HomePage() {
   const locale = await getLocale();
-  const templates = getAllTemplates();
-  const wall = templates.filter((template) => template.featured || template.id.includes("flat") || template.id.endsWith("-foil") || template.id.endsWith("-linen")).slice(0, 16);
-  const featured = templates.filter((template) => template.featured).slice(0, 8);
+  const templates = shelfTemplates(getAllTemplates());
+  const wall = templates.filter((template) => template.art.kind === "photo" || template.id.includes("-mod-") || template.id.includes("-pic-")).slice(0, 16);
+  const featured = templates.filter((template) => template.featured && template.art.kind === "photo").slice(0, 8);
   const pills = ["shalom-zachor", "vach-nacht", "bris", "kiddush", "upsherin", "bar-mitzvah", "tenoyim", "bavarfen", "shabbos-schedule", "wedding", "sheva-brachos"]
     .map((slug) => getCategory(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));

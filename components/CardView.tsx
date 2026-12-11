@@ -21,6 +21,8 @@ function clamp(value: number, min: number, max: number) {
 export function CardView({ template, state, interactive, selectedId, onSelect, onImageChange, onImageGesture }: Props) {
   const blocks = resolveBlocks(template, state);
   const art = template.art;
+  const bleed = state.background || (art.kind === "photo" ? art.bgImage || art.src : "");
+  const ink = art.kind === "photo" ? art.ink || "dark" : "dark";
   function drag(event: ReactPointerEvent, image: CardImage, mode: "move" | "resize") {
     if (!interactive || !onImageChange) return;
     event.preventDefault();
@@ -47,13 +49,12 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
   }
   return (
     <article
-      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
+      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} ${bleed ? "has-bleed" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
       style={{ aspectRatio: `${template.aspect.w} / ${template.aspect.h}`, ["--accent" as string]: state.accent || undefined }}
     >
-      {state.background ? <img className="card-photo" src={state.background} alt="" draggable={false} /> : null}
-      {art.kind === "photo" && !state.background ? <img className="card-photo" src={art.src} alt="" draggable={false} /> : null}
+      {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
       {state.tint ? <div className="card-tint" style={{ background: state.tint }} /> : null}
