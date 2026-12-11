@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { CATEGORY_FIELDS, INVITATION } from "../lib/invitation-copy.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -26,229 +27,8 @@ const labels = {
 
 const order = ["kicker", "title", "body", "detail", "place", "names", "free"];
 
-function n(chassidish, ashkenaz, short) {
-  return { chassidish, ashkenaz, short };
-}
-function same(text) {
-  return { chassidish: text, ashkenaz: text, short: text };
-}
-
-const place = same("{place}\n{address}");
-const free = same("{free1}");
-const familyNames = n("משפחת {family}\n{father}\n{mother}", "משפחת {family}\n{father}\n{mother}", "משפחת {family}");
-const couple = n(
-  "החתן {chosson}\nהכלה {kallah}\n{father}\n{mechutan}",
-  "החתן {chosson}\nהכלה {kallah}",
-  "{chosson}\n{kallah}",
-);
-
-const wording = {
-  "shalom-zachor": {
-    kicker: n("בעזרת השם יתברך", "בשמחה גדולה", ""),
-    title: same("שלום זכר"),
-    body: n(
-      "הננו מתכבדים להזמין\nאת קרובינו וידידינו\nלהשתתף עמנו בשמחת\nהולדת בננו למזל טוב",
-      "אנו שמחים להזמין אתכם\nלשמחת הולדת הבן",
-      "לכבוד הולדת בננו",
-    ),
-    detail: n("בליל שבת קודש\nפרשת {parsha}\nאי״ה {time}", "שבת קודש\nפרשת {parsha}\nבשעה {time}", "פרשת {parsha}\n{time}"),
-    place,
-    names: familyNames,
-    free,
-  },
-  "vach-nacht": {
-    kicker: n("ליל השימורים", "ערב הברית", ""),
-    title: same("וואך נאכט"),
-    body: n(
-      "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
-      "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
-      "וואך נאכט\nוקריאת שמע",
-    ),
-    detail: n("{hebrewDate}\nבשעה {time}\nסנדק: {sandak}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}\n{time}"),
-    place,
-    names: familyNames,
-    free,
-  },
-  bris: {
-    kicker: n("בעזרת השם יתברך", "ברוב שמחה", ""),
-    title: same("ברית מילה"),
-    body: n(
-      "נזכה להכניס את בננו\nבבריתו של אברהם אבינו\nבשמחה וברוב עם",
-      "אנו מזמינים אתכם\nלברית המילה של בננו",
-      "ברית המילה של בננו",
-    ),
-    detail: n("{hebrewDate}\nבשעה {time}\nסנדק: {sandak}\nמוהל: {mohel}", "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}", "{hebrewDate}\n{time}"),
-    place,
-    names: familyNames,
-    free,
-  },
-  "pidyon-haben": {
-    kicker: n("בעזרת השם יתברך", "מצוה של הבן הבכור", ""),
-    title: same("פדיון הבן"),
-    body: n("נזכה לפדות את בננו הבכור\nולהודות על חסדו", "אנו מזמינים אתכם\nלפדיון הבן של בננו", "פדיון הבכור"),
-    detail: n("{child}\n{hebrewDate}\nבשעה {time}\nכהן: {kohen}", "{child}\n{hebrewDate}\nבשעה {time}", "{child}\n{hebrewDate}"),
-    place,
-    names: familyNames,
-    free,
-  },
-  kiddush: {
-    kicker: n("קידוש", "בשמחה", ""),
-    title: same("שמחת הבת"),
-    body: n("הננו שמחים להזמינכם\nלקידוש לכבוד הולדת בתנו\nלמזל טוב", "אנו מזמינים אתכם לקידוש\nלכבוד הולדת בתנו", "קידוש לכבוד בתנו"),
-    detail: n("שבת קודש\nפרשת {parsha}\n{time}", "פרשת {parsha}\nבשעה {time}", "פרשת {parsha}\n{time}"),
-    place,
-    names: n("משפחת {family}\n{father}\n{mother}\n{child}", "משפחת {family}\n{father}\n{mother}", "משפחת {family}"),
-    free,
-  },
-  upsherin: {
-    kicker: n("לרגל יום הולדת שלוש", "בלי עין הרע", ""),
-    title: same("אפשערן"),
-    body: n(
-      "הננו מזמינים אתכם\nלשמחת האפשערן של בננו\nשיגדל לתורה ולמצוות",
-      "נשמח לראותכם\nבשמחת התספורת הראשונה",
-      "אפשערן לבננו",
-    ),
-    detail: n("{child}\n{hebrewDate}\nבשעה {time}", "{child}\n{hebrewDate}\nבשעה {time}", "{child}\n{time}"),
-    place,
-    names: familyNames,
-    free,
-  },
-  "bar-mitzvah": {
-    kicker: n("בעזרת השם יתברך", "בשמחה רבה", ""),
-    title: same("בר מצוה"),
-    body: n(
-      "הננו מתכבדים להזמין\nאת קרובינו וידידינו\nלשמחת בר המצוה של בננו",
-      "אנו שמחים להזמין אתכם\nלבר המצוה של בננו",
-      "בר המצוה של בננו",
-    ),
-    detail: n(
-      "{child}\nשבת קודש\nפרשת {parsha}\n{hebrewDate}\nהנחת תפילין {time}",
-      "{child}\nפרשת {parsha}\n{hebrewDate}\nבשעה {time}",
-      "{child}\nפרשת {parsha}\n{time}",
-    ),
-    place: n("{shul}\n{place}\n{address}", "{shul}\n{place}\n{address}", "{shul}\n{address}"),
-    names: familyNames,
-    free,
-  },
-  tenoyim: {
-    kicker: n("בסימן טוב", "בשמחה", ""),
-    title: same("תנאים"),
-    body: n("בשורה טובה ומבורכת\nהננו מזמינים לחתימת התנאים\nולשמחת האירוסין", "אנו שמחים להזמינכם\nלחתימת התנאים", "חתימת תנאים"),
-    detail: n("{hebrewDate}\nבשעה {time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: couple,
-    free,
-  },
-  vort: {
-    kicker: n("בעזרת השם יתברך", "בשמחה", ""),
-    title: same("ווארט"),
-    body: n("הננו מתכבדים להזמין\nאת קרובינו וידידינו\nלסעודת הווארט", "אנו מזמינים אתכם\nלסעודת הווארט", "סעודת ווארט"),
-    detail: n("{hebrewDate}\nבשעה {time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: couple,
-    free,
-  },
-  lchaim: {
-    kicker: n("מזל טוב", "בשמחה", ""),
-    title: same("לחיים"),
-    body: n("נשמח לראותכם\nבשמחת לחיים\nלרגל אירוסי ילדינו", "הצטרפו אלינו ללחיים\nלכבוד האירוסין", "לחיים לכבוד האירוסין"),
-    detail: n("{hebrewDate}\nבשעה {time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: couple,
-    free,
-  },
-  bavarfen: {
-    kicker: n("באווארפן", "שבת שלפני החתונה", ""),
-    title: same("אויפרוף"),
-    body: n(
-      "מזמינים אנו לעליה לתורה\nשל החתן\nבשבת קודש שלפני החתונה",
-      "אנו מזמינים אתכם\nלעליית החתן לתורה",
-      "עליית החתן לתורה",
-    ),
-    detail: n("החתן {chosson}\nהכלה {kallah}\nפרשת {parsha}\n{time}", "החתן {chosson}\nפרשת {parsha}\nבשעה {time}", "{chosson}\nפרשת {parsha}"),
-    place: n("{shul}\n{address}", "{shul}\n{address}", "{address}"),
-    names: n("{father}\n{mechutan}\nמשפחת {family}", "משפחת {family}", "משפחת {family}"),
-    free,
-  },
-  wedding: {
-    kicker: n("בעזרת השם יתברך", "בשמחה גדולה", ""),
-    title: same("חתונה"),
-    body: n(
-      "ההורים שמחים להזמין אתכם\nלחופת ילדיהם\nולסעודת הנישואין",
-      "ההורים מזמינים אתכם\nלשמחת נישואי ילדיהם",
-      "לחופה ולסעודה",
-    ),
-    detail: n("החתן {chosson}\nהכלה {kallah}\n{hebrewDate}\nבשעה {time}", "החתן {chosson}\nהכלה {kallah}\n{hebrewDate}\nבשעה {time}", "{chosson}\n{kallah}\n{hebrewDate}"),
-    place,
-    names: n("{father}\n{mother}\n{mechutan}\n{mechutenes}", "{father}\n{mother}", "משפחת {family}"),
-    free,
-  },
-  "sheva-brachos": {
-    kicker: n("מזל טוב", "בשמחה", ""),
-    title: same("שבע ברכות"),
-    body: n("הננו מזמינים אתכם\nלסעודת שבע ברכות\nלכבוד החתן והכלה", "הצטרפו אלינו\nלסעודת שבע ברכות", "סעודת שבע ברכות"),
-    detail: n("{chosson}\n{kallah}\n{hebrewDate}\n{time}", "{chosson}\n{kallah}\n{hebrewDate}", "{chosson}\n{kallah}"),
-    place,
-    names: n("המארחים\nמשפחת {family}", "משפחת {family}", "משפחת {family}"),
-    free,
-  },
-  chanukah: {
-    kicker: n("שמונה ימי אורה", "חג אורים", ""),
-    title: same("חנוכה"),
-    body: n("נשמח להדליק נרות עמכם\nולשבת יחד\nבערב חנוכה", "הצטרפו אלינו\nלהדלקת נרות ולשמחת החג", "הדלקת נרות"),
-    detail: n("{hebrewDate}\n{time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: same("משפחת {family}"),
-    free,
-  },
-  purim: {
-    kicker: n("שמחה ומשתה", "חג פורים", ""),
-    title: same("פורים"),
-    body: n("בואו לשמוח עמנו\nבסעודת פורים\nובמשלוח מנות", "נשמח לארח אתכם\nבסעודת פורים", "סעודת פורים"),
-    detail: n("{hebrewDate}\n{time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: same("משפחת {family}"),
-    free,
-  },
-  "shabbos-schedule": {
-    kicker: n("שבת שלום", "לוח השבת", ""),
-    title: same("לוח שבת"),
-    body: n("הדלקת נרות\nמנחה\nמעריב\nשחרית\nקידוש", "הדלקת נרות\nמנחה וקבלת שבת\nשחרית", "הדלקת נרות\nשחרית"),
-    detail: n("פרשת {parsha}\n{hebrewDate}\nהדלקה {time}", "פרשת {parsha}\nהדלקה {time}", "{parsha}\n{time}"),
-    place: n("{shul}\n{place}\n{address}", "{shul}\n{address}", "{address}"),
-    names: same("{free1}"),
-    free,
-  },
-  "yom-tov": {
-    kicker: n("מועדים לשמחה", "חג שמח", ""),
-    title: same("יום טוב"),
-    body: n("נשמח לארח אתכם\nבסעודת יום טוב\nבתוך המשפחה", "הצטרפו אלינו\nלסעודת החג", "סעודת יום טוב"),
-    detail: n("{hebrewDate}\n{time}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}"),
-    place,
-    names: same("משפחת {family}"),
-    free,
-  },
-};
-
-const fields = {
-  "shalom-zachor": ["family", "father", "mother", "parsha", "time", "place", "address", "free1"],
-  "vach-nacht": ["family", "father", "mother", "hebrewDate", "time", "place", "address", "sandak", "free1"],
-  bris: ["family", "father", "mother", "hebrewDate", "time", "place", "address", "sandak", "mohel", "free1"],
-  "pidyon-haben": ["family", "father", "mother", "child", "hebrewDate", "time", "place", "address", "kohen", "free1"],
-  kiddush: ["family", "father", "mother", "child", "parsha", "time", "place", "address", "free1"],
-  upsherin: ["family", "father", "mother", "child", "hebrewDate", "time", "place", "address", "free1"],
-  "bar-mitzvah": ["family", "father", "mother", "child", "parsha", "hebrewDate", "time", "shul", "place", "address", "free1"],
-  tenoyim: ["family", "father", "mechutan", "chosson", "kallah", "hebrewDate", "time", "place", "address", "free1"],
-  vort: ["family", "father", "mechutan", "chosson", "kallah", "hebrewDate", "time", "place", "address", "free1"],
-  lchaim: ["family", "father", "mechutan", "chosson", "kallah", "hebrewDate", "time", "place", "address", "free1"],
-  bavarfen: ["family", "father", "mechutan", "chosson", "kallah", "parsha", "time", "shul", "address", "free1"],
-  wedding: ["family", "father", "mother", "mechutan", "mechutenes", "chosson", "kallah", "hebrewDate", "time", "place", "address", "free1"],
-  "sheva-brachos": ["family", "chosson", "kallah", "hebrewDate", "time", "place", "address", "free1"],
-  chanukah: ["family", "hebrewDate", "time", "place", "address", "free1"],
-  purim: ["family", "hebrewDate", "time", "place", "address", "free1"],
-  "yom-tov": ["family", "hebrewDate", "time", "place", "address", "free1"],
-  "shabbos-schedule": ["shul", "parsha", "hebrewDate", "time", "place", "address", "free1"],
-};
+const wording = INVITATION;
+const fields = CATEGORY_FIELDS;
 
 function line(id, spec) {
   return {
@@ -598,8 +378,6 @@ const suite = [
   ["wash", "Watercolor Wash"],
   ["marble", "Marble and Brass"],
   ["candle", "Wax Glow"],
-  ["classic", "Classic Border"],
-  ["laid", "Laid Cotton"],
 ];
 const prefixes = {
   "shalom-zachor": "sz",
@@ -627,6 +405,55 @@ for (const [category, prefix] of Object.entries(prefixes)) {
   }
 }
 
+const modernLooks = [
+  ["arch", "Stone Arch", "/art/modern-arch.svg", "tag"],
+  ["half", "Half Arch", "/art/modern-half.svg", "tag"],
+  ["double", "Double Deckle", "/art/modern-double.svg", "tag"],
+  ["layer", "Torn Layer", "/art/modern-torn.svg", "tag"],
+  ["sage", "Sage Line", "/art/modern-sage.svg", "tag"],
+  ["terra", "Terracotta Ribbon", "/art/modern-terra.svg", "tag"],
+  ["velvet", "Midnight Velvet", "/art/modern-velvet.svg", "tagLight"],
+  ["champ", "Champagne Foil", "/art/modern-foil.svg", "tagLight"],
+  ["kraft", "Modern Kraft", "/art/modern-kraft.svg", "tag"],
+];
+const modernCategories = {
+  ...prefixes,
+  chanukah: "ch",
+  purim: "pu",
+  "yom-tov": "yt",
+};
+for (const [category, prefix] of Object.entries(modernCategories)) {
+  for (const [key, name, src, style] of modernLooks) {
+    const id = `${prefix}-mod-${key}`;
+    if (taken.has(id)) continue;
+    taken.add(id);
+    designs.push([id, category, name, style, src, true]);
+  }
+}
+
+const plainStyles = new Set(["ivory", "parchment", "linen", "laid", "classic", "minimal", "baby"]);
+function shelfRank(row) {
+  const [id, , , styleKey, src] = row;
+  if (String(id).includes("-mod-")) return 0;
+  if (typeof src === "string" && (src.includes("/art/flat-") || src.includes("/art/modern-"))) return 1;
+  if (typeof src === "string") return 2;
+  if (plainStyles.has(styleKey)) return 5;
+  return 3;
+}
+const byCategory = new Map();
+for (const row of designs) {
+  const list = byCategory.get(row[1]) || [];
+  list.push(row);
+  byCategory.set(row[1], list);
+}
+const ordered = [];
+for (const list of byCategory.values()) {
+  list.sort((a, b) => shelfRank(a) - shelfRank(b));
+  ordered.push(...list);
+}
+designs.length = 0;
+designs.push(...ordered);
+
 const templates = designs.map(([id, category, name, styleKey, src, featured]) => {
   const style = styles[styleKey];
   const words = wording[category];
@@ -635,7 +462,7 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
     const spec = style.look[blockId];
     const nusach = words[blockId];
     if (!nusach) continue;
-    if (![nusach.chassidish, nusach.ashkenaz, nusach.short].some((value) => value && value.trim())) continue;
+    if (![nusach.chassidish, nusach.ashkenaz, nusach.short, nusach.yi].some((value) => value && value.trim())) continue;
     blocks.push({
       id: blockId,
       label: labels[blockId],

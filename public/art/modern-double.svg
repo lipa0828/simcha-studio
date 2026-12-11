@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+    <rect width="900" height="1200" fill="#efe4d4"/>
+    <path d="M210 150 h470 l40 40 v760 l-40 40 H210 l-40 -40 V190 Z" fill="#e7b89a"/>
+    <path d="M150 230 h500 c30 8 40 20 48 48 v700 c-10 36 -24 48 -52 54 H170 c-28 -6 -40 -20 -48 -52 V280 c8 -30 18 -42 48 -50 Z" fill="#f7f1e6" stroke="#cbb89a"/>
+    <path d="M186 300 h430 M186 340 h300" stroke="rgba(90,70,40,0.18)" stroke-width="2"/>
+  </svg>

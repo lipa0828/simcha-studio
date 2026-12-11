@@ -43,11 +43,12 @@ export function DetailsPane({
           onChange={(event) => {
             const next = event.target.value;
             setIso(next);
-            const found = fromGregorian(next);
+            const found = fromGregorian(next, template.category);
             if (!found) return;
-            if (template.fields.includes("hebrewDate")) onValue("hebrewDate", found.hebrewDate);
-            if (template.fields.includes("parsha") && found.parsha) onValue("parsha", found.parsha);
-            setNote([found.hebrewDate, found.parsha].filter(Boolean).join(" · "));
+            if (template.fields.includes("parsha")) onValue("parsha", found.whenLine);
+            if (template.fields.includes("hebrewDate")) onValue("hebrewDate", template.fields.includes("parsha") ? found.hebrewDate : found.whenLine);
+            if (template.fields.includes("englishDate")) onValue("englishDate", found.englishDate);
+            setNote(`${found.whenLine} · ${found.englishDate}`);
           }}
         />
         {note ? <em>{note}</em> : null}

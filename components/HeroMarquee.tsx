@@ -10,11 +10,13 @@ export function HeroMarquee({ templates }: { templates: Template[] }) {
     <div className="marquee-cols" aria-hidden="true">
       {cols.map((column, index) => (
         <div key={index} className="marquee-col" style={{ animationDuration: `${42 + index * 8}s` }}>
-          {[...column, ...column].map((template, copy) => (
-            <div key={`${template.id}-${copy}`} className="marquee-card">
-              <CardView template={template} state={sampleState(template)} />
-            </div>
-          ))}
+          <div className="marquee-depth" style={{ ["--depth" as string]: String(0.35 + index * 0.35) }}>
+            {[...column, ...column].map((template, copy) => (
+              <div key={`${template.id}-${copy}`} className="marquee-card">
+                <CardView template={template} state={sampleState(template)} />
+              </div>
+            ))}
+          </div>
         </div>
       ))}
     </div>

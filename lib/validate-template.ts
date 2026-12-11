@@ -36,6 +36,7 @@ export function validateTemplate(input: unknown): { ok: true; template: Template
       chassidish: plainText(block.nusach?.chassidish, 800),
       ashkenaz: plainText(block.nusach?.ashkenaz, 800),
       short: plainText(block.nusach?.short, 800),
+      yi: plainText(block.nusach?.yi, 800),
     },
   }));
   return {

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+    <rect width="900" height="1200" fill="#e4efe4"/>
+    <rect x="130" y="150" width="640" height="900" rx="6" fill="#f7f6f1"/>
+    <g fill="none" stroke="#6d7a62" stroke-width="2">
+      <path d="M90 980 c40 -20 50 -70 20 -110 c30 10 70 0 90 -30"/>
+      <path d="M800 180 c-30 20 -40 60 -10 90 c-24 -6 -50 8 -70 28"/>
+      <path d="M170 220 q40 10 20 40 M730 980 q-30 16 -10 36"/>
+    </g>
+    <rect x="190" y="250" width="520" height="700" fill="none" stroke="rgba(80,100,74,0.35)"/>
+  </svg>

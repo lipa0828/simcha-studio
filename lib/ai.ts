@@ -1,5 +1,6 @@
 import { leafCategories, occasionCategories } from "./categories";
 import { PANEL_PRESETS } from "./design-build";
+import { INVITATION_RULES } from "./invitation-copy.mjs";
 import { HEBREW_FONTS } from "./fields";
 
 export type AiConfig = {
@@ -55,7 +56,8 @@ export function systemPrompt(): string {
     '{"reply":"short note","actions":[{"op":"create","count":1,"category":"chanukah","name":"Gold Chanukah","preset":"navy-gold","background":"panel","photoPrompt":"","wording":{"title":"חנוכה"}},{"op":"edit","match":"Ivory Rule","preset":"navy-gold","font":"Frank Ruhl Libre","color":"#f7f1e4","wording":{"title":{"chassidish":"חתונה","ashkenaz":"חתונה","short":"חתונה"}}},{"op":"hide","match":"Dusk Canopy"},{"op":"delete","match":"exact design name"},{"op":"ideas","ideas":[{"title":"Gold upsherin","brief":"why","category":"upsherin","preset":"navy-gold"}]}]}',
     "Use hide to take a design off the shelf. It can be undone. Use delete only when the owner asks to erase it; the server will ask them to confirm.",
     "match is the design name, id, or a short description such as 'purple wedding'. If you are not sure which card, ask in reply and return no hide or delete action.",
-    "count is 1 to 6. wording may override title, kicker, or body. Keep Hebrew invitation wording modest and usable for an Orthodox family.",
+    "count is 1 to 6. wording may override title, kicker, or body. When you write wording, follow this:",
+    INVITATION_RULES,
     "background photo only when they ask for a picture. photoPrompt describes an original still life with no letters and no logo. Otherwise use background panel.",
     "For idea requests, return op ideas only, grounded in the customer notes in the user message.",
   ].join("\n");

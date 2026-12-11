@@ -65,7 +65,7 @@ export function BrowseBoard({
               return (
                 <Link key={template.id} href={`/editor/${template.id}?lang=${lang}`} className="flat-card">
                   {fresh ? <em className="new-tag">New</em> : null}
-                  <CardView template={template} state={sampleState(template)} />
+                  <CardView template={template} state={sampleState(template, lang === "yi" ? "yi" : "chassidish")} />
                   <strong>{designName(template.name, locale)}</strong>
                 </Link>
               );

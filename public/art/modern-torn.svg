@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+    <defs>
+      <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+        <rect width="18" height="18" fill="#d9cbb8"/>
+        <circle cx="4" cy="6" r="1" fill="rgba(90,70,40,0.18)"/>
+        <circle cx="12" cy="14" r="1" fill="rgba(255,255,255,0.35)"/>
+      </pattern>
+    </defs>
+    <rect width="900" height="1200" fill="url(#grain)"/>
+    <path d="M140 160 h560 l30 24 -18 36 28 20 -10 40 22 18 v640 l-26 30 16 28 -34 22 H180 l-24 -30 18 -26 -22 -18 V240 l20 -28 -16 -24 Z" fill="#fbf7f0"/>
+    <path d="M190 240 h470" stroke="#c6a15b" stroke-width="2"/>
+  </svg>

@@ -54,7 +54,7 @@ export function cleanCardState(input: {
   align?: unknown;
   ornament?: unknown;
 }): CardState {
-  const nusach: Nusach = input.nusach === "ashkenaz" || input.nusach === "short" ? input.nusach : "chassidish";
+  const nusach: Nusach = input.nusach === "ashkenaz" || input.nusach === "short" || input.nusach === "yi" ? input.nusach : "chassidish";
   const scale = Math.min(1.6, Math.max(0.7, Number(input.scale) || 1));
   const globalColor = typeof input.globalColor === "string" && /^#[0-9a-fA-F]{6}$/.test(input.globalColor) ? input.globalColor : null;
   const extras = Array.isArray(input.extras)

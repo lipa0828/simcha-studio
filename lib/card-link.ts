@@ -68,7 +68,7 @@ export function decodeCardLink(value: string | undefined, fields: string[]): Car
         if (allowed.has(key) && typeof item === "string") values[key] = item.slice(0, 240);
       }
     }
-    const nusach: Nusach = parsed.nusach === "ashkenaz" || parsed.nusach === "short" ? parsed.nusach : "chassidish";
+    const nusach: Nusach = parsed.nusach === "ashkenaz" || parsed.nusach === "short" || parsed.nusach === "yi" ? parsed.nusach : "chassidish";
     const overrides: Overrides = {};
     if (parsed.overrides && typeof parsed.overrides === "object") {
       for (const [id, row] of Object.entries(parsed.overrides)) {

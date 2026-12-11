@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+    <defs>
+      <pattern id="stone" width="28" height="22" patternUnits="userSpaceOnUse">
+        <rect width="28" height="22" fill="#e6dccb"/>
+        <path d="M0 11h28M14 0v22" stroke="rgba(120,100,70,0.16)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="900" height="1200" fill="url(#stone)"/>
+    <path d="M120 1080 V430 A330 330 0 0 1 780 430 V1080 Z" fill="#f7f1e6"/>
+    <path d="M150 1080 V450 A300 300 0 0 1 750 450 V1080" fill="none" stroke="#c6a15b" stroke-width="3"/>
+    <path d="M168 1080 V468 A282 282 0 0 1 732 468 V1080" fill="none" stroke="rgba(42,33,24,0.18)" stroke-width="1"/>
+  </svg>

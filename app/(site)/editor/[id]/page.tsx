@@ -39,15 +39,16 @@ export default async function EditorPage({
   searchParams,
 }: {
   params: Promise<Params>;
-  searchParams: Promise<{ d?: string }>;
+  searchParams: Promise<{ d?: string; lang?: string }>;
 }) {
   const { id } = await params;
-  const { d } = await searchParams;
+  const { d, lang } = await searchParams;
   const template = getTemplate(id);
   if (!template) notFound();
+  const opening = lang === "yi" ? "yi" : lang === "en" ? "chassidish" : "chassidish";
   return (
     <div className="wrap">
-      <EditorClient template={template} initial={decodeCardLink(d, template.fields)} />
+      <EditorClient template={template} initial={decodeCardLink(d, template.fields)} startNusach={opening} />
     </div>
   );
 }

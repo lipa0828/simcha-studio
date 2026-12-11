@@ -1,3 +1,4 @@
+import { INVITATION_RULES } from "./invitation-copy.mjs";
 import { backgroundOptions, patchIsEmpty, validateCardPatch, type CardPatch } from "./card-patch";
 import { fontByWords, matchInk, stickerByWords, stickerImage, themeByWords } from "./look";
 import { HEBREW_FONTS } from "./fields";
@@ -60,6 +61,8 @@ function systemPrompt(template: Template): string {
       ? `This card's backgrounds are the panels: ${backgrounds.join(", ")}. preset must be one of those.`
       : "This card has one photograph. Do not set preset and do not invent an image URL.",
     "The customer may write in English, Hebrew, or Yiddish. Follow the instruction in that language. Do not refuse a card edit because it is not English.",
+    "Inside the editor, a request about names, wording, translation, size, color, font, pictures, spacing, or layout is a card edit. Set intent to card.",
+    INVITATION_RULES,
     "Example: שנה את שם המשפחה להורוביץ sets values.family to הורוביץ. טויש דעם משפחה נאמען צו הורוויץ does the same. Keep the name in the letters they used.",
     "Yiddish wording is Hebrew letters in an overrides text field. Do not add a new language mode.",
     "You may also move a line (dx, dy), rotate it, mark foil, hide a line, set frame to gold or double, and add extras (a new text line such as grandparents or a pasuk).",
@@ -82,6 +85,13 @@ export function isCardTopic(text: string): boolean {
   return /card|invitation|simcha|tzetel|wedding|bris|kiddush|upsherin|bar mitzvah|shalom|vort|tenoyim|chuppah|sheva|chanukah|purim|yom tov|parsha|address|wording|nusach|font|color|colour|picture|photo|background|bigger|larger|formal|gold|name|parents|family|קארטל|הזמנה|שמחה|חתונה|ברית|קידוש|אפשערן|בר מצוה|שלום זכר|פרשה|נעמען|ווערטער|בילד|תמונה|צבע|גדול|חשוב|זהב|אדרעס|משפחה/.test(folded);
 }
 
+/** True only for requests that cannot be about the open card. */
+export function isClearlyUnrelated(text: string): boolean {
+  if (isNonCardIntent(text)) return true;
+  const folded = fold(text);
+  return /\b(?:python|javascript|typescript|homework|equation|election|president|congress|weather|forecast|recipe|calorie|bitcoin|stock price|capital of|who won|write (?:me )?code|sql query)\b|מה בירת|עיר הבירה|קאפיטאל פון|שיעורי בית|פאליטיק/.test(folded);
+}
+
 export function offTopicReply(locale: string | undefined): string {
   if (locale === "yi") return "איך קען נאר העלפן מיט א שמחה קארטל. זאגט מיר די שמחה, די נעמען, אדער וואס צו טוישן אויפן קארטל.";
   return "I can only help with a simcha card. Tell me the occasion, the names, or what to change on the card.";
@@ -89,6 +99,22 @@ export function offTopicReply(locale: string | undefined): string {
 
 function quickEdit(template: Template, message: string): AssistResult | null {
   const folded = fold(message);
+  if (/yiddish|אידיש|יידיש/.test(folded)) {
+    return {
+      reply: "Switched this card to Yiddish.",
+      patch: validateCardPatch(template, { nusach: "yi" }),
+      refused: false,
+      configured: true,
+    };
+  }
+  if (/loshon kodesh|לשון קודש|hebrew wording/.test(folded)) {
+    return {
+      reply: "Switched this card to Loshon Kodesh.",
+      patch: validateCardPatch(template, { nusach: "chassidish" }),
+      refused: false,
+      configured: true,
+    };
+  }
   if (/add a picture|add picture|לייגט א בילד|הוסף תמונה|לייג א בילד/.test(folded)) {
     return {
       reply: "Choose a photo below, or describe a still life and I'll make a background.",
@@ -158,8 +184,8 @@ function mockPatch(template: Template, message: string): AssistResult {
   const patch: CardPatch = {};
   if (/gold|זהב/.test(hay)) patch.globalColor = "#e7d3a1";
   if (/bigger|larger|גדול/.test(hay)) patch.scale = 1.3;
-  if (/yiddish|אידיש|יידיש/.test(hay) && template.blocks.some((block) => block.id === "body")) {
-    patch.overrides = { body: { text: "מיר לאדן אייך אריין צו דער שמחה" } };
+  if (/yiddish|אידיש|יידיש|loshon|לשון קודש|hebrew wording/.test(hay)) {
+    patch.nusach = /yiddish|אידיש|יידיש/.test(hay) ? "yi" : "chassidish";
   }
   if (/address/.test(hay) && /down|lower|נידעריק/.test(hay)) {
     const place = template.blocks.find((block) => block.id === "place" || block.id === "detail");
@@ -214,7 +240,7 @@ export async function assistCard(templateId: string, message: string, state: unk
   }
   const local = localCardEdit(template, text) || quickEdit(template, text);
   if (local) return local;
-  if (!isCardTopic(text)) {
+  if (isClearlyUnrelated(text)) {
     return { reply: offTopicReply(locale), patch: null, refused: true, configured: assistantReady() };
   }
   if (!assistantReady()) {

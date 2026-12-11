@@ -6,8 +6,8 @@ import { StatusPhone } from "@/components/StatusPhone";
 import { ChangeAsk } from "@/components/ChangeAsk";
 import { DetailsPane } from "@/components/DetailsPane";
 import { CardExtras } from "@/components/CardExtras";
-import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
+import { ShulStage, type WallScene } from "@/components/ShulStage";
 import { LookPanel } from "@/components/LookPanel";
 import { useLocale } from "@/components/LocaleProvider";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
@@ -26,10 +26,11 @@ import { testSample } from "@/lib/test-samples";
 import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
-export function EditorClient({ template, initial }: { template: Template; initial?: CardLinkState | null }) {
+export function EditorClient({ template, initial, startNusach = "chassidish" }: { template: Template; initial?: CardLinkState | null; startNusach?: Nusach }) {
   const { locale, text } = useLocale();
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
-  const [nusach, setNusach] = useState<Nusach>(initial?.nusach || "chassidish");
+  const [nusach, setNusach] = useState<Nusach>(initial?.nusach || startNusach);
+  const [scene, setScene] = useState<WallScene | null>(null);
   const [scale, setScale] = useState(initial?.scale || 1);
   const [globalColor, setGlobalColor] = useState<string | null>(initial?.globalColor ?? null);
   const [overrides, setOverrides] = useState<Overrides>(initial?.overrides || {});
@@ -405,7 +406,21 @@ export function EditorClient({ template, initial }: { template: Template; initia
 
       <div className="editor-grid">
         <div className="preview-column">
-          <div className="preview-frame">
+          <div className="preview-tools">
+            <button type="button" className={scene ? "is-on" : ""} onClick={() => setScene(scene ? null : "wall")}>{text("seeWall")}</button>
+            {scene ? (
+              <div className="scene-switch">
+                {([
+                  ["wall", "sceneWall"],
+                  ["table", "sceneTable"],
+                  ["flat", "sceneFlat"],
+                ] as const).map(([id, key]) => (
+                  <button key={id} type="button" className={scene === id ? "is-on" : ""} onClick={() => setScene(id)}>{text(key)}</button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {scene ? <ShulStage scene={scene} template={shown} state={state} /> : <div className="preview-frame">
             <CardView
               template={shown}
               state={state}
@@ -415,7 +430,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
               onImageGesture={() => note("image")}
               onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
             />
-          </div>
+          </div>}
           <p className="hint">{text("livePreview")}</p>
         </div>
         <div className="editor-stack">
@@ -444,6 +459,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
           <div hidden={desk !== "ask"}>
           <ChangeAsk
             templateId={template.id}
+            state={state}
             onUndo={undoCard}
             onPatch={(patch) => {
               note();
@@ -460,6 +476,15 @@ export function EditorClient({ template, initial }: { template: Template; initia
               if (patch.align) setAlign(patch.align);
               if (patch.ornament) setOrnament(patch.ornament);
               if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
+              if (patch.images) setImages((current) => [...current, ...(patch.images || [])].slice(0, 4));
+              if (patch.background !== undefined) setBackground(patch.background);
+              if (patch.removeLines) {
+                setOverrides((current) => {
+                  const next = { ...current };
+                  for (const id of patch.removeLines || []) next[id] = { ...next[id], hidden: true };
+                  return next;
+                });
+              }
               if (patch.overrides) {
                 setOverrides((current) => {
                   const next = { ...current };
@@ -742,6 +767,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
           </> : null}
           </div>
           {desk === "export" ? <div>
+            <button className="btn ghost" type="button" onClick={() => setScene("wall")}>{text("seeWall")}</button>
             <div className="download-bar">
               <button type="button" disabled={busy !== null} onClick={() => download("png")}>{text("png")}</button>
               <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>{text("pdf")}</button>
@@ -761,54 +787,6 @@ export function EditorClient({ template, initial }: { template: Template; initia
             still={<CardView template={shown} state={state} />}
           />
           </div> : null}
-          <div hidden={desk !== "ask"}>
-          <CardHelper
-            templateId={template.id}
-            state={state}
-            onPatch={(patch: CardPatch) => {
-              note();
-              const changed = [
-                patch.values ? "words" : "",
-                patch.overrides ? "a line" : "",
-                patch.extras ? "a new line" : "",
-                patch.images ? "a picture" : "",
-                patch.frame ? "the frame" : "",
-                patch.background !== undefined ? "the background" : "",
-                patch.globalColor !== undefined ? "the color" : "",
-              ].filter(Boolean);
-              setChangeNote(changed.length ? `Changed ${changed.join(", ")}.` : "");
-              if (patch.values) setValues((current) => ({ ...current, ...patch.values }));
-              if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
-              if (patch.images) setImages((current) => [...current, ...(patch.images || [])].slice(0, 4));
-              if (patch.frame) setFrame(patch.frame);
-              if (patch.background !== undefined) setBackground(patch.background);
-              if (patch.removeLines) {
-                setOverrides((current) => {
-                  const next = { ...current };
-                  for (const id of patch.removeLines || []) next[id] = { ...next[id], hidden: true };
-                  return next;
-                });
-              }
-              if (patch.nusach) changeNusach(patch.nusach);
-              if (typeof patch.scale === "number") setScale(patch.scale);
-              if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
-              if (patch.preset) setPreset(patch.preset);
-              if (patch.accent !== undefined) setAccent(patch.accent);
-              if (patch.tint !== undefined) setTint(patch.tint);
-              if (patch.font !== undefined) setFont(patch.font);
-              if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
-              if (patch.align) setAlign(patch.align);
-              if (patch.ornament) setOrnament(patch.ornament);
-              if (patch.overrides) {
-                setOverrides((current) => {
-                  const next = { ...current };
-                  for (const [id, value] of Object.entries(patch.overrides || {})) next[id] = { ...next[id], ...value };
-                  return next;
-                });
-              }
-            }}
-          />
-          </div>
         </div>
         <CardExtras template={template} state={state} />
         </div>

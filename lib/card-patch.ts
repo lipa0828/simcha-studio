@@ -45,7 +45,7 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
     }
     if (Object.keys(values).length) patch.values = values;
   }
-  if (source.nusach === "chassidish" || source.nusach === "ashkenaz" || source.nusach === "short") patch.nusach = source.nusach;
+  if (source.nusach === "chassidish" || source.nusach === "ashkenaz" || source.nusach === "short" || source.nusach === "yi") patch.nusach = source.nusach;
   if (typeof source.scale === "number" && Number.isFinite(source.scale)) {
     patch.scale = Math.min(1.45, Math.max(0.75, source.scale));
   }

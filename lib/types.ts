@@ -1,4 +1,4 @@
-export type Nusach = "chassidish" | "ashkenaz" | "short";
+export type Nusach = "chassidish" | "ashkenaz" | "short" | "yi";
 
 export type Art =
   | { kind: "photo"; src: string; overlay: string }

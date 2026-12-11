@@ -8,10 +8,12 @@ const CHIPS = ["chipBigger", "chipPicture", "chipColors", "chipFormal"] as const
 
 export function ChangeAsk({
   templateId,
+  state,
   onPatch,
   onUndo,
 }: {
   templateId: string;
+  state?: unknown;
   onPatch: (patch: CardPatch) => void;
   onUndo?: () => void;
 }) {
@@ -31,7 +33,7 @@ export function ChangeAsk({
       body: JSON.stringify({
         templateId,
         message: request.slice(0, 400),
-        state: {},
+        state: state ?? {},
         test: sessionStorage.getItem("simcha-owner-test") === "1",
       }),
     });

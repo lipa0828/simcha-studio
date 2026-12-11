@@ -215,7 +215,7 @@ async function main() {
       body: JSON.stringify({ message: "אידיש שלום זכר משפחת לוי", design: "sz-ivory" }),
     })).json();
     assert(!yiddishGuide.patch?.overrides?.title, "yiddish does not replace the title");
-    assert(String(yiddishGuide.patch?.overrides?.body?.text || "").includes("שלום זכר"), "yiddish wording keeps the occasion");
+    assert(yiddishGuide.patch?.nusach === "yi", "yiddish uses the full yiddish invitation, including the occasion title");
     const digestDenied = await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`);
     assert(digestDenied.status === 401, "digest without a token is 401");
     const digestWrong = await fetch(`${base}/api/digest?since=1970-01-01T00:00:00.000Z`, {
@@ -247,6 +247,18 @@ async function main() {
       body: JSON.stringify({ templateId: "sz-ivory", message: "Bigger names" }),
     })).json();
     assert(bigger.refused !== true && bigger.patch?.scale === 1.35, `Bigger names should scale the card, got ${JSON.stringify(bigger.patch)}`);
+    const yiddishCard = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "translate the wording to yiddish" }),
+    })).json();
+    assert(yiddishCard.refused !== true && yiddishCard.patch?.nusach === "yi", `Yiddish wording should be accepted, got ${JSON.stringify(yiddishCard.patch)}`);
+    const franceEditor = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "What is the capital of France?" }),
+    })).json();
+    assert(franceEditor.refused === true && franceEditor.patch == null, "a capital-of question is still refused in the editor");
     const addPicture = await (await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

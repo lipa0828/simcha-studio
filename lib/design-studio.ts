@@ -264,7 +264,7 @@ function applyWording(template: Template, wording: WordingPatch | undefined): Te
     if (!patch) return block;
     if (typeof patch === "string") {
       const text = plainText(patch, 800);
-      return { ...block, nusach: { chassidish: text, ashkenaz: text, short: text } };
+      return { ...block, nusach: { chassidish: text, ashkenaz: text, short: text, yi: text } };
     }
     return {
       ...block,
@@ -272,6 +272,7 @@ function applyWording(template: Template, wording: WordingPatch | undefined): Te
         chassidish: typeof patch.chassidish === "string" ? plainText(patch.chassidish, 800) : block.nusach.chassidish,
         ashkenaz: typeof patch.ashkenaz === "string" ? plainText(patch.ashkenaz, 800) : block.nusach.ashkenaz,
         short: typeof patch.short === "string" ? plainText(patch.short, 800) : block.nusach.short,
+        yi: typeof patch.yi === "string" ? plainText(patch.yi, 800) : block.nusach.yi,
       },
     };
   });

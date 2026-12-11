@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+    <defs>
+      <pattern id="linen" width="12" height="12" patternUnits="userSpaceOnUse">
+        <rect width="12" height="12" fill="#f3eadc"/>
+        <path d="M0 6h12M6 0v12" stroke="rgba(90,70,40,0.08)"/>
+      </pattern>
+    </defs>
+    <rect width="900" height="1200" fill="url(#linen)"/>
+    <path d="M450 80 v90" stroke="#6b4520" stroke-width="3"/>
+    <circle cx="450" cy="86" r="10" fill="none" stroke="#6b4520" stroke-width="3"/>
+    <path d="M170 190 h560 l18 18 v820 l-22 22 H190 l-20 -24 V208 Z" fill="#c4a574"/>
+    <rect x="198" y="230" width="504" height="760" fill="none" stroke="#6b4520" stroke-dasharray="6 5"/>
+  </svg>

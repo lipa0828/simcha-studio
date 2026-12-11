@@ -265,28 +265,9 @@ export function guideValues(fields: string[], answers: GuideAnswers): Record<str
   return values;
 }
 
-const YIDDISH_BODY: Record<string, string> = {
-  "shalom-zachor": "מיר לאדן אייך אריין\nצום שלום זכר\nפון אונזער זון למזל טוב",
-  "vach-nacht": "מיר בעטן אייך צו קומען\nצום וואך נאכט\nאון צו קריאת שמע\nביים תינוק",
-  "shabbos-schedule": "שבת שלום\nהדלקת נרות\nמנחה מעריב און שחרית",
-  bris: "מיר לאדן אייך אריין\nצום ברית פון אונזער זון\nשיכנס לבריתו של אברהם אבינו",
-  "pidyon-haben": "מיר לאדן אייך אריין\nצום פדיון הבן\nפון אונזער בכור",
-  kiddush: "מיר לאדן אייך אריין\nצום קידוש\nלכבוד אונזער טאכטער",
-  upsherin: "מיר לאדן אייך אריין\nצום אפשערן פון אונזער זון\nשיגדל לתורה ולמצוות",
-  "bar-mitzvah": "מיר לאדן אייך אריין\nצום בר מצוה פון אונזער זון",
-  tenoyim: "מיר לאדן אייך אריין\nצום תנאים\nלמזל טוב",
-  vort: "מיר לאדן אייך אריין\nצום ווארט",
-  lchaim: "מיר לאדן אייך אריין\nצום לחיים\nלכבוד דער שידוך",
-  bavarfen: "מיר לאדן אייך אריין\nצום אויפרוף פון חתן",
-  wedding: "מיר לאדן אייך אריין\nצו דער חתונה\nפון אונזערע קינדער",
-  "sheva-brachos": "מיר לאדן אייך אריין\nצום שבע ברכות",
-  chanukah: "מיר לאדן אייך אריין\nצום חנוכה ליכט",
-  purim: "מיר לאדן אייך אריין\nצום פורים סעודה",
-  "yom-tov": "מיר לאדן אייך אריין\nצום יום טוב סעודה",
-};
-
-export function guideNusach(language: GuideLanguage | undefined, density?: GuideDensity): "chassidish" | "ashkenaz" | "short" {
+export function guideNusach(language: GuideLanguage | undefined, density?: GuideDensity): "chassidish" | "ashkenaz" | "short" | "yi" {
   if (density === "pictures") return "short";
+  if (language === "yiddish") return "yi";
   if (density === "wording") return "chassidish";
   if (language === "english") return "short";
   return "chassidish";
@@ -302,10 +283,6 @@ export function guidePatch(fields: string[], answers: GuideAnswers): CardPatch {
   const patch: CardPatch = {};
   if (Object.keys(values).length) patch.values = values;
   patch.nusach = guideNusach(answers.language, answers.density);
-  if (answers.language === "yiddish" && answers.density !== "pictures") {
-    const body = YIDDISH_BODY[answers.category || ""] || "מיר לאדן אייך אריין צו דער שמחה";
-    patch.overrides = { body: { text: body } };
-  }
   return patch;
 }
 
