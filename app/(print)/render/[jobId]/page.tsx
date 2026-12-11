@@ -2,7 +2,7 @@ import { CardView } from "@/components/CardView";
 import { presetTone, withPaper } from "@/lib/design-build";
 import { readJob } from "@/lib/jobs";
 import { getTemplate } from "@/lib/templates";
-import type { Template } from "@/lib/types";
+import type { PhotoTint, Template } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -14,12 +14,19 @@ function plateTone(template: Template): "light" | "dark" {
   return template.art.overlay === "cream-wash" || template.art.overlay === "center-light" ? "light" : "dark";
 }
 
-function VideoPlate({ template }: { template: Template }) {
+function VideoPlate({ template, tint }: { template: Template; tint?: PhotoTint | null }) {
   const tone = plateTone(template);
   if (template.art.kind === "photo") {
+    const strength = tint?.strength ?? 0.78;
     return (
       <div className={`video-plate tone-${tone}`} data-plate>
         <img src={template.art.bgImage || template.art.src} alt="" />
+        {tint ? (
+          <>
+            <div className="card-photo-tint is-multiply" style={{ background: tint.color, opacity: strength }} />
+            <div className="card-photo-tint is-color" style={{ background: tint.color, opacity: strength * 0.72 }} />
+          </>
+        ) : null}
         <div className="video-plate-shade" />
       </div>
     );
@@ -58,7 +65,7 @@ export default async function RenderPage({
   if (mode === "video") {
     return (
       <main className="video-stage">
-        <VideoPlate template={template} />
+        <VideoPlate template={template} tint={job.state.photoTint} />
         <div className="video-card-slot">
           <CardView template={template} state={job.state} />
         </div>

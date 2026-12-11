@@ -69,6 +69,7 @@ export async function POST(request: Request) {
       preset: source.preset,
       accent: source.accent,
       tint: source.tint,
+      photoTint: source.photoTint,
       font: source.font,
       fontWeight: source.fontWeight,
       align: source.align,

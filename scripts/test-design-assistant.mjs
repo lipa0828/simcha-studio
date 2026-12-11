@@ -284,6 +284,13 @@ async function main() {
     })).json();
     assert(flowers.refused !== true && !flowers.patch?.images && !flowers.patch?.preset && !flowers.patch?.background, `recoloring flowers must keep the photograph, got ${JSON.stringify(flowers.patch)}`);
     assert(/photograph|photo|roses/i.test(flowers.reply || ""), "the reply explains the photo stays");
+    const redBg = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "wd-pic-ivory-roses", message: "make teh full backgroung red" }),
+    })).json();
+    assert(redBg.refused !== true && redBg.patch?.photoTint?.color === "#9B1B1E" && redBg.patch?.globalColor === "#FAF5EB", `full background red should tint the photo, got ${JSON.stringify(redBg.patch)} ${redBg.reply}`);
+    assert(!/^done\.?$/i.test(redBg.reply || ""), "a visible tint is not reported as Done");
     const pdfHelp = await (await fetch(`${base}/api/assist`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

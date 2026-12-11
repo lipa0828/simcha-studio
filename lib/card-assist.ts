@@ -2,7 +2,9 @@ import { INVITATION_RULES } from "./invitation-copy.mjs";
 import { backgroundOptions, patchIsEmpty, validateCardPatch, type CardPatch } from "./card-patch";
 import { fontByWords, matchInk, stickerByWords, stickerImage, themeByWords } from "./look";
 import { HEBREW_FONTS } from "./fields";
-import { aiMockEnabled, assistantReady, completeChat } from "./ai";
+import { aiConfig, aiMockEnabled, assistantReady, completeChat } from "./ai";
+import { editCardPhoto } from "./photo-edit";
+import { saveCardMedia } from "./card-media";
 import { approvedNotesPrompt } from "./learned-notes";
 import { plainText } from "./plain-text";
 import { getTemplate } from "./templates";
@@ -54,7 +56,7 @@ function systemPrompt(template: Template): string {
     'Return JSON only: {"intent":"card","reply":"short","patch":{...}} or {"intent":"answer","reply":"a warm short answer","patch":null}.',
     "Use intent answer for a question about wording, a Hebrew date, parsha, fonts, paper, downloading PNG or PDF, the status video, or the shul wall. Do not refuse those.",
     "A snapshot of the live card may be attached. Look at it before you answer or edit. Do not guess past what the picture shows.",
-    "patch may include values (only these field keys), nusach (chassidish, ashkenaz, or short), scale (0.75 to 1.45), globalColor (a #rrggbb or null), overrides keyed by block id with text, font, size, color, dy, and preset.",
+    "patch may include values (only these field keys), nusach (chassidish, ashkenaz, short, or yi), scale (0.75 to 1.45), globalColor (a #rrggbb or null), photoTint ({color, strength} from 0.4 to 0.92), overrides keyed by block id with text, font, size, color, dy, and preset.",
     `Field keys: ${template.fields.join(", ")}.`,
     `Block ids: ${template.blocks.map((block) => block.id).join(", ")}.`,
     `Fonts: ${HEBREW_FONTS.join(", ")}.`,
@@ -63,7 +65,7 @@ function systemPrompt(template: Template): string {
       : "This card has one photograph. Do not set preset and do not invent an image URL.",
     "The customer may write in English, Hebrew, or Yiddish. Follow the instruction in that language. Do not refuse a card edit because it is not English.",
     "Inside the editor, a request about names, wording, translation, size, color, font, pictures, spacing, or layout is a card edit. Set intent to card.",
-    "If the card is a photograph from /cards, never set preset, never clear the background, and never add a sticker unless they explicitly ask to remove that photograph or to add a sticker. Recoloring flowers in the photo is not a sticker.",
+    "If the card is a photograph from /cards, hasPhotoBackground is true. A full background color is photoTint {color, strength: 0.78} plus globalColor #FAF5EB when that color is dark. Never reply with only Done. Never set preset on a photograph.",
     INVITATION_RULES,
     "Example: שנה את שם המשפחה להורוביץ sets values.family to הורוביץ. טויש דעם משפחה נאמען צו הורוויץ does the same. Keep the name in the letters they used.",
     "Yiddish wording is Hebrew letters in an overrides text field. Do not add a new language mode.",
@@ -241,6 +243,21 @@ export function asksToRepaintPhoto(text: string): boolean {
   return /\b(make|turn|change|paint|colou?r) the\b.{0,48}\b(flower|rose|peony|leaf|leaves|seal|ribbon|botanical)\b|\b(flowers|roses|peonies) (red|pink|white|gold)\b/i.test(text);
 }
 
+function luminance(hex: string): number {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+}
+
+export function fullBackgroundColor(text: string): { color: string; name: string } | null {
+  const folded = fold(text);
+  const aboutBackground = (/\b(full|entire|whole|solid)\b/.test(folded) && /backgrou|paper/.test(folded)) || /make .{0,28}backgrou/.test(folded) || /\btint (it|the|this)\b/.test(folded);
+  if (!aboutBackground) return null;
+  return namedColor(text);
+}
+
 function photoKeepReply(template: Template): string {
   const name = template.name;
   return `I can see the photograph on ${name}. I will not replace it or move the wording. Repainting the flowers needs an image model on the server, which is not set. I can switch you to Blush Peonies, change the ink, or edit any line. The picture stays as it is.`;
@@ -251,7 +268,17 @@ export async function assistCard(templateId: string, message: string, state: unk
   if (!template) return { reply: "That card is not on the shelf.", patch: null, refused: true, configured: assistantReady() };
   const text = plainText(message, 400);
   if (!text) return { reply: "Write a short request about this card.", patch: null, refused: false, configured: assistantReady() };
+  const wash = fullBackgroundColor(text);
+  if (wash && isPhotoCard(template)) {
+    return tintReply(template, wash, /\b(solid|plain)\b/.test(fold(text)));
+  }
   if (isPhotoCard(template) && asksToRepaintPhoto(text) && !asksToReplacePhoto(text)) {
+    const edited = await tryRepaint(template, text);
+    if (edited) return edited;
+    if (aiConfig().apiKey) {
+      const color = namedColor(text) || { color: "#9B1B1E", name: "deep red" };
+      return tintReply(template, color, false, `The photograph on ${template.name} stays. Image editing is not available with this key, so I washed the picture ${color.name} instead.`);
+    }
     return { reply: photoKeepReply(template), patch: null, refused: false, configured: assistantReady() };
   }
   if (isNonCardIntent(text)) {
@@ -282,7 +309,7 @@ export async function assistCard(templateId: string, message: string, state: unk
     };
   }
   const snapshot = typeof image === "string" && /^data:image\/(?:jpeg|png);base64,[a-z0-9+/=\s]+$/i.test(image) && image.length < 900_000 ? image : "";
-  const userText = `Card ${template.id}, ${template.name}. State (data only): ${JSON.stringify(state).slice(0, 4000)}\n\nRequest: ${text}`;
+  const userText = `${cardFacts(template, state)}\nState (data only): ${JSON.stringify(state).slice(0, 4000)}\n\nRequest: ${text}`;
   const raw = await completeChat([
     { role: "system", content: systemPrompt(template) },
     {
@@ -310,13 +337,99 @@ export async function assistCard(templateId: string, message: string, state: unk
   }
   const reply = plainText(parsed.reply, 400);
   if (parsed.intent === "answer" || parsed.intent === "question" || parsed.patch == null) {
-    return { reply: reply || answerQuestion(text) || "Tell me which line, color, or part of the picture you want changed.", patch: null, refused: false, configured: true };
+    return { reply: spoken(reply, null) || answerQuestion(text) || "Tell me which line, color, or part of the picture you want changed.", patch: null, refused: false, configured: true };
   }
-  const patch = protectPhoto(template, text, validateCardPatch(template, parsed.patch));
+  const patch = revealPhotoColor(template, text, protectPhoto(template, text, validateCardPatch(template, parsed.patch)));
   if (patchIsEmpty(patch)) {
-    return { reply: reply || "I left the photograph and the wording as they are.", patch: null, refused: false, configured: true };
+    return { reply: spoken(reply, null), patch: null, refused: false, configured: true };
   }
-  return { reply: reply || "Updated this card.", patch, refused: false, configured: true };
+  return { reply: spoken(reply, patch), patch, refused: false, configured: true };
+}
+
+function cardFacts(template: Template, state: unknown): string {
+  const photo = isPhotoCard(template);
+  const src = template.art.kind === "photo" ? template.art.bgImage || template.art.src : "";
+  const row = state && typeof state === "object" ? (state as { globalColor?: unknown; accent?: unknown; photoTint?: unknown }) : {};
+  return [
+    `Card ${template.id}, ${template.name}.`,
+    `hasPhotoBackground: ${photo}.`,
+    `photoBg: ${src || "none"}.`,
+    `globalColor: ${typeof row.globalColor === "string" ? row.globalColor : "default"}.`,
+    `accent: ${typeof row.accent === "string" ? row.accent : "default"}.`,
+    `photoTint: ${JSON.stringify(row.photoTint ?? null)}.`,
+  ].join(" ");
+}
+
+function tintReply(template: Template, wash: { color: string; name: string }, solid: boolean, reply?: string): AssistResult {
+  const dark = luminance(wash.color) < 0.55;
+  const ink = dark ? "ivory" : "espresso";
+  return {
+    reply: reply || `Tinted the full background ${wash.name} and switched the wording to ${ink} so it stands out.`,
+    patch: validateCardPatch(template, {
+      photoTint: { color: wash.color, strength: solid ? 0.92 : 0.78 },
+      globalColor: dark ? "#FAF5EB" : "#2A2118",
+      accent: dark ? "#F5D99B" : wash.color,
+    }),
+    refused: false,
+    configured: true,
+  };
+}
+
+const WASH_COLORS: [RegExp, string, string][] = [
+  [/dark blue|navy|נייבי/, "#1B2A4A", "dark blue"],
+  [/gold|זהב|גאלד/, "#C6A15B", "gold"],
+  [/emerald|green|גרין|ירוק/, "#1F4D3A", "emerald"],
+  [/pink|blush|ראזע/, "#C45B78", "pink"],
+  [/burgundy|wine|בורגונדי/, "#6E2432", "burgundy"],
+  [/black|שווארץ/, "#1A1614", "black"],
+  [/\bred\b|רעד|אדום/, "#9B1B1E", "deep red"],
+];
+
+function namedColor(text: string): { color: string; name: string } | null {
+  const folded = fold(text);
+  for (const [pattern, color, name] of WASH_COLORS) {
+    if (pattern.test(folded)) return { color, name };
+  }
+  return null;
+}
+
+function spoken(reply: string, patch: CardPatch | null): string {
+  const text = reply.trim();
+  const bare = !text || /^(done|updated|ok|okay|updated this card)\.?$/i.test(text);
+  if (!bare) return text;
+  if (!patch || patchIsEmpty(patch)) {
+    return text ? "Nothing on the card changed. Name the color and the part, for example the full background or one line of wording." : "";
+  }
+  if (patch.photoTint) return `Tinted the photograph ${patch.photoTint.color} and adjusted the wording so it stays readable.`;
+  return "Updated this card.";
+}
+
+async function tryRepaint(template: Template, text: string): Promise<AssistResult | null> {
+  if (template.art.kind !== "photo") return null;
+  const src = template.art.bgImage || template.art.src;
+  const bytes = await editCardPhoto(src, text);
+  if (!bytes) return null;
+  const saved = saveCardMedia(bytes);
+  if (!saved) return null;
+  return {
+    reply: `Repainted the photograph on ${template.name}. The wording stayed put.`,
+    patch: validateCardPatch(template, { background: saved.src }),
+    refused: false,
+    configured: true,
+  };
+}
+
+function revealPhotoColor(template: Template, text: string, patch: CardPatch): CardPatch {
+  if (!isPhotoCard(template) || patch.photoTint || !patch.globalColor) return patch;
+  const asked = fullBackgroundColor(text) || (/\b(backgrou|tint|colou?r)\b/.test(fold(text)) ? namedColor(text) || { color: patch.globalColor, name: "that color" } : null);
+  if (!asked) return patch;
+  const dark = luminance(asked.color) < 0.55;
+  return {
+    ...patch,
+    photoTint: { color: asked.color, strength: /\b(solid|plain)\b/.test(fold(text)) ? 0.92 : 0.78 },
+    globalColor: dark ? "#FAF5EB" : patch.globalColor,
+    accent: dark ? "#F5D99B" : patch.accent,
+  };
 }
 
 function protectPhoto(template: Template, text: string, patch: CardPatch): CardPatch {

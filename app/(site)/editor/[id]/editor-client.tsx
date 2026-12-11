@@ -44,6 +44,7 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   const [preset, setPreset] = useState<string | null>(initial?.preset ?? null);
   const [accent, setAccent] = useState<string | null>(initial?.accent ?? null);
   const [tint, setTint] = useState<string | null>(initial?.tint ?? null);
+  const [photoTint, setPhotoTint] = useState<{ color: string; strength?: number } | null>(initial?.photoTint ?? null);
   const [font, setFont] = useState<string | null>(initial?.font ?? null);
   const [fontWeight, setFontWeight] = useState<number | null>(initial?.fontWeight ?? null);
   const [desk, setDesk] = useState<"details" | "ask" | "style" | "export">("details");
@@ -66,13 +67,13 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
-  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null; accent: string | null; tint: string | null; font: string | null; fontWeight: number | null; align: "center" | "start" | "end"; ornament: "none" | "rule" | "dots" | "leaves" };
+  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null; accent: string | null; tint: string | null; photoTint: { color: string; strength?: number } | null; font: string | null; fontWeight: number | null; align: "center" | "start" | "end"; ornament: "none" | "rule" | "dots" | "leaves" };
   const past = useRef<Snap[]>([]);
   const future = useRef<Snap[]>([]);
-  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null, accent: null, tint: null, font: null, fontWeight: null, align: "center", ornament: "none" });
+  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null, accent: null, tint: null, photoTint: null, font: null, fontWeight: null, align: "center", ornament: "none" });
   const coalesce = useRef<{ key: string; at: number } | null>(null);
   const [steps, setSteps] = useState({ undo: 0, redo: 0 });
-  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background, accent, tint, font, fontWeight, align, ornament };
+  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background, accent, tint, photoTint, font, fontWeight, align, ornament };
 
   function note(key?: string) {
     const now = Date.now();
@@ -101,6 +102,7 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
     setBackground(snap.background);
     setAccent(snap.accent);
     setTint(snap.tint);
+    setPhotoTint(snap.photoTint);
     setFont(snap.font);
     setFontWeight(snap.fontWeight);
     setAlign(snap.align);
@@ -187,6 +189,7 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
       if (patch.frame) setFrame(patch.frame);
       if (patch.accent !== undefined) setAccent(patch.accent);
       if (patch.tint !== undefined) setTint(patch.tint);
+      if (patch.photoTint !== undefined) setPhotoTint(patch.photoTint);
       if (patch.font !== undefined) setFont(patch.font);
       if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
       if (patch.align) setAlign(patch.align);
@@ -261,8 +264,8 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   }, []);
 
   const state: CardState = useMemo(
-    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, fontWeight, align, ornament }),
-    [values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, fontWeight, align, ornament],
+    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, photoTint, font, fontWeight, align, ornament }),
+    [values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, photoTint, font, fontWeight, align, ornament],
   );
   const shown = useMemo(() => withPaper(template, preset), [template, preset]);
   const blocks = resolveBlocks(shown, state);
@@ -426,6 +429,7 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
               if (patch.frame) setFrame(patch.frame);
               if (patch.accent !== undefined) setAccent(patch.accent);
               if (patch.tint !== undefined) setTint(patch.tint);
+              if (patch.photoTint !== undefined) setPhotoTint(patch.photoTint);
               if (patch.font !== undefined) setFont(patch.font);
               if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
               if (patch.align) setAlign(patch.align);

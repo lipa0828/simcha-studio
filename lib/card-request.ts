@@ -2,7 +2,16 @@ import { isCardMediaSrc } from "./card-media";
 import { isPlacedSrc } from "./placed-src";
 import { isPreset } from "./design-build";
 import { HEBREW_FONTS } from "./fields";
-import type { CardExtra, CardImage, CardState, Nusach, Overrides } from "./types";
+import type { CardExtra, CardImage, CardState, Nusach, Overrides, PhotoTint } from "./types";
+
+function cleanPhotoTint(input: unknown): PhotoTint | null | undefined {
+  if (input === null) return null;
+  if (!input || typeof input !== "object") return undefined;
+  const row = input as { color?: unknown; strength?: unknown };
+  if (typeof row.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(row.color)) return undefined;
+  const strength = typeof row.strength === "number" && Number.isFinite(row.strength) ? Math.min(0.92, Math.max(0.4, row.strength)) : 0.78;
+  return { color: row.color, strength };
+}
 
 export function cleanValues(input: unknown): Record<string, string> {
   if (!input || typeof input !== "object") return {};
@@ -49,6 +58,7 @@ export function cleanCardState(input: {
   preset?: unknown;
   accent?: unknown;
   tint?: unknown;
+  photoTint?: unknown;
   font?: unknown;
   fontWeight?: unknown;
   align?: unknown;
@@ -80,6 +90,7 @@ export function cleanCardState(input: {
     preset: input.preset === null ? null : typeof input.preset === "string" && isPreset(input.preset) ? input.preset : undefined,
     accent: input.accent === null ? null : hex(input.accent),
     tint: input.tint === null ? null : hex(input.tint),
+    photoTint: cleanPhotoTint(input.photoTint),
     font: input.font === null ? null : typeof input.font === "string" && fonts.has(input.font) ? input.font : undefined,
     fontWeight: input.fontWeight === 300 || input.fontWeight === 400 || input.fontWeight === 700 ? input.fontWeight : undefined,
     align: input.align === "start" || input.align === "end" || input.align === "center" ? input.align : undefined,

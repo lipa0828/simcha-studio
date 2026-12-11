@@ -54,7 +54,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
   }
   return (
     <article
-      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} plate-${plate} ${bleed ? "has-bleed" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
+      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} plate-${plate} ${bleed ? "has-bleed" : ""} ${state.photoTint ? "has-photo-tint" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
       onClick={interactive && onSpot ? (event) => {
@@ -69,6 +69,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
         ["--zone-y" as string]: zone ? `${zone.y}%` : undefined,
         ["--zone-w" as string]: zone ? `${zone.w}%` : undefined,
         ["--zone-h" as string]: zone ? `${zone.h}%` : undefined,
+        ["--photo-tint" as string]: state.photoTint?.color,
       }}
     >
       {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
@@ -76,6 +77,12 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
       {state.tint ? <div className="card-tint" style={{ background: state.tint }} /> : null}
+      {state.photoTint ? (
+        <>
+          <div className="card-photo-tint is-multiply" style={{ background: state.photoTint.color, opacity: state.photoTint.strength ?? 0.78 }} />
+          <div className="card-photo-tint is-color" style={{ background: state.photoTint.color, opacity: (state.photoTint.strength ?? 0.78) * 0.72 }} />
+        </>
+      ) : null}
       <div className="card-scrim" />
       <div className="card-frame" />
       {state.ornament && state.ornament !== "none" ? (

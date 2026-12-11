@@ -3,7 +3,7 @@ import { isPlacedSrc } from "./placed-src";
 import { PANEL_PRESETS, isPreset, type PanelPreset } from "./design-build";
 import { HEBREW_FONTS } from "./fields";
 import { plainText } from "./plain-text";
-import type { CardExtra, CardImage, Nusach, Template } from "./types";
+import type { CardExtra, CardImage, Nusach, PhotoTint, Template } from "./types";
 
 export type CardPatch = {
   values?: Record<string, string>;
@@ -18,6 +18,7 @@ export type CardPatch = {
   background?: string | null;
   accent?: string | null;
   tint?: string | null;
+  photoTint?: PhotoTint | null;
   font?: string | null;
   fontWeight?: number | null;
   align?: "center" | "start" | "end";
@@ -116,6 +117,14 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
   if (typeof source.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(source.accent)) patch.accent = source.accent;
   if (source.tint === null) patch.tint = null;
   if (typeof source.tint === "string" && /^#[0-9a-fA-F]{6}$/.test(source.tint)) patch.tint = source.tint;
+  if (source.photoTint === null) patch.photoTint = null;
+  if (source.photoTint && typeof source.photoTint === "object") {
+    const row = source.photoTint as { color?: unknown; strength?: unknown };
+    if (typeof row.color === "string" && /^#[0-9a-fA-F]{6}$/.test(row.color)) {
+      const strength = typeof row.strength === "number" && Number.isFinite(row.strength) ? Math.min(0.92, Math.max(0.4, row.strength)) : 0.78;
+      patch.photoTint = { color: row.color, strength };
+    }
+  }
   if (source.font === null) patch.font = null;
   if (typeof source.font === "string" && fonts.has(source.font)) patch.font = source.font;
   if (source.fontWeight === 300 || source.fontWeight === 400 || source.fontWeight === 700) patch.fontWeight = source.fontWeight;
@@ -136,5 +145,5 @@ function clamp(value: unknown, min: number, max: number, fallback: number): numb
 }
 
 export function patchIsEmpty(patch: CardPatch): boolean {
-  return !patch.values && !patch.nusach && patch.scale == null && patch.globalColor === undefined && !patch.overrides && !patch.preset && !patch.extras && !patch.images && !patch.frame && patch.background === undefined && !patch.removeLines;
+  return !patch.values && !patch.nusach && patch.scale == null && patch.globalColor === undefined && !patch.overrides && !patch.preset && !patch.extras && !patch.images && !patch.frame && patch.background === undefined && !patch.removeLines && patch.photoTint === undefined && patch.accent === undefined && patch.tint === undefined;
 }

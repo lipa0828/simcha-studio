@@ -2,7 +2,7 @@ import { isPreset } from "./design-build";
 import { HEBREW_FONTS } from "./fields";
 import { isPlacedSrc } from "./placed-src";
 import { isMusicChoice, isVideoStyle, type MusicChoice, type VideoStyleId } from "./video/catalog";
-import type { CardImage, CardState, Nusach, Overrides } from "./types";
+import type { CardImage, CardState, Nusach, Overrides, PhotoTint } from "./types";
 
 export type CardLinkState = {
   values: Record<string, string>;
@@ -16,6 +16,7 @@ export type CardLinkState = {
   preset?: string | null;
   accent?: string | null;
   tint?: string | null;
+  photoTint?: PhotoTint | null;
   font?: string | null;
   fontWeight?: number | null;
   align?: CardState["align"];
@@ -35,6 +36,7 @@ export function cardLinkFromState(state: CardState, extra?: Pick<CardLinkState, 
     preset: state.preset,
     accent: state.accent,
     tint: state.tint,
+    photoTint: state.photoTint,
     font: state.font,
     fontWeight: state.fontWeight,
     align: state.align,
@@ -99,6 +101,9 @@ export function decodeCardLink(value: string | undefined, fields: string[]): Car
       preset: parsed.preset === null ? null : typeof parsed.preset === "string" && isPreset(parsed.preset) ? parsed.preset : undefined,
       accent: parsed.accent === null ? null : hex(parsed.accent) || undefined,
       tint: parsed.tint === null ? null : hex(parsed.tint) || undefined,
+      photoTint: parsed.photoTint && typeof parsed.photoTint === "object" && hex((parsed.photoTint as PhotoTint).color)
+        ? { color: hex((parsed.photoTint as PhotoTint).color) as string, strength: typeof (parsed.photoTint as PhotoTint).strength === "number" ? (parsed.photoTint as PhotoTint).strength : 0.78 }
+        : parsed.photoTint === null ? null : undefined,
       font: typeof parsed.font === "string" && fonts.has(parsed.font) ? parsed.font : undefined,
       align: parsed.align === "start" || parsed.align === "end" || parsed.align === "center" ? parsed.align : undefined,
       ornament: parsed.ornament === "none" || parsed.ornament === "rule" || parsed.ornament === "dots" || parsed.ornament === "leaves" ? parsed.ornament : undefined,

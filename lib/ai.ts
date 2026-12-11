@@ -10,13 +10,28 @@ export type AiConfig = {
   imageModel: string;
 };
 
+function defaultImageModel(baseUrl: string, hasKey: boolean): string {
+  if (!hasKey) return "";
+  let host = baseUrl.toLowerCase();
+  try {
+    host = new URL(baseUrl).host.toLowerCase();
+  } catch {
+    host = baseUrl.toLowerCase();
+  }
+  if (host.includes("openai.com")) return "gpt-image-1";
+  if (host.includes("googleapis.com") || host.includes("generativelanguage")) return "imagen-3.0-generate-002";
+  if (host === "x.ai" || host.endsWith(".x.ai")) return "grok-2-image";
+  return "";
+}
+
 export function aiConfig(): AiConfig {
   const base = (process.env.AI_BASE_URL || "https://api.openai.com/v1").trim().replace(/\/$/, "");
+  const apiKey = (process.env.AI_API_KEY || "").trim();
   return {
-    apiKey: (process.env.AI_API_KEY || "").trim(),
+    apiKey,
     baseUrl: base,
     model: (process.env.AI_MODEL || "gpt-4o-mini").trim(),
-    imageModel: (process.env.AI_IMAGE_MODEL || "").trim(),
+    imageModel: (process.env.AI_IMAGE_MODEL || defaultImageModel(base, Boolean(apiKey))).trim(),
   };
 }
 
@@ -115,17 +130,28 @@ export async function generateBackground(prompt: string): Promise<Buffer | null>
     prompt: safe,
   });
   if (!response.ok) return null;
-  const data = (await response.json()) as {
+  return readImagePayload(await response.json(), cfg.baseUrl);
+}
+
+export async function imageBufferFromJson(data: unknown): Promise<Buffer | null> {
+  return readImagePayload(data as {
     data?: { b64_json?: string; b64?: string; url?: string }[];
     b64_json?: string;
     url?: string;
-  };
+  }, aiConfig().baseUrl);
+}
+
+async function readImagePayload(data: {
+  data?: { b64_json?: string; b64?: string; url?: string }[];
+  b64_json?: string;
+  url?: string;
+}, baseUrl: string): Promise<Buffer | null> {
   const first = data.data?.[0];
   const b64 = first?.b64_json || first?.b64 || data.b64_json;
   if (typeof b64 === "string" && b64.length > 32 && b64.length < 12_000_000) return Buffer.from(b64, "base64");
   const imageUrl = first?.url || data.url;
   if (typeof imageUrl !== "string") return null;
-  return fetchAllowedImage(imageUrl, cfg.baseUrl);
+  return fetchAllowedImage(imageUrl, baseUrl);
 }
 
 async function fetchAllowedImage(imageUrl: string, baseUrl: string): Promise<Buffer | null> {

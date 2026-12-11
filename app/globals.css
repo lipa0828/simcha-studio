@@ -284,6 +284,9 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .card-placed img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .card-resize { position: absolute; right: -6px; bottom: -6px; width: 28px; height: 28px; border-radius: 99px; border: 2px solid #fff; background: var(--accent, #c6a15b); padding: 0; }
 .card-tint { position: absolute; inset: 0; z-index: 1; opacity: 0.22; pointer-events: none; mix-blend-mode: multiply; }
+.card-photo-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.card-photo-tint.is-multiply { mix-blend-mode: multiply; }
+.card-photo-tint.is-color { mix-blend-mode: color; }
 .card-ornament { position: absolute; left: 18%; right: 18%; top: 31%; z-index: 3; height: 14px; pointer-events: none; text-align: center; color: var(--accent, #c6a15b); }
 .card-ornament.is-rule { border-top: 1.5px solid var(--accent, #c6a15b); top: 32%; }
 .card-ornament.is-leaves { background: url("/stickers/leaves.svg") center / contain no-repeat; }
@@ -430,6 +433,12 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .overlay-flatlay .card-scrim { inset: auto; left: var(--zone-x, 14%); top: var(--zone-y, 14%); width: var(--zone-w, 72%); height: var(--zone-h, 74%); border-radius: 2px; background: rgba(247, 241, 230, 0.55); box-shadow: 0 12px 28px rgba(40, 30, 18, 0.08); }
 .overlay-flatlay.plate-solid .card-scrim { background: rgba(247, 241, 230, 0.93); }
 .overlay-flatlay.plate-dark .card-scrim { background: transparent; box-shadow: none; }
+.overlay-flatlay.has-photo-tint .card-scrim,
+.overlay-flatlay.has-photo-tint.plate-solid .card-scrim,
+.overlay-flatlay.has-photo-tint.plate-dark .card-scrim {
+  background: color-mix(in srgb, var(--photo-tint) 72%, #3a1214);
+  box-shadow: 0 12px 28px rgba(40, 18, 16, 0.16);
+}
 .overlay-flatlay .card-frame { inset: auto; left: calc(var(--zone-x, 14%) + 1.6%); top: calc(var(--zone-y, 14%) + 1.6%); width: calc(var(--zone-w, 72%) - 3.2%); height: calc(var(--zone-h, 74%) - 3.2%); border: 1px solid rgba(176, 137, 72, 0.45); }
 .overlay-top-dark .card-line,
 .overlay-top-soft .card-line,
