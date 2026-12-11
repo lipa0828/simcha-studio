@@ -1,5 +1,5 @@
 import { CardView } from "@/components/CardView";
-import { isPreset } from "@/lib/design-build";
+import { isPreset, presetTone } from "@/lib/design-build";
 import { readJob } from "@/lib/jobs";
 import { getTemplate } from "@/lib/templates";
 import type { Template } from "@/lib/types";
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 function plateTone(template: Template): "light" | "dark" {
   if (template.art.kind === "panel") {
-    return template.art.preset === "ivory-double" || template.art.preset === "parchment" || template.art.preset === "blush-frame" ? "light" : "dark";
+    return presetTone(template.art.preset);
   }
   return template.art.overlay === "cream-wash" || template.art.overlay === "center-light" ? "light" : "dark";
 }

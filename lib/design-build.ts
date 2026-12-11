@@ -10,7 +10,44 @@ export const PANEL_PRESETS = [
   "blush-frame",
   "emerald-gold",
   "plum-gold",
+  "linen",
+  "kraft",
+  "watercolor",
+  "marble",
+  "foil-navy",
+  "deckle",
+  "laid",
+  "soft-blue",
+  "classic-border",
+  "minimal",
+  "embossed",
+  "midnight-ink",
+  "olive-cloth",
+  "candle-glow",
 ] as const;
+
+const LIGHT_PRESETS = new Set<PanelPreset>([
+  "ivory-double",
+  "parchment",
+  "blush-frame",
+  "torn-slate",
+  "linen",
+  "kraft",
+  "watercolor",
+  "marble",
+  "deckle",
+  "laid",
+  "soft-blue",
+  "classic-border",
+  "minimal",
+  "embossed",
+  "olive-cloth",
+  "candle-glow",
+]);
+
+export function presetTone(preset: string): "light" | "dark" {
+  return LIGHT_PRESETS.has(preset as PanelPreset) ? "light" : "dark";
+}
 
 export type PanelPreset = (typeof PANEL_PRESETS)[number];
 
@@ -50,7 +87,7 @@ const wording: Record<string, Record<string, NusachText>> = {
   "vach-nacht": {
     kicker: n("ליל השימורים", "ערב הברית", ""),
     title: same("וואך נאכט"),
-    body: n("מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבליל וואך נאכט\nשל בננו", "נשמח לראותכם\nבלילה שלפני הברית", "ליל וואך נאכט"),
+    body: n("מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק", "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע", "וואך נאכט\nוקריאת שמע"),
     detail: n("{hebrewDate}\nבשעה {time}\nסנדק: {sandak}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}\n{time}"),
     place,
     names: familyNames,
@@ -234,6 +271,20 @@ export function isPreset(value: string): value is PanelPreset {
 export function normalizePreset(value: string | undefined, fallback: PanelPreset = "navy-gold"): PanelPreset {
   const raw = String(value || "").toLowerCase().trim();
   if (isPreset(raw)) return raw;
+  if (/linen|weave/.test(raw)) return "linen";
+  if (/kraft/.test(raw)) return "kraft";
+  if (/water|wash/.test(raw)) return "watercolor";
+  if (/marble/.test(raw)) return "marble";
+  if (/foil/.test(raw)) return "foil-navy";
+  if (/deckle/.test(raw)) return "deckle";
+  if (/laid/.test(raw)) return "laid";
+  if (/baby|soft-blue|soft blue/.test(raw)) return "soft-blue";
+  if (/classic|border/.test(raw)) return "classic-border";
+  if (/minimal/.test(raw)) return "minimal";
+  if (/emboss/.test(raw)) return "embossed";
+  if (/midnight-ink|ink/.test(raw)) return "midnight-ink";
+  if (/olive/.test(raw)) return "olive-cloth";
+  if (/candle|glow/.test(raw)) return "candle-glow";
   if (/plum|purple/.test(raw)) return "plum-gold";
   if (/emerald|green/.test(raw)) return "emerald-gold";
   if (/blush|pink|rose/.test(raw)) return "blush-frame";
@@ -248,10 +299,16 @@ function palette(preset: PanelPreset): { ink: boolean; title: string; body: stri
   if (preset === "blush-frame") {
     return { ink: true, title: "#6e2c3a", body: "#3f2a33", muted: "#8d5a66", fontTitle: fonts.belle };
   }
-  if (preset === "ivory-double") {
-    return { ink: true, title: "#1d2430", body: "#243044", muted: "#8a6a3b", fontTitle: fonts.frank };
+  if (preset === "ivory-double" || preset === "minimal" || preset === "marble") {
+    return { ink: true, title: "#1d2430", body: "#243044", muted: "#5c6b7a", fontTitle: fonts.frank };
   }
-  if (preset === "parchment" || preset === "torn-slate") {
+  if (preset === "soft-blue") {
+    return { ink: true, title: "#1c3a4a", body: "#244454", muted: "#4d6d7c", fontTitle: fonts.frank };
+  }
+  if (preset === "candle-glow") {
+    return { ink: true, title: "#4a2c12", body: "#3f3226", muted: "#8a5a2a", fontTitle: fonts.david };
+  }
+  if (LIGHT_PRESETS.has(preset)) {
     const torn = preset === "torn-slate";
     return {
       ink: true,

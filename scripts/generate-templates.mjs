@@ -59,7 +59,11 @@ const wording = {
   "vach-nacht": {
     kicker: n("ליל השימורים", "ערב הברית", ""),
     title: same("וואך נאכט"),
-    body: n("מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבליל וואך נאכט\nשל בננו", "נשמח לראותכם\nבלילה שלפני הברית", "ליל וואך נאכט"),
+    body: n(
+      "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+      "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+      "וואך נאכט\nוקריאת שמע",
+    ),
     detail: n("{hebrewDate}\nבשעה {time}\nסנדק: {sandak}", "{hebrewDate}\nבשעה {time}", "{hebrewDate}\n{time}"),
     place,
     names: familyNames,
@@ -400,6 +404,76 @@ const styles = {
     art: () => ({ kind: "panel", preset: "plum-gold", overlay: "none" }),
     look: pack(fullY, lightColors, { ...moodyFonts, title: F.belle }, displaySizes, { tracking: { kicker: "0.16em" }, lineHeight: { title: 1.05 } }),
   },
+  linen: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "linen", overlay: "none" }),
+    look: pack(fullY, parchmentInk, inkFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  kraft: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "kraft", overlay: "none" }),
+    look: pack(fullY, { ...inkColors, title: "#2a1c10", kicker: "#6b4520" }, inkFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  wash: {
+    bucket: "floral",
+    art: () => ({ kind: "panel", preset: "watercolor", overlay: "none" }),
+    look: pack(fullY, { ...navyInk, title: "#1c3a4a", kicker: "#4d6d7c" }, floralFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  marble: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "marble", overlay: "none" }),
+    look: pack(fullY, navyInk, { ...inkFonts, title: F.belle }, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  foil: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "foil-navy", overlay: "none" }),
+    look: pack(fullY, lightColors, { ...moodyFonts, title: F.suez }, displaySizes, { tracking: { kicker: "0.16em" }, lineHeight: { title: 1.05 } }),
+  },
+  deckle: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "deckle", overlay: "none" }),
+    look: pack(fullY, parchmentInk, { ...inkFonts, title: F.david }, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  laid: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "laid", overlay: "none" }),
+    look: pack(fullY, parchmentInk, inkFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  baby: {
+    bucket: "floral",
+    art: () => ({ kind: "panel", preset: "soft-blue", overlay: "none" }),
+    look: pack(fullY, { ...navyInk, title: "#1c3a4a", body: "#244454", kicker: "#4d6d7c", place: "#4d6d7c" }, floralFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  classic: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "classic-border", overlay: "none" }),
+    look: pack(fullY, navyInk, { ...inkFonts, title: F.frank }, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  minimal: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "minimal", overlay: "none" }),
+    look: pack(fullY, navyInk, { ...inkFonts, title: F.heebo }, displaySizes, { tracking: { kicker: "0.18em" }, lineHeight: { title: 1.05 } }),
+  },
+  emboss: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "embossed", overlay: "none" }),
+    look: pack(fullY, parchmentInk, { ...inkFonts, title: F.david }, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  ink: {
+    bucket: "formal",
+    art: () => ({ kind: "panel", preset: "midnight-ink", overlay: "none" }),
+    look: pack(fullY, lightColors, { ...moodyFonts, title: F.suez }, displaySizes, { tracking: { kicker: "0.16em" }, lineHeight: { title: 1.05 } }),
+  },
+  olive: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "olive-cloth", overlay: "none" }),
+    look: pack(fullY, { ...inkColors, title: "#243024", kicker: "#5c6b4a" }, inkFonts, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
+  candle: {
+    bucket: "parchment",
+    art: () => ({ kind: "panel", preset: "candle-glow", overlay: "none" }),
+    look: pack(fullY, { ...parchmentInk, title: "#4a2c12", kicker: "#8a5a2a" }, { ...inkFonts, title: F.david }, displaySizes, { lineHeight: { title: 1.08 } }),
+  },
 };
 
 const designs = [
@@ -410,6 +484,20 @@ const designs = [
   ["vn-oil", "vach-nacht", "Night Oil", "moody", "/art/vach-lamp.jpg", false],
   ["vn-torn", "vach-nacht", "Torn Slate", "torn", null, false],
   ["vn-parchment", "vach-nacht", "Evening Parchment", "parchment", null, false],
+  ["vn-linen", "vach-nacht", "Cream Linen", "linen", null, false],
+  ["vn-kraft", "vach-nacht", "Kraft Wrap", "kraft", null, false],
+  ["vn-wash", "vach-nacht", "Watercolor Night", "wash", null, false],
+  ["vn-marble", "vach-nacht", "Quiet Marble", "marble", null, false],
+  ["vn-foil", "vach-nacht", "Gold Foil Navy", "foil", null, true],
+  ["vn-deckle", "vach-nacht", "Deckled Parchment", "deckle", null, false],
+  ["vn-laid", "vach-nacht", "Laid Paper", "laid", null, false],
+  ["vn-baby", "vach-nacht", "Soft Blue", "baby", null, false],
+  ["vn-classic", "vach-nacht", "Classic Border", "classic", null, true],
+  ["vn-minimal", "vach-nacht", "Quiet Line", "minimal", null, false],
+  ["vn-emboss", "vach-nacht", "Embossed Cream", "emboss", null, false],
+  ["vn-ink", "vach-nacht", "Midnight Ink", "ink", null, false],
+  ["vn-olive", "vach-nacht", "Olive Cloth", "olive", null, false],
+  ["vn-candle", "vach-nacht", "Candle Glow", "candle", null, false],
   ["br-chair", "bris", "White Cushion", "daylight", "/art/bris-chair.jpg", true],
   ["br-ivory", "bris", "Ivory Rule", "ivory", null, false],
   ["br-navy", "bris", "Navy and Gold", "navy", null, false],

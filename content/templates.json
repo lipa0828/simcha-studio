@@ -758,9 +758,9 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבליל וואך נאכט\nשל בננו",
-          "ashkenaz": "נשמח לראותכם\nבלילה שלפני הברית",
-          "short": "ליל וואך נאכט"
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
         }
       },
       {
@@ -928,9 +928,9 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבליל וואך נאכט\nשל בננו",
-          "ashkenaz": "נשמח לראותכם\nבלילה שלפני הברית",
-          "short": "ליל וואך נאכט"
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
         }
       },
       {
@@ -1098,9 +1098,2389 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבליל וואך נאכט\nשל בננו",
-          "ashkenaz": "נשמח לראותכם\nבלילה שלפני הברית",
-          "short": "ליל וואך נאכט"
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-linen",
+    "category": "vach-nacht",
+    "name": "Cream Linen",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "linen",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-kraft",
+    "category": "vach-nacht",
+    "name": "Kraft Wrap",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "kraft",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#6b4520",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#2a1c10",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3a3128",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3a3128",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#2c241c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a5a2a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-wash",
+    "category": "vach-nacht",
+    "name": "Watercolor Night",
+    "style": "floral",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "watercolor",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#4d6d7c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 8.4,
+        "color": "#1c3a4a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Serif Hebrew",
+        "size": 2.75,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6d5a3c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-marble",
+    "category": "vach-nacht",
+    "name": "Quiet Marble",
+    "style": "formal",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "marble",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 8.4,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6d5a3c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-foil",
+    "category": "vach-nacht",
+    "name": "Gold Foil Navy",
+    "style": "formal",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "foil-navy",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.35,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0.16em",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Suez One",
+        "size": 8.4,
+        "color": "#f7f1e4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.05,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#f6f1e6",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#f3ead8",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#ffffff",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 2.45,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-deckle",
+    "category": "vach-nacht",
+    "name": "Deckled Parchment",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "deckle",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-laid",
+    "category": "vach-nacht",
+    "name": "Laid Paper",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "laid",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-baby",
+    "category": "vach-nacht",
+    "name": "Soft Blue",
+    "style": "floral",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "soft-blue",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#4d6d7c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 8.4,
+        "color": "#1c3a4a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#244454",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Serif Hebrew",
+        "size": 2.75,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#4d6d7c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-classic",
+    "category": "vach-nacht",
+    "name": "Classic Border",
+    "style": "formal",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "classic-border",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 8.4,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6d5a3c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-minimal",
+    "category": "vach-nacht",
+    "name": "Quiet Line",
+    "style": "formal",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "minimal",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0.18em",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 8.4,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.05,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#243044",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6d5a3c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#1d2430",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a6a3b",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-emboss",
+    "category": "vach-nacht",
+    "name": "Embossed Cream",
+    "style": "formal",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "embossed",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3a2a1c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#7a5a32",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-ink",
+    "category": "vach-nacht",
+    "name": "Midnight Ink",
+    "style": "formal",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "midnight-ink",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.35,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0.16em",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Suez One",
+        "size": 8.4,
+        "color": "#f7f1e4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.05,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#f6f1e6",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#f3ead8",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#ffffff",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Bellefair",
+        "size": 2.45,
+        "color": "#e7d3a1",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-olive",
+    "category": "vach-nacht",
+    "name": "Olive Cloth",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "olive-cloth",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#5c6b4a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#243024",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3a3128",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50,
+        "y": 52,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3a3128",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{hebrewDate}\nבשעה {time}\nסנדק: {sandak}",
+          "ashkenaz": "{hebrewDate}\nבשעה {time}",
+          "short": "{hebrewDate}\n{time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50,
+        "y": 65,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#6b4e2e",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50,
+        "y": 78,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#2c241c",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "משפחת {family}\n{father}\n{mother}",
+          "ashkenaz": "משפחת {family}\n{father}\n{mother}",
+          "short": "משפחת {family}"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50,
+        "y": 89,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#8a5a2a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vn-candle",
+    "category": "vach-nacht",
+    "name": "Candle Glow",
+    "style": "parchment",
+    "featured": false,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "panel",
+      "preset": "candle-glow",
+      "overlay": "none"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "sandak",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50,
+        "y": 13,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#8a5a2a",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ליל השימורים",
+          "ashkenaz": "ערב הברית",
+          "short": ""
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50,
+        "y": 22,
+        "width": 86,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 8.4,
+        "color": "#4a2c12",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "וואך נאכט",
+          "ashkenaz": "וואך נאכט",
+          "short": "וואך נאכט"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50,
+        "y": 37,
+        "width": 78,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3f3226",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "מזמינים אנו את אוהבינו\nלהשתתף עמנו\nבוואך נאכט\nובקריאת שמע אצל התינוק",
+          "ashkenaz": "נשמח לראותכם\nבוואך נאכט\nובקריאת שמע",
+          "short": "וואך נאכט\nוקריאת שמע"
         }
       },
       {

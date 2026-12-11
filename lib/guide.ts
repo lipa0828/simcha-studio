@@ -266,7 +266,7 @@ export function guideValues(fields: string[], answers: GuideAnswers): Record<str
 
 const YIDDISH_BODY: Record<string, string> = {
   "shalom-zachor": "מיר לאדן אייך אריין\nצום שלום זכר\nפון אונזער זון למזל טוב",
-  "vach-nacht": "מיר בעטן אייך צו קומען\nצום וואך נאכט\nפון אונזער זון",
+  "vach-nacht": "מיר בעטן אייך צו קומען\nצום וואך נאכט\nאון צו קריאת שמע\nביים תינוק",
   bris: "מיר לאדן אייך אריין\nצום ברית פון אונזער זון\nשיכנס לבריתו של אברהם אבינו",
   "pidyon-haben": "מיר לאדן אייך אריין\nצום פדיון הבן\nפון אונזער בכור",
   kiddush: "מיר לאדן אייך אריין\nצום קידוש\nלכבוד אונזער טאכטער",

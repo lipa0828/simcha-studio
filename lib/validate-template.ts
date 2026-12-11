@@ -1,16 +1,9 @@
 import { leafCategories, occasionCategories } from "./categories";
+import { PANEL_PRESETS } from "./design-build";
 import { plainText } from "./plain-text";
 import type { Template, TemplateBlock } from "./types";
 
-const presets = new Set([
-  "ivory-double",
-  "parchment",
-  "torn-slate",
-  "navy-gold",
-  "blush-frame",
-  "emerald-gold",
-  "plum-gold",
-]);
+const presets = new Set<string>(PANEL_PRESETS);
 
 const categories = new Set([...leafCategories, ...occasionCategories].map((category) => category.slug));
 
