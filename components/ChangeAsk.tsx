@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
+import { captureCard } from "@/components/capture-card";
 import type { CardPatch } from "@/lib/card-patch";
 
 const CHIPS = ["chipBigger", "chipPicture", "chipColors", "chipFormal"] as const;
@@ -11,22 +12,32 @@ export function ChangeAsk({
   state,
   onPatch,
   onUndo,
+  target,
+  seed,
 }: {
   templateId: string;
   state?: unknown;
   onPatch: (patch: CardPatch) => void;
   onUndo?: () => void;
+  target?: { x?: number; y?: number; label?: string } | null;
+  seed?: string;
 }) {
   const { text } = useLocale();
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (seed) setMessage(seed);
+  }, [seed]);
 
   async function send(line: string) {
     const request = line.trim();
     if (!request || busy) return;
+    const started = Date.now();
     setBusy(true);
     setReply("");
+    const card = document.querySelector<HTMLElement>("[data-card]");
+    const image = card ? await captureCard(card, target?.x != null && target.y != null ? { x: target.x, y: target.y } : undefined) : null;
     const response = await fetch("/api/assist", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -34,9 +45,13 @@ export function ChangeAsk({
         templateId,
         message: request.slice(0, 400),
         state: state ?? {},
+        image,
+        target: target || null,
         test: sessionStorage.getItem("simcha-owner-test") === "1",
       }),
     });
+    const remain = 500 - (Date.now() - started);
+    if (remain > 0) await new Promise((resolve) => setTimeout(resolve, remain));
     const payload = (await response.json().catch(() => null)) as { reply?: string; patch?: CardPatch | null; error?: string; refused?: boolean; upload?: boolean } | null;
     if (payload?.upload) window.dispatchEvent(new CustomEvent("simcha-add-picture"));
     if (payload?.patch && !payload.refused) onPatch(payload.patch);
@@ -63,10 +78,12 @@ export function ChangeAsk({
         ))}
       </div>
       <div className="hero-actions">
-        <button className="btn solid" type="submit" disabled={busy}>{busy ? "…" : text("askSend")}</button>
+        <button className="btn solid" type="submit" disabled={busy}>{busy ? text("thinking") : text("askSend")}</button>
         {onUndo ? <button className="btn ghost" type="button" onClick={onUndo}>{text("undo")}</button> : null}
       </div>
+      {busy ? <p className="thinking" role="status"><i />{text("thinking")}</p> : null}
       {reply ? <p className="form-note" dir="auto">{reply}</p> : null}
+      {reply && onUndo ? <button className="btn ghost" type="button" onClick={onUndo}>{text("undoAi")}</button> : null}
     </form>
   );
 }

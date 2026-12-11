@@ -63,7 +63,14 @@ export function systemPrompt(): string {
   ].join("\n");
 }
 
-type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+export type ChatContent = string | Array<{ type: "text"; text: string } | { type: "image_url"; image_url: { url: string } }>;
+type ChatMessage = { role: "system" | "user" | "assistant"; content: ChatContent };
+
+function asText(content: ChatContent | undefined): string {
+  if (!content) return "";
+  if (typeof content === "string") return content;
+  return content.filter((part) => part.type === "text").map((part) => part.text).join("\n");
+}
 
 export async function completeChat(messages: ChatMessage[]): Promise<string> {
   if (aiMockEnabled()) return mockReply(messages);
@@ -209,8 +216,8 @@ function findPreset(text: string): string {
 }
 
 function mockReply(messages: ChatMessage[]): string {
-  const system = messages.find((message) => message.role === "system")?.content || "";
-  const user = [...messages].reverse().find((message) => message.role === "user")?.content || "";
+  const system = asText(messages.find((message) => message.role === "system")?.content);
+  const user = asText([...messages].reverse().find((message) => message.role === "user")?.content);
   if (system.includes("Extract simcha-card details")) {
     if (/[\u0590-\u05FF]/.test(user)) {
       return JSON.stringify({

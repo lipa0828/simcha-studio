@@ -775,6 +775,15 @@ main { animation: page-in 420ms ease; }
 .change-ask .form-note { color: #2a2118; font-size: 1rem; }
 .change-ask .btn.solid { background: #2a2118; color: #f7f1e6; border-color: #2a2118; }
 .change-ask .btn.ghost { background: transparent; color: #2a2118; border-color: rgba(90, 70, 40, 0.28); }
+.thinking { display: flex; align-items: center; gap: 8px; color: #5c5146; margin: 0; }
+.thinking i { width: 10px; height: 10px; border-radius: 50%; background: #c6a15b; animation: skel 1s ease-in-out infinite; }
+.card-pin { position: absolute; z-index: 6; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #c6a15b; background: rgba(247, 241, 230, 0.45); box-shadow: 0 0 0 6px rgba(198, 161, 91, 0.25); pointer-events: none; }
+.target-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 10px; border-radius: 16px; background: #fffdf8; box-shadow: 0 8px 20px rgba(60, 40, 20, 0.08); }
+.target-chip button { border: 0; background: transparent; }
+.target-chip input { flex: 1; min-width: 140px; border: 0; background: transparent; }
+.shul-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shul-photo-pin { position: absolute; z-index: 2; left: 50%; top: 46%; width: min(280px, 46%); transform: translate(-50%, -50%); filter: drop-shadow(0 18px 22px rgba(20, 12, 8, 0.45)); }
+.shul-sign { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); z-index: 2; padding: 6px 16px; border-radius: 8px; background: #f7f1e6; color: #2a2118; font-family: "Frank Ruhl Libre", serif; letter-spacing: 0.08em; }
 .change-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .change-chips button { border-radius: 999px; border: 1px solid rgba(176, 137, 72, 0.55); background: #fff; color: #2a2118; padding: 8px 14px; }
 .track-swap { display: flex; flex-wrap: wrap; gap: 8px; }

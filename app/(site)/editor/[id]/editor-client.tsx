@@ -31,6 +31,9 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
   const [nusach, setNusach] = useState<Nusach>(initial?.nusach || startNusach);
   const [scene, setScene] = useState<WallScene | null>(null);
+  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
+  const [askLine, setAskLine] = useState("");
+  const [askSeed, setAskSeed] = useState("");
   const [scale, setScale] = useState(initial?.scale || 1);
   const [globalColor, setGlobalColor] = useState<string | null>(initial?.globalColor ?? null);
   const [overrides, setOverrides] = useState<Overrides>(initial?.overrides || {});
@@ -426,12 +429,21 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
               state={state}
               interactive
               selectedId={selected}
-              onSelect={setSelected}
+              spot={spot}
+              onSelect={(id) => { setSelected(id); setSpot(null); setDesk("ask"); }}
+              onSpot={(x, y) => { setSpot({ x, y }); setSelected(""); setDesk("ask"); }}
               onImageGesture={() => note("image")}
               onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
             />
           </div>}
           <p className="hint">{text("livePreview")}</p>
+          {selected || spot ? (
+            <form className="target-chip" onSubmit={(event) => { event.preventDefault(); if (askLine.trim()) { setAskSeed(askLine.trim()); setAskLine(""); } }}>
+              <span>{spot ? "Selected spot on card" : `Editing: ${blocks.find((block) => block.id === selected)?.label || selected}`}</span>
+              <button type="button" aria-label="Clear" onClick={() => { setSelected(""); setSpot(null); }}>×</button>
+              <input value={askLine} placeholder="Ask AI to change this part…" onChange={(event) => setAskLine(event.target.value)} />
+            </form>
+          ) : null}
         </div>
         <div className="editor-stack">
         <div className="editor-form">
@@ -460,6 +472,8 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
           <ChangeAsk
             templateId={template.id}
             state={state}
+            target={spot ? { x: spot.x, y: spot.y, label: "Selected spot on card" } : selected ? { label: selected } : null}
+            seed={askSeed}
             onUndo={undoCard}
             onPatch={(patch) => {
               note();

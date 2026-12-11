@@ -277,6 +277,19 @@ async function main() {
       body: JSON.stringify({ templateId: "sz-ivory", message: "add candles" }),
     })).json();
     assert(candles.refused !== true && candles.patch?.images?.[0]?.src === "/stickers/candles.svg", "add candles places the candle sticker");
+    const flowers = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-pic-ivory-roses", message: "make the flowers red" }),
+    })).json();
+    assert(flowers.refused !== true && !flowers.patch?.images && !flowers.patch?.preset && !flowers.patch?.background, `recoloring flowers must keep the photograph, got ${JSON.stringify(flowers.patch)}`);
+    assert(/photograph|photo|roses/i.test(flowers.reply || ""), "the reply explains the photo stays");
+    const pdfHelp = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "how do I download a PDF?" }),
+    })).json();
+    assert(pdfHelp.refused !== true && /PDF/.test(pdfHelp.reply || ""), "a download question is answered");
     const yiddishNo = await (await fetch(`${base}/api/guide`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Cookie: "simcha_lang=yi" },
@@ -473,7 +486,7 @@ async function main() {
     assert(goldBody.patch?.globalColor === "#e7d3a1", `card helper should recolor this card, got ${JSON.stringify(goldBody.patch)}`);
     assert(!goldBody.drafts && !goldBody.hidden, "card helper must not return admin state");
     const stillIvory = await (await fetch(`${base}/c/wedding`)).text();
-    assert(stillIvory.includes("Ivory Rule"), "a customer request must not hide a catalog card");
+    assert(stillIvory.includes("Ivory Roses"), "a customer request must not hide a catalog card");
     mkdirSync(path.join(dataDir, "uploads"), { recursive: true });
     writeFileSync(path.join(dataDir, "uploads", "secret-draft.png"), "draft");
     assert((await fetch(`${base}/api/media/secret-draft.png`)).status === 404, "unpublished uploads stay private");
@@ -518,12 +531,12 @@ async function main() {
     assert((hidden.payload.hidden || []).length === 0, "purple wedding is ambiguous and must not hide a card");
     assert(/couldn't find|more than one/i.test(hidden.payload.chat.at(-1).content), "the reply should say it did not pick a card");
 
-    const hideIvory = await post(cookie, { action: "chat", message: "hide wd-ivory" });
-    assert(hideIvory.payload.hidden?.some((item) => item.id === "wd-ivory"), "hiding by id archives the ivory wedding card");
+    const hideIvory = await post(cookie, { action: "chat", message: "hide wd-chuppah" });
+    assert(hideIvory.payload.hidden?.some((item) => item.id === "wd-chuppah"), "hiding by id archives the dusk canopy card");
     const wedding = await (await fetch(`${base}/c/wedding`)).text();
-    assert(!wedding.includes("Ivory Rule"), "hidden wedding card leaves the shelf");
-    const unhidden = await post(cookie, { action: "unhide", id: "wd-ivory" });
-    assert(!unhidden.payload.hidden?.some((item) => item.id === "wd-ivory"), "undo hide restores it");
+    assert(!wedding.includes("Dusk Canopy"), "hidden wedding card leaves the shelf");
+    const unhidden = await post(cookie, { action: "unhide", id: "wd-chuppah" });
+    assert(!unhidden.payload.hidden?.some((item) => item.id === "wd-chuppah"), "undo hide restores it");
 
     const ideas = await post(cookie, { action: "ideas" });
     assert((ideas.payload.ideas || []).length >= 1, "customer notes produce ideas");
@@ -531,17 +544,17 @@ async function main() {
     const fromIdea = await post(cookie, { action: "create-idea", ideaId: idea.id });
     assert(fromIdea.payload.drafts?.some((item) => item.template.name === idea.title), "create this makes a preview");
 
-    const pending = await post(cookie, { action: "chat", message: "delete wd-ivory" });
-    assert(pending.payload.pendingDeletes?.some((item) => item.id === "wd-ivory"), "delete waits for confirm");
+    const pending = await post(cookie, { action: "chat", message: "delete wd-chuppah" });
+    assert(pending.payload.pendingDeletes?.some((item) => item.id === "wd-chuppah"), "delete waits for confirm");
     const stillThere = await (await fetch(`${base}/c/wedding`)).text();
-    assert(stillThere.includes("Ivory Rule"), "unconfirmed delete stays on the shelf");
-    const removed = await post(cookie, { action: "confirm-delete", id: "wd-ivory" });
+    assert(stillThere.includes("Dusk Canopy"), "unconfirmed delete stays on the shelf");
+    const removed = await post(cookie, { action: "confirm-delete", id: "wd-chuppah" });
     const afterDelete = await (await fetch(`${base}/c/wedding`)).text();
-    assert(!afterDelete.includes("Ivory Rule"), "confirmed delete leaves the shelf");
+    assert(!afterDelete.includes("Dusk Canopy"), "confirmed delete leaves the shelf");
     const broughtBack = await post(cookie, { action: "undo" });
     assert(!broughtBack.payload.error, broughtBack.payload.error || "undo delete");
     const afterUndo = await (await fetch(`${base}/c/wedding`)).text();
-    assert(afterUndo.includes("Ivory Rule"), "undo puts the builtin card back");
+    assert(afterUndo.includes("Dusk Canopy"), "undo puts the builtin card back");
 
     async function wrongLogin(headers) {
       return fetch(`${base}/api/admin/login`, {

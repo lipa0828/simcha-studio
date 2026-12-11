@@ -9,6 +9,8 @@ type Props = {
   state: CardState;
   interactive?: boolean;
   selectedId?: string;
+  onSpot?: (x: number, y: number) => void;
+  spot?: { x: number; y: number } | null;
   onSelect?: (id: string) => void;
   onImageChange?: (id: string, next: Partial<CardImage>) => void;
   onImageGesture?: () => void;
@@ -18,7 +20,7 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function CardView({ template, state, interactive, selectedId, onSelect, onImageChange, onImageGesture }: Props) {
+export function CardView({ template, state, interactive, selectedId, onSelect, onImageChange, onImageGesture, onSpot, spot }: Props) {
   const blocks = resolveBlocks(template, state);
   const art = template.art;
   const bleed = state.background || (art.kind === "photo" ? art.bgImage || art.src : "");
@@ -54,6 +56,11 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
       className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ink-${ink} plate-${plate} ${bleed ? "has-bleed" : ""} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
+      onClick={interactive && onSpot ? (event) => {
+        if ((event.target as HTMLElement).closest(".card-line, .card-placed")) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        onSpot(((event.clientX - rect.left) / rect.width) * 100, ((event.clientY - rect.top) / rect.height) * 100);
+      } : undefined}
       style={{
         aspectRatio: `${template.aspect.w} / ${template.aspect.h}`,
         ["--accent" as string]: state.accent || undefined,
@@ -64,6 +71,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
       }}
     >
       {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
+      {spot ? <i className="card-pin" style={{ left: `${spot.x}%`, top: `${spot.y}%` }} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
       {state.tint ? <div className="card-tint" style={{ background: state.tint }} /> : null}
