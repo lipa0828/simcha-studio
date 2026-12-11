@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { categoryLabel, navCategories } from "@/lib/categories";
+import { activeSeason } from "@/lib/season";
 import { siteConfig } from "@/site.config";
 import { useLocale } from "./LocaleProvider";
 import { Logo } from "./Logo";
@@ -23,6 +24,7 @@ export function Header() {
   const pinned = useRef(false);
   const closeTimer = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const season = activeSeason();
 
   function cancelClose() {
     if (closeTimer.current != null) window.clearTimeout(closeTimer.current);
@@ -100,6 +102,20 @@ export function Header() {
           <button type="button" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>English</button>
           <button type="button" aria-pressed={locale === "yi"} onClick={() => setLocale("yi")}>אידיש</button>
         </div>
+        {season === "chanukah" ? (
+          <Link href="/c/chanukah" className="season-pill">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 26 V10" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M6 16h20M9 16v-6M13 16V8M16 16V6M19 16V8M23 16v-6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              <circle cx="9" cy="8.5" r="1.1" fill="currentColor" />
+              <circle cx="13" cy="6.2" r="1.1" fill="currentColor" />
+              <circle cx="16" cy="4.2" r="1.2" fill="currentColor" />
+              <circle cx="19" cy="6.2" r="1.1" fill="currentColor" />
+              <circle cx="23" cy="8.5" r="1.1" fill="currentColor" />
+            </svg>
+            <span>{locale === "yi" ? "חנוכה" : "חנוכה · Chanukah"}</span>
+          </Link>
+        ) : null}
         <nav className="top-nav" aria-label="Primary">
           {TOP.map((item) => (
             <Link key={item.href} href={item.href} className={item.href === "/free" ? "free-btn" : undefined}>

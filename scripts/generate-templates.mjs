@@ -477,6 +477,8 @@ const ZONES = {
   "tenoyim-porcelain": { box: [0.29, 0.26, 0.745, 0.755], ink: "#3B2A1E", accent: "#B08D57", plate: "cream" },
   "aufruf-pekelach": { box: [0.30, 0.26, 0.72, 0.72], ink: "#3B2A1E", accent: "#8A6A32", plate: "cream" },
   "sheva-brachos-kiddush": { box: [0.28, 0.29, 0.745, 0.75], ink: "#4A4034", accent: "#8C8C8C", plate: "cream" },
+  "chanukah-menorah": { box: [0.30, 0.26, 0.74, 0.74], ink: "#3B2A1E", accent: "#B08D57", plate: "cream" },
+  "chanukah-navy": { box: [0.28, 0.235, 0.75, 0.735], ink: "#F4E7C4", accent: "#C9A961", plate: "dark" },
 };
 const EVENTS = [
   ["bris-booties", "Baby Blue Booties", ["bris", "shalom-zachor", "vach-nacht"]],
@@ -485,6 +487,8 @@ const EVENTS = [
   ["tenoyim-porcelain", "Porcelain & Silk", ["tenoyim", "vort"]],
   ["aufruf-pekelach", "Organza Pekelach", ["bavarfen"]],
   ["sheva-brachos-kiddush", "Silver Kiddush & Roses", ["sheva-brachos"]],
+  ["chanukah-menorah", "Silver Menorah & Linen", ["chanukah"]],
+  ["chanukah-navy", "Midnight Menorah", ["chanukah"]],
 ];
 const LEADS = {
   "shalom-zachor": ["bris-booties"],
@@ -499,6 +503,7 @@ const LEADS = {
   "bar-mitzvah": ["tefillin-ivory", "tefillin-navy"],
   wedding: ["ivory-roses", "marble-brass", "navy-laurel"],
   "shabbos-schedule": ["shabbos-silver"],
+  chanukah: ["chanukah-menorah", "chanukah-navy"],
 };
 const TEFILLIN = [
   ["tefillin-ivory", "Tefillin & Linen", "picture"],

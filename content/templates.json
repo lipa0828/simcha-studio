@@ -91910,6 +91910,378 @@
     ]
   },
   {
+    "id": "ch-pic-chanukah-menorah",
+    "category": "chanukah",
+    "name": "Silver Menorah & Linen",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/chanukah-menorah.jpg",
+      "bgImage": "/cards/chanukah-menorah.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 30,
+        "y": 26,
+        "w": 44,
+        "h": 48
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mechutan",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 52,
+        "y": 29.4,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 52,
+        "y": 35.6,
+        "width": 38,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
+          "short": "הדלקת נרות",
+          "yi": "א פרייליכן חנוכה"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 52,
+        "y": 45.2,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 52,
+        "y": 53.8,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 52,
+        "y": 61.5,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 52,
+        "y": 68.2,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 52,
+        "y": 72.1,
+        "width": 36,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ch-pic-chanukah-navy",
+    "category": "chanukah",
+    "name": "Midnight Menorah",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/chanukah-navy.jpg",
+      "bgImage": "/cards/chanukah-navy.jpg",
+      "overlay": "flatlay",
+      "ink": "light",
+      "zone": {
+        "x": 28.000000000000004,
+        "y": 23.5,
+        "w": 47,
+        "h": 50
+      },
+      "plate": "dark"
+    },
+    "fields": [
+      "family",
+      "father",
+      "av",
+      "mechutan",
+      "hebrewDate",
+      "time",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.5,
+        "y": 27,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.5,
+        "y": 33.5,
+        "width": 41,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
+          "short": "הדלקת נרות",
+          "yi": "א פרייליכן חנוכה"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.5,
+        "y": 43.5,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.5,
+        "y": 52.5,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.5,
+        "y": 60.5,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}\n{address}",
+          "yi": "{place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.5,
+        "y": 67.5,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם\n{father}\nבן ר׳ {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.5,
+        "y": 71.5,
+        "width": 39,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "ch-pic-kraft-linen",
     "category": "chanukah",
     "name": "Kraft and Linen",
@@ -91982,10 +92354,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92006,7 +92378,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92024,10 +92396,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -92168,10 +92540,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92192,7 +92564,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92210,10 +92582,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -92354,10 +92726,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92378,7 +92750,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92396,10 +92768,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -92540,10 +92912,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92564,7 +92936,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92582,10 +92954,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -92726,10 +93098,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92750,7 +93122,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92768,10 +93140,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -92912,10 +93284,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -92936,7 +93308,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -92954,10 +93326,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -93098,10 +93470,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -93122,7 +93494,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -93140,10 +93512,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -93284,10 +93656,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -93308,7 +93680,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -93326,10 +93698,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -93470,10 +93842,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -93494,7 +93866,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -93512,10 +93884,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -93656,10 +94028,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -93680,7 +94052,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -93698,10 +94070,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -93842,10 +94214,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -93866,7 +94238,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -93884,10 +94256,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94028,10 +94400,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94052,7 +94424,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94070,10 +94442,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94205,10 +94577,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94229,7 +94601,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94247,10 +94619,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94382,10 +94754,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94406,7 +94778,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94424,10 +94796,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94559,10 +94931,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94583,7 +94955,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94601,10 +94973,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94736,10 +95108,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94760,7 +95132,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94778,10 +95150,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -94913,10 +95285,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -94937,7 +95309,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -94955,10 +95327,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95090,10 +95462,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95114,7 +95486,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -95132,10 +95504,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95267,10 +95639,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95291,7 +95663,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -95309,10 +95681,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95444,10 +95816,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95468,7 +95840,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -95486,10 +95858,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95621,10 +95993,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95645,7 +96017,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -95663,10 +96035,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95798,10 +96170,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95822,7 +96194,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -95840,10 +96212,10 @@
         "tracking": "0",
         "lineHeight": 1.28,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -95975,10 +96347,10 @@
         "tracking": "0",
         "lineHeight": 1.05,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -95999,7 +96371,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -96017,10 +96389,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {
@@ -96152,10 +96524,10 @@
         "tracking": "0",
         "lineHeight": 1.08,
         "nusach": {
-          "chassidish": "הדלקת נרות",
-          "ashkenaz": "הדלקת נרות",
+          "chassidish": "מסיבת חנוכה",
+          "ashkenaz": "סעודת חנוכה",
           "short": "הדלקת נרות",
-          "yi": "הדלקת נרות"
+          "yi": "א פרייליכן חנוכה"
         }
       },
       {
@@ -96176,7 +96548,7 @@
           "chassidish": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא ולהשתתף בשמחת הדלקת נרות חנוכה",
           "ashkenaz": "ברוב שבח והודאה להשי״ת\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי",
           "short": "",
-          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה"
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nביי הדלקת נרות חנוכה\nא פרייליכן חנוכה"
         }
       },
       {
@@ -96194,10 +96566,10 @@
         "tracking": "0",
         "lineHeight": 1.38,
         "nusach": {
-          "chassidish": "{hebrewDate}\n{time}",
-          "ashkenaz": "{hebrewDate}",
-          "short": "{hebrewDate}",
-          "yi": "{hebrewDate}\n{time}"
+          "chassidish": "זמני הדלקת נר חנוכה\n{hebrewDate}\n{time}",
+          "ashkenaz": "{hebrewDate}\n{time}",
+          "short": "{time}",
+          "yi": "זמני הדלקת נר חנוכה\n{hebrewDate}"
         }
       },
       {

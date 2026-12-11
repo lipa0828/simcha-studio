@@ -98,5 +98,15 @@
     "file": "/cards/sheva-brachos-kiddush.jpg",
     "name": "Silver Kiddush & Roses",
     "style": "picture"
+  },
+  {
+    "file": "/cards/chanukah-menorah.jpg",
+    "name": "Silver Menorah & Linen",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/chanukah-navy.jpg",
+    "name": "Midnight Menorah",
+    "style": "picture"
   }
 ]

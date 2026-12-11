@@ -66,6 +66,9 @@ img { max-width: 100%; }
 .brand small { display: block; font-family: var(--hebrew); font-size: 0.78rem; color: #8a6a3b; letter-spacing: 0.04em; }
 .logo-mark { width: 42px; height: 42px; color: #2a2118; }
 .top-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: 0.95rem; }
+.season-pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: #f4e7c4; color: #2a2118; border: 1px solid #c6a15b; font-family: "Frank Ruhl Libre", serif; }
+.season-pill svg { width: 22px; height: 22px; }
+.topbar:has(.season-pill) .top-nav { margin-left: 18px; }
 .top-nav a:hover { color: var(--gold-2); }
 .free-btn {
   border: 1px solid #c6a15b;

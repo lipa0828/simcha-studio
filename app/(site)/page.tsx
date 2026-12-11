@@ -7,6 +7,7 @@ import { getCategory, navCategories } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
+import { activeSeason } from "@/lib/season";
 import { getAllTemplates, shelfTemplates } from "@/lib/templates";
 import { siteConfig } from "@/site.config";
 
@@ -41,7 +42,8 @@ export default async function HomePage() {
     }
   }
   const featured = (pictures.length ? pictures : templates.filter((template) => template.art.kind === "photo")).slice(0, 8);
-  const pills = ["shalom-zachor", "vach-nacht", "bris", "kiddush", "upsherin", "bar-mitzvah", "tenoyim", "bavarfen", "shabbos-schedule", "wedding", "sheva-brachos"]
+  const season = activeSeason();
+  const pills = [...(season === "chanukah" ? ["chanukah"] : []), "shalom-zachor", "vach-nacht", "bris", "kiddush", "upsherin", "bar-mitzvah", "tenoyim", "bavarfen", "shabbos-schedule", "wedding", "sheva-brachos"]
     .map((slug) => getCategory(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
