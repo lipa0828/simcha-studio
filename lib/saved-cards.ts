@@ -39,6 +39,13 @@ export function saveBundle(email: string, cards: { templateId: string; name?: st
   return bundle;
 }
 
+export function findBundleByEmail(email: string): CardBundle | null {
+  const needle = email.trim().toLowerCase();
+  if (!needle || !needle.includes("@")) return null;
+  const matches = readAll().filter((bundle) => bundle.email.trim().toLowerCase() === needle);
+  return matches.at(-1) || null;
+}
+
 export function getBundle(token: string): CardBundle | null {
   if (!/^[a-f0-9]{36}$/.test(token)) return null;
   return readAll().find((bundle) => bundle.token === token) || null;

@@ -210,6 +210,15 @@ const wording = {
     names: same("משפחת {family}"),
     free,
   },
+  "shabbos-schedule": {
+    kicker: n("שבת שלום", "לוח השבת", ""),
+    title: same("לוח שבת"),
+    body: n("הדלקת נרות\nמנחה\nמעריב\nשחרית\nקידוש", "הדלקת נרות\nמנחה וקבלת שבת\nשחרית", "הדלקת נרות\nשחרית"),
+    detail: n("פרשת {parsha}\n{hebrewDate}\nהדלקה {time}", "פרשת {parsha}\nהדלקה {time}", "{parsha}\n{time}"),
+    place: n("{shul}\n{place}\n{address}", "{shul}\n{address}", "{address}"),
+    names: same("{free1}"),
+    free,
+  },
   "yom-tov": {
     kicker: n("מועדים לשמחה", "חג שמח", ""),
     title: same("יום טוב"),
@@ -238,6 +247,7 @@ const fields = {
   chanukah: ["family", "hebrewDate", "time", "place", "address", "free1"],
   purim: ["family", "hebrewDate", "time", "place", "address", "free1"],
   "yom-tov": ["family", "hebrewDate", "time", "place", "address", "free1"],
+  "shabbos-schedule": ["shul", "parsha", "hebrewDate", "time", "place", "address", "free1"],
 };
 
 function line(id, spec) {
@@ -530,6 +540,9 @@ const designs = [
   ["bm-flat-navy", "bar-mitzvah", "Navy Cloth", "tag", "/art/flat-bm-navy.svg", true],
   ["wd-flat-blush", "wedding", "Blush Flat Lay", "tag", "/art/flat-wd-blush.svg", true],
   ["sb-flat-glow", "sheva-brachos", "Candle Linen", "tag", "/art/flat-sb-glow.svg", false],
+  ["kg-flat-girl", "kiddush", "Girl Tag", "tag", "/art/flat-kg-girl.svg", true],
+  ["ss-flat-linen", "shabbos-schedule", "Shabbos Linen", "tag", "/art/flat-ss-linen.svg", true],
+  ["ss-navy", "shabbos-schedule", "Shabbos Navy", "navy", null, false],
   ["br-chair", "bris", "White Cushion", "daylight", "/art/bris-chair.jpg", true],
   ["br-ivory", "bris", "Ivory Rule", "ivory", null, false],
   ["br-navy", "bris", "Navy and Gold", "navy", null, false],
@@ -573,6 +586,46 @@ const designs = [
   ["yt-navy", "yom-tov", "Navy and Gold", "navy", null, false],
   ["yt-parchment", "yom-tov", "Festival Parchment", "parchment", null, false],
 ];
+
+const suite = [
+  ["linen", "Linen Weave"],
+  ["kraft", "Kraft Hanging Tag"],
+  ["deckle", "Deckle Cotton"],
+  ["emboss", "Embossed Ivory"],
+  ["foil", "Navy Foil"],
+  ["olive", "Olive Forest"],
+  ["plum", "Burgundy Foil"],
+  ["wash", "Watercolor Wash"],
+  ["marble", "Marble and Brass"],
+  ["candle", "Wax Glow"],
+  ["classic", "Classic Border"],
+  ["laid", "Laid Cotton"],
+];
+const prefixes = {
+  "shalom-zachor": "sz",
+  "vach-nacht": "vn",
+  bris: "br",
+  "pidyon-haben": "ph",
+  kiddush: "kg",
+  upsherin: "up",
+  "bar-mitzvah": "bm",
+  tenoyim: "tn",
+  vort: "vo",
+  lchaim: "lc",
+  bavarfen: "bv",
+  wedding: "wd",
+  "sheva-brachos": "sb",
+  "shabbos-schedule": "ss",
+};
+const taken = new Set(designs.map((row) => row[0]));
+for (const [category, prefix] of Object.entries(prefixes)) {
+  for (const [style, name] of suite) {
+    const id = `${prefix}-${style}`;
+    if (taken.has(id)) continue;
+    taken.add(id);
+    designs.push([id, category, name, style, null, false]);
+  }
+}
 
 const templates = designs.map(([id, category, name, styleKey, src, featured]) => {
   const style = styles[styleKey];

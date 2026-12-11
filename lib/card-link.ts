@@ -17,6 +17,7 @@ export type CardLinkState = {
   accent?: string | null;
   tint?: string | null;
   font?: string | null;
+  fontWeight?: number | null;
   align?: CardState["align"];
   ornament?: CardState["ornament"];
   frame?: CardState["frame"];
@@ -35,6 +36,7 @@ export function cardLinkFromState(state: CardState, extra?: Pick<CardLinkState, 
     accent: state.accent,
     tint: state.tint,
     font: state.font,
+    fontWeight: state.fontWeight,
     align: state.align,
     ornament: state.ornament,
     frame: state.frame,

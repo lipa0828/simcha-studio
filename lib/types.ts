@@ -82,6 +82,7 @@ export type CardState = {
   accent?: string | null;
   tint?: string | null;
   font?: string | null;
+  fontWeight?: number | null;
   align?: "center" | "start" | "end";
   ornament?: "none" | "rule" | "dots" | "leaves";
 };

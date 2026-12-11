@@ -35,6 +35,10 @@ function scene({ cloth, tag, stitch, leaf, seal, wheat }) {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
   <defs>${weave}</defs>
   <rect width="900" height="1200" fill="url(#weave)"/>
+  <g fill="#f7f3ea" stroke="#d9cbb6">
+    <circle cx="80" cy="180" r="28"/><circle cx="118" cy="150" r="22"/><circle cx="70" cy="230" r="16"/>
+    <circle cx="820" cy="260" r="24"/><circle cx="860" cy="310" r="18"/>
+  </g>
   <path d="M430 70 q20 40 0 70" stroke="#8a6a32" fill="none" stroke-width="3"/>
   <path d="M470 70 q-16 36 4 68" stroke="#a67c4e" fill="none" stroke-width="2"/>
   <ellipse cx="450" cy="150" rx="18" ry="8" fill="none" stroke="#6b4520" stroke-width="3"/>
@@ -55,6 +59,8 @@ const files = {
   "flat-vn-deckle.svg": scene({ cloth: "#e8dcc8", tag: "#f4e6c8", stitch: "#8a6840", leaf: true }),
   "flat-br-twine.svg": scene({ cloth: "#efe2cc", tag: "#c9a36a", stitch: "#5a3e24", wheat: true }),
   "flat-sz-cotton.svg": scene({ cloth: "#f7f1e4", tag: "#d8c4a0", stitch: "#8a6a32", leaf: true }),
+  "flat-kg-girl.svg": scene({ cloth: "#f6ece8", tag: "#e7d3c4", stitch: "#8d5a66", leaf: true, seal: "#c48890" }),
+  "flat-ss-linen.svg": scene({ cloth: "#efe6d6", tag: "#f7f1e4", stitch: "#8a6a32", wheat: true }),
 };
 
 for (const [name, svg] of Object.entries(files)) {

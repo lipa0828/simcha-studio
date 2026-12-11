@@ -128,7 +128,13 @@ export function findDesigns(query: string, templates: Template[]): { matches: Te
   let pool = templates;
   if (wantedCategories.length) pool = pool.filter((template) => wantedCategories.includes(template.category));
   if (wantedColors.length) pool = pool.filter((template) => wantedColors.every((token) => colorHit(template, token)));
-  if (pool.length === 1) return { matches: pool, ambiguous: false };
+  if (pool.length === 1) {
+    const only = pool[0];
+    const hay = q.toLowerCase();
+    const named = hay.includes(only.id.toLowerCase()) || hay.includes(only.name.toLowerCase());
+    if (!named) return { matches: pool, ambiguous: true };
+    return { matches: pool, ambiguous: false };
+  }
   if (pool.length === 0) return { matches: [], ambiguous: false };
   return { matches: pool.slice(0, 5), ambiguous: true };
 }

@@ -1,5 +1,5 @@
 import { backgroundOptions, patchIsEmpty, validateCardPatch, type CardPatch } from "./card-patch";
-import { stickerByWords, stickerImage, themeByWords } from "./look";
+import { fontByWords, matchInk, stickerByWords, stickerImage, themeByWords } from "./look";
 import { HEBREW_FONTS } from "./fields";
 import { aiMockEnabled, assistantReady, completeChat } from "./ai";
 import { approvedNotesPrompt } from "./learned-notes";
@@ -113,6 +113,24 @@ function quickEdit(template: Template, message: string): AssistResult | null {
     return {
       reply: "Added it to the card. Drag it where you want.",
       patch: image ? validateCardPatch(template, { images: [image] }) : null,
+      refused: false,
+      configured: true,
+    };
+  }
+  const chosenFont = fontByWords(message);
+  if (chosenFont) {
+    return {
+      reply: `Set the letters to ${chosenFont.family}.`,
+      patch: validateCardPatch(template, { font: chosenFont.family, fontWeight: chosenFont.weight }),
+      refused: false,
+      configured: true,
+    };
+  }
+  if (/match (the )?text color|התאם את הצבע|פאסן דעם קאליר|match color/.test(folded)) {
+    const paper = template.art.kind === "panel" ? template.art.preset : null;
+    return {
+      reply: "Matched the text color to this card.",
+      patch: validateCardPatch(template, { globalColor: matchInk(paper, template.art) }),
       refused: false,
       configured: true,
     };

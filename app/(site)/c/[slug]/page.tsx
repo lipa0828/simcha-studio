@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Gallery } from "@/components/Gallery";
-import { categoryBlurb, categoryLabel, getCategory } from "@/lib/categories";
+import { BrowseBoard } from "@/components/BrowseBoard";
+import { categoryBlurb, categoryLabel, getCategory, leafCategories, navCategories, occasionCategories } from "@/lib/categories";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { ogImage, pageMetadata } from "@/lib/seo";
@@ -61,7 +61,11 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
           ))}
         </div>
       ) : null}
-      <Gallery templates={templates} />
+      <BrowseBoard
+        templates={templates}
+        active={slug}
+        categories={[...leafCategories, ...occasionCategories, ...navCategories.filter((item) => item.slug === "shabbos-schedule")].filter((item, index, list) => list.findIndex((other) => other.slug === item.slug) === index)}
+      />
     </div>
   );
 }

@@ -32,13 +32,24 @@ export function fieldMeta(key: string): FieldMeta {
 }
 
 export const HEBREW_FONTS = [
-  "Frank Ruhl Libre",
-  "Suez One",
-  "Heebo",
-  "Noto Serif Hebrew",
+  "Gveret Levin",
   "Bellefair",
-  "David Libre",
+  "Frank Ruhl Libre",
   "Noto Rashi Hebrew",
+  "Noto Serif Hebrew",
+  "David Libre",
+  "Miriam Libre",
+  "Suez One",
+  "Secular One",
+  "Bona Nova",
+  "Cardo",
+  "Lunasima",
+  "Playpen Sans Hebrew",
+  "Karantina",
+  "Alef",
+  "Solitreo",
+  "Amatic SC",
+  "Heebo",
 ] as const;
 
 export const NUSACH_OPTIONS = [

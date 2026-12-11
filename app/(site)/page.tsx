@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CardView } from "@/components/CardView";
-import { Reveal } from "@/components/Reveal";
 import { Gallery } from "@/components/Gallery";
-import { navCategories } from "@/lib/categories";
+import { HeroMarquee } from "@/components/HeroMarquee";
+import { Reveal } from "@/components/Reveal";
+import { getCategory, navCategories } from "@/lib/categories";
 import { pageMetadata } from "@/lib/seo";
-import { sampleState } from "@/lib/samples";
 import { t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { getAllTemplates } from "@/lib/templates";
@@ -25,55 +24,42 @@ export function generateMetadata(): Metadata {
 export default async function HomePage() {
   const locale = await getLocale();
   const templates = getAllTemplates();
+  const wall = templates.filter((template) => template.featured || template.id.includes("flat") || template.id.endsWith("-foil") || template.id.endsWith("-linen")).slice(0, 16);
   const featured = templates.filter((template) => template.featured).slice(0, 8);
-  const hero = templates.find((template) => template.id === "sz-midnight") || featured[0];
+  const pills = ["shalom-zachor", "vach-nacht", "bris", "kiddush", "upsherin", "bar-mitzvah", "tenoyim", "bavarfen", "shabbos-schedule", "wedding", "sheva-brachos"]
+    .map((slug) => getCategory(slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <div className="wrap">
-      <section className="hero">
-        <div>
+    <div>
+      <section className="hero-stage">
+        <HeroMarquee templates={wall.length ? wall : templates.slice(0, 12)} />
+        <div className="hero-veil" />
+        <div className="hero-copy wrap">
           <p className="eyebrow">{t(locale, "tagline")}</p>
           <h1>{t(locale, "heroTitle")}</h1>
-          <p className="lede">{t(locale, "heroLede")}</p>
           <div className="hero-actions">
-            <Link className="btn solid" href="/start">{t(locale, "makeCard")}</Link>
-            <Link className="btn ghost" href="/simchas">{t(locale, "browse")}</Link>
+            <Link className="btn solid" href="/start">{t(locale, "pathAi")}</Link>
+            <Link className="btn ghost" href="/simchas">{t(locale, "pathBrowse")}</Link>
+          </div>
+          <div className="cat-pills">
+            {pills.map((category) => (
+              <Link key={category.slug} href={`/c/${category.slug}`}>{locale === "yi" ? category.labelYi : category.label}</Link>
+            ))}
           </div>
         </div>
-        {hero ? (
-          <Link href={`/editor/${hero.id}`} className="hero-card float-card" aria-label={`Edit ${hero.name}`}>
-            <CardView template={hero} state={sampleState(hero)} />
-          </Link>
-        ) : null}
       </section>
+      <div className="word-rail" aria-hidden="true"><span>{t(locale, "railWords")} · {t(locale, "railWords")}</span></div>
+      <div className="wrap">
 
-      <Reveal>
-      <section className="bento" aria-label="Highlights">
-        <Link className="bento-card bento-make" href="/start">
-          <p className="eyebrow">{t(locale, "bentoAi")}</p>
-          <h2>{t(locale, "bentoAiTitle")}</h2>
-          <p>{t(locale, "bentoAiBody")}</p>
-        </Link>
-        <Link className="bento-card" href="/simchas">
-          <p className="eyebrow">{t(locale, "bentoCats")}</p>
-          <h2>{t(locale, "bentoCatsTitle")}</h2>
-          <p>{t(locale, "bentoCatsBody")}</p>
-        </Link>
-        <Link className="bento-card" href="/videos">
-          <p className="eyebrow">{t(locale, "bentoVid")}</p>
-          <h2>{t(locale, "bentoVidTitle")}</h2>
-          <p>{t(locale, "bentoVidBody")}</p>
-        </Link>
-        <div className="bento-card bento-wide">
-          <p className="eyebrow">{t(locale, "how")}</p>
-          <div className="steps">
-            <article className="step"><span>01</span><h3>{t(locale, "step1")}</h3><p>{t(locale, "step1b")}</p></article>
-            <article className="step"><span>02</span><h3>{t(locale, "step2")}</h3><p>{t(locale, "step2b")}</p></article>
-            <article className="step"><span>03</span><h3>{t(locale, "step3")}</h3><p>{t(locale, "step3b")}</p></article>
-          </div>
+      <section className="section">
+        <p className="eyebrow">{t(locale, "howTitle")}</p>
+        <div className="steps-plain">
+          <article><span>01</span><h2>{t(locale, "step1")}</h2><p>{t(locale, "pathAiBody")}</p></article>
+          <article><span>02</span><h2>{t(locale, "step2")}</h2><p>{t(locale, "step2b")}</p></article>
+          <article><span>03</span><h2>{t(locale, "step3")}</h2><p>{t(locale, "step3b")}</p></article>
         </div>
       </section>
-      </Reveal>
 
       <Reveal>
       <section className="section">
@@ -110,6 +96,7 @@ export default async function HomePage() {
       </section>
       </Reveal>
 
+    </div>
     </div>
   );
 }

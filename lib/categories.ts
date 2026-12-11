@@ -77,6 +77,14 @@ export const navCategories: Category[] = [
     blurb: "A card for one of the seven nights.",
     blurbYi: "א קארטל פאר איינע פון די זיבן נעכט.",
   },
+  {
+    slug: "shabbos-schedule",
+    label: "Shabbos Schedule",
+    labelYi: "שבת צייטן",
+    hebrew: "לוח שבת",
+    blurb: "Candle lighting and the tefillos, on one card.",
+    blurbYi: "ליכט צינדן און די תפילות, אויף איין קארטל.",
+  },
 ];
 
 export const leafCategories: Category[] = [
@@ -93,6 +101,7 @@ export const leafCategories: Category[] = [
   { slug: "bavarfen", label: "Bavarfen", labelYi: "אויפרוף", hebrew: "אויפרוף", blurb: "Aufruf Shabbos.", blurbYi: "שבת אויפרוף." },
   { slug: "wedding", label: "Wedding", labelYi: "חתונה", hebrew: "חתונה", blurb: "The chuppah and the seudah.", blurbYi: "די חופה און די סעודה." },
   { slug: "sheva-brachos", label: "Sheva Brachos", labelYi: "שבע ברכות", hebrew: "שבע ברכות", blurb: "One night of sheva brachos.", blurbYi: "איין נאכט שבע ברכות." },
+  { slug: "shabbos-schedule", label: "Shabbos Schedule", labelYi: "שבת צייטן", hebrew: "לוח שבת", blurb: "Candle lighting and the tefillos.", blurbYi: "ליכט צינדן און די תפילות." },
 ];
 
 export const occasionCategories: Category[] = [

@@ -30,7 +30,7 @@ export function resolveBlocks(template: Template, state: CardState): ResolvedBlo
       font: override.font || state.font || block.font,
       size: (override.size || block.size) * (state.scale || 1),
       color: override.foil ? "#e7d3a1" : override.color || state.globalColor || block.color,
-      weight: block.weight,
+      weight: state.fontWeight || block.weight,
       tracking: block.tracking,
       lineHeight: block.lineHeight,
       dir: block.dir,

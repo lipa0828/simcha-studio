@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StatusPhone } from "@/components/StatusPhone";
 import { ChangeAsk } from "@/components/ChangeAsk";
+import { DetailsPane } from "@/components/DetailsPane";
 import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
@@ -15,7 +16,8 @@ import { matchSoundtrack } from "@/lib/video/match";
 import type { CardPatch } from "@/lib/card-patch";
 import { categoryLabel, designName } from "@/lib/categories";
 import { withPaper } from "@/lib/design-build";
-import { LOOK_THEMES, stickerImage } from "@/lib/look";
+import { encodeCardLink, cardLinkFromState } from "@/lib/card-link";
+import { LOOK_THEMES, matchInk, stickerImage } from "@/lib/look";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
@@ -25,7 +27,7 @@ import type { CardLinkState } from "@/lib/card-link";
 import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
 export function EditorClient({ template, initial }: { template: Template; initial?: CardLinkState | null }) {
-  const { locale } = useLocale();
+  const { locale, text } = useLocale();
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
   const [nusach, setNusach] = useState<Nusach>(initial?.nusach || "chassidish");
   const [scale, setScale] = useState(initial?.scale || 1);
@@ -38,6 +40,9 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [accent, setAccent] = useState<string | null>(initial?.accent ?? null);
   const [tint, setTint] = useState<string | null>(initial?.tint ?? null);
   const [font, setFont] = useState<string | null>(initial?.font ?? null);
+  const [fontWeight, setFontWeight] = useState<number | null>(initial?.fontWeight ?? null);
+  const [desk, setDesk] = useState<"details" | "ask" | "style" | "export">("details");
+  const [showAll, setShowAll] = useState(false);
   const [align, setAlign] = useState<"center" | "start" | "end">(initial?.align || "center");
   const [ornament, setOrnament] = useState<"none" | "rule" | "dots" | "leaves">(initial?.ornament || "none");
   const [extras, setExtras] = useState<CardExtra[]>([]);
@@ -56,13 +61,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
-  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null; accent: string | null; tint: string | null; font: string | null; align: "center" | "start" | "end"; ornament: "none" | "rule" | "dots" | "leaves" };
+  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null; accent: string | null; tint: string | null; font: string | null; fontWeight: number | null; align: "center" | "start" | "end"; ornament: "none" | "rule" | "dots" | "leaves" };
   const past = useRef<Snap[]>([]);
   const future = useRef<Snap[]>([]);
-  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null, accent: null, tint: null, font: null, align: "center", ornament: "none" });
+  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null, accent: null, tint: null, font: null, fontWeight: null, align: "center", ornament: "none" });
   const coalesce = useRef<{ key: string; at: number } | null>(null);
   const [steps, setSteps] = useState({ undo: 0, redo: 0 });
-  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background, accent, tint, font, align, ornament };
+  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background, accent, tint, font, fontWeight, align, ornament };
 
   function note(key?: string) {
     const now = Date.now();
@@ -92,6 +97,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
     setAccent(snap.accent);
     setTint(snap.tint);
     setFont(snap.font);
+    setFontWeight(snap.fontWeight);
     setAlign(snap.align);
     setOrnament(snap.ornament);
   }
@@ -113,6 +119,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
     applySnap(next);
     setSteps({ undo: past.current.length, redo: future.current.length });
   }
+
+  useEffect(() => {
+    document.body.dataset.studio = "editor";
+    return () => {
+      delete document.body.dataset.studio;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -170,6 +183,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
       if (patch.accent !== undefined) setAccent(patch.accent);
       if (patch.tint !== undefined) setTint(patch.tint);
       if (patch.font !== undefined) setFont(patch.font);
+      if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
       if (patch.align) setAlign(patch.align);
       if (patch.ornament) setOrnament(patch.ornament);
       if (patch.images) setImages((current) => [...current, ...(patch.images || [])].slice(0, 4));
@@ -242,8 +256,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
   }, []);
 
   const state: CardState = useMemo(
-    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, align, ornament }),
-    [values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, align, ornament],
+    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, fontWeight, align, ornament }),
+    [values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, fontWeight, align, ornament],
   );
   const shown = useMemo(() => withPaper(template, preset), [template, preset]);
   const blocks = resolveBlocks(shown, state);
@@ -383,33 +397,51 @@ export function EditorClient({ template, initial }: { template: Template; initia
 
   return (
     <div className="editor-shell">
-      <div className="editor-toolbar">
-        <div>
-          <p className="crumb">
-            <Link href={`/c/${template.category}`}>{categoryLabel(template.category, locale)}</Link>
-            {" · "}
-            {designName(template.name, locale)}
-          </p>
-          <h1>{designName(template.name, locale)}</h1>
-          <p className="crumb"><Link href={`/start?design=${template.id}`}>Do it for me</Link></p>
-        </div>
-        <div className="download-stack">
-          <div className="download-bar">
-            <button type="button" disabled={busy !== null} onClick={() => download("png")}>
-              {busy === "png" ? "Preparing PNG…" : "Download PNG"}
-            </button>
-            <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>
-              {busy === "pdf" ? "Preparing PDF…" : "Download PDF"}
-            </button>
-          </div>
-          {readyFile && readyFile.mime !== "video/mp4" ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
-        </div>
+      <div className="editor-toolbar calm-bar">
+        <Link href={`/c/${template.category}`}>{text("goBack")}</Link>
+        <button type="button" disabled={steps.undo === 0} onClick={undoCard}>{text("undo")}</button>
       </div>
       {error ? <p className="error-note">{error}</p> : null}
 
       <div className="editor-grid">
+        <div className="preview-column">
+          <div className="preview-frame">
+            <CardView
+              template={shown}
+              state={state}
+              interactive
+              selectedId={selected}
+              onSelect={setSelected}
+              onImageGesture={() => note("image")}
+              onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
+            />
+          </div>
+          <p className="hint">{text("livePreview")}</p>
+        </div>
         <div className="editor-stack">
         <div className="editor-form">
+          <div className="desk-tabs" role="tablist">
+            {([
+              ["details", "tab_details"],
+              ["ask", "tab_ask"],
+              ["style", "tab_stylefonts"],
+              ["export", "tab_export"],
+            ] as const).map(([id, key]) => (
+              <button key={id} type="button" role="tab" aria-selected={desk === id} className={desk === id ? "is-on" : ""} onClick={() => setDesk(id)}>
+                {text(key)}
+              </button>
+            ))}
+          </div>
+          <div className="inline-actions">
+            <button type="button" disabled={steps.undo === 0} onClick={undoCard}>{text("undo")}</button>
+            <button type="button" disabled={steps.redo === 0} onClick={redoCard}>{text("redo")}</button>
+            <button type="button" onClick={() => {
+              const link = `${window.location.origin}/editor/${template.id}?d=${encodeCardLink(cardLinkFromState(state))}`;
+              void navigator.clipboard.writeText(link);
+              setChangeNote(text("linkCopied"));
+            }}>{text("copyLink")}</button>
+          </div>
+          <div hidden={desk !== "ask"}>
           <ChangeAsk
             templateId={template.id}
             onUndo={undoCard}
@@ -424,6 +456,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
               if (patch.accent !== undefined) setAccent(patch.accent);
               if (patch.tint !== undefined) setTint(patch.tint);
               if (patch.font !== undefined) setFont(patch.font);
+              if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
               if (patch.align) setAlign(patch.align);
               if (patch.ornament) setOrnament(patch.ornament);
               if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
@@ -437,12 +470,17 @@ export function EditorClient({ template, initial }: { template: Template; initia
               setChangeNote("Updated this card.");
             }}
           />
+          </div>
+          {desk === "style" ? (["fonts", "colors", "style", "extras"] as const).map((part) => (
           <LookPanel
+            key={part}
+            part={part}
             textColor={globalColor}
             accent={accent}
             tint={tint}
             paper={preset}
             font={font}
+            fontWeight={fontWeight}
             scale={scale}
             frame={frame}
             ornament={ornament}
@@ -461,7 +499,8 @@ export function EditorClient({ template, initial }: { template: Template; initia
             onAccent={(color) => { note(); setAccent(color); }}
             onTint={(color) => { note(); setTint(color); }}
             onPaper={(id) => { note(); setPreset(id); }}
-            onFont={(next) => { note(); setFont(next); }}
+            onFont={(family, weight) => { note(); setFont(family); setFontWeight(weight); }}
+            onMatch={() => { note(); setGlobalColor(matchInk(preset, template.art)); }}
             onScale={(next) => { note("scale"); setScale(next); }}
             onFrame={(next) => { note(); setFrame(next); }}
             onOrnament={(next) => { note(); setOrnament(next); }}
@@ -475,6 +514,23 @@ export function EditorClient({ template, initial }: { template: Template; initia
             onUpload={() => document.getElementById("card-photo-input")?.click()}
             onRemove={(id) => { note(); setImages((current) => current.filter((item) => item.id !== id)); }}
           />
+          )) : null}
+          <div hidden={desk !== "details"}>
+          <DetailsPane
+            template={template}
+            values={values}
+            nusach={nusach}
+            overrides={overrides}
+            showAll={showAll}
+            onShowAll={setShowAll}
+            onValue={(key, value) => { note(key); setValues((current) => ({ ...current, [key]: value })); }}
+            onLine={(id, value) => { note(`line:${id}`); setOverrides((current) => ({ ...current, [id]: { ...current[id], text: value, hidden: false } })); }}
+            onHide={(id) => { note(); setOverrides((current) => ({ ...current, [id]: { ...current[id], hidden: !current[id]?.hidden } })); }}
+          />
+          <button className="btn solid download-cta" type="button" disabled={busy !== null} onClick={() => download("png")}>
+            {busy === "png" ? "…" : text("downloadCta")}
+          </button>
+          {showAll ? <>
           <label>
             <span>Nusach of the wording</span>
             <select value={nusach} onChange={(event) => changeNusach(event.target.value as Nusach)}>
@@ -683,10 +739,29 @@ export function EditorClient({ template, initial }: { template: Template; initia
             {pictureNote ? <p className="form-note">{pictureNote}</p> : null}
             {changeNote ? <p className="form-note">{changeNote} Undo puts the previous card back.</p> : null}
           </div>
-          <div className="inline-actions">
-            <button type="button" disabled={steps.undo === 0} onClick={undoCard}>Undo</button>
-            <button type="button" disabled={steps.redo === 0} onClick={redoCard}>Redo</button>
+          </> : null}
           </div>
+          {desk === "export" ? <div>
+            <div className="download-bar">
+              <button type="button" disabled={busy !== null} onClick={() => download("png")}>{text("png")}</button>
+              <button type="button" disabled={busy !== null} onClick={() => download("pdf")}>{text("pdf")}</button>
+            </div>
+            {readyFile && readyFile.mime !== "video/mp4" ? <SendWhatsApp file={readyFile} templateId={template.id} /> : null}
+            <StatusPhone
+              templateId={template.id}
+              name={designName(template.name, locale)}
+              state={state}
+              music={music}
+              videoStyle={videoStyle}
+              hold={!soundtrackReady}
+              onMusic={(id) => {
+                musicPinned.current = true;
+                setMusic(id);
+              }}
+            still={<CardView template={shown} state={state} />}
+          />
+          </div> : null}
+          <div hidden={desk !== "ask"}>
           <CardHelper
             templateId={template.id}
             state={state}
@@ -721,6 +796,7 @@ export function EditorClient({ template, initial }: { template: Template; initia
               if (patch.accent !== undefined) setAccent(patch.accent);
               if (patch.tint !== undefined) setTint(patch.tint);
               if (patch.font !== undefined) setFont(patch.font);
+              if (patch.fontWeight === 300 || patch.fontWeight === 400 || patch.fontWeight === 700) setFontWeight(patch.fontWeight);
               if (patch.align) setAlign(patch.align);
               if (patch.ornament) setOrnament(patch.ornament);
               if (patch.overrides) {
@@ -732,36 +808,9 @@ export function EditorClient({ template, initial }: { template: Template; initia
               }
             }}
           />
+          </div>
         </div>
         <CardExtras template={template} state={state} />
-        </div>
-
-        <div className="preview-column">
-          <div className="preview-frame">
-            <CardView
-              template={shown}
-              state={state}
-              interactive
-              selectedId={selected}
-              onSelect={setSelected}
-              onImageGesture={() => note("image")}
-              onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
-            />
-          </div>
-          <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
-          <StatusPhone
-            templateId={template.id}
-            name={designName(template.name, locale)}
-            state={state}
-            music={music}
-            videoStyle={videoStyle}
-            hold={!soundtrackReady}
-            onMusic={(id) => {
-              musicPinned.current = true;
-              setMusic(id);
-            }}
-            still={<CardView template={shown} state={state} />}
-          />
         </div>
       </div>
     </div>

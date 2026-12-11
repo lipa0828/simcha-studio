@@ -36,6 +36,7 @@ const CATEGORY_WORDS: { slug: string; words: string[] }[] = [
   { slug: "vach-nacht", words: ["vach", "וואך"] },
   { slug: "bris", words: ["bris", "ברית"] },
   { slug: "pidyon-haben", words: ["pidyon", "פדיון"] },
+  { slug: "shabbos-schedule", words: ["shabbos schedule", "schedule", "לוח שבת", "זמנים"] },
   { slug: "kiddush", words: ["kiddush", "girl", "קידוש", "בת"] },
   { slug: "upsherin", words: ["upsherin", "אפשערן"] },
   { slug: "bar-mitzvah", words: ["bar mitzvah", "בר מצוה"] },
@@ -267,6 +268,7 @@ export function guideValues(fields: string[], answers: GuideAnswers): Record<str
 const YIDDISH_BODY: Record<string, string> = {
   "shalom-zachor": "מיר לאדן אייך אריין\nצום שלום זכר\nפון אונזער זון למזל טוב",
   "vach-nacht": "מיר בעטן אייך צו קומען\nצום וואך נאכט\nאון צו קריאת שמע\nביים תינוק",
+  "shabbos-schedule": "שבת שלום\nהדלקת נרות\nמנחה מעריב און שחרית",
   bris: "מיר לאדן אייך אריין\nצום ברית פון אונזער זון\nשיכנס לבריתו של אברהם אבינו",
   "pidyon-haben": "מיר לאדן אייך אריין\nצום פדיון הבן\nפון אונזער בכור",
   kiddush: "מיר לאדן אייך אריין\nצום קידוש\nלכבוד אונזער טאכטער",

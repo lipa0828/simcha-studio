@@ -210,6 +210,15 @@ const wording: Record<string, Record<string, NusachText>> = {
     names: same("משפחת {family}"),
     free,
   },
+  "shabbos-schedule": {
+    kicker: n("שבת שלום", "לוח השבת", ""),
+    title: same("לוח שבת"),
+    body: n("הדלקת נרות\nמנחה\nמעריב\nשחרית\nקידוש", "הדלקת נרות\nמנחה וקבלת שבת\nשחרית", "הדלקת נרות\nשחרית"),
+    detail: n("פרשת {parsha}\n{hebrewDate}\nהדלקה {time}", "פרשת {parsha}\nהדלקה {time}", "{parsha}\n{time}"),
+    place: n("{shul}\n{place}\n{address}", "{shul}\n{address}", "{address}"),
+    names: same("{free1}"),
+    free,
+  },
   "yom-tov": {
     kicker: n("מועדים לשמחה", "חג שמח", ""),
     title: same("יום טוב"),
@@ -238,6 +247,7 @@ export const CATEGORY_FIELDS: Record<string, string[]> = {
   chanukah: ["family", "hebrewDate", "time", "place", "address", "free1"],
   purim: ["family", "hebrewDate", "time", "place", "address", "free1"],
   "yom-tov": ["family", "hebrewDate", "time", "place", "address", "free1"],
+  "shabbos-schedule": ["shul", "parsha", "hebrewDate", "time", "place", "address", "free1"],
 };
 
 const labels: Record<string, string> = {

@@ -70,6 +70,7 @@ export async function POST(request: Request) {
       accent: source.accent,
       tint: source.tint,
       font: source.font,
+      fontWeight: source.fontWeight,
       align: source.align,
       ornament: source.ornament,
     });

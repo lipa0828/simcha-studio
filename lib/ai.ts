@@ -171,6 +171,7 @@ const categoryWords: { slug: string; words: string[] }[] = [
   { slug: "vach-nacht", words: ["vach nacht", "vach-nacht", "וואך נאכט", "vachnacht"] },
   { slug: "bris", words: ["bris", "brist", "ברית"] },
   { slug: "pidyon-haben", words: ["pidyon", "פדיון"] },
+  { slug: "shabbos-schedule", words: ["shabbos schedule", "shabbos times", "לוח שבת"] },
   { slug: "kiddush", words: ["kiddush", "it's a girl", "its a girl", "girl", "קידוש", "בת"] },
   { slug: "upsherin", words: ["upsherin", "opshiren", "אפשערן", "upsheren"] },
   { slug: "bar-mitzvah", words: ["bar mitzvah", "bar-mitzvah", "בר מצוה", "barmitzvah"] },

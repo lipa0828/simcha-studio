@@ -19,6 +19,7 @@ export type CardPatch = {
   accent?: string | null;
   tint?: string | null;
   font?: string | null;
+  fontWeight?: number | null;
   align?: "center" | "start" | "end";
   ornament?: "none" | "rule" | "dots" | "leaves";
   removeLines?: string[];
@@ -117,6 +118,7 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
   if (typeof source.tint === "string" && /^#[0-9a-fA-F]{6}$/.test(source.tint)) patch.tint = source.tint;
   if (source.font === null) patch.font = null;
   if (typeof source.font === "string" && fonts.has(source.font)) patch.font = source.font;
+  if (source.fontWeight === 300 || source.fontWeight === 400 || source.fontWeight === 700) patch.fontWeight = source.fontWeight;
   if (source.align === "center" || source.align === "start" || source.align === "end") patch.align = source.align;
   if (source.ornament === "none" || source.ornament === "rule" || source.ornament === "dots" || source.ornament === "leaves") patch.ornament = source.ornament;
   if (Array.isArray(source.removeLines)) {

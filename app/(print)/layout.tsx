@@ -2,7 +2,7 @@ import "./print.css";
 
 const readyScript = `
 (async () => {
-  const families = ["Frank Ruhl Libre","Suez One","Heebo","Noto Serif Hebrew","Bellefair","David Libre","Noto Rashi Hebrew"];
+  const families = ["Frank Ruhl Libre","Suez One","Heebo","Noto Serif Hebrew","Bellefair","David Libre","Noto Rashi Hebrew","Gveret Levin","Miriam Libre","Secular One","Bona Nova","Cardo","Lunasima","Playpen Sans Hebrew","Karantina","Alef","Solitreo","Amatic SC"];
   try {
     await Promise.all(families.map((family) => document.fonts.load('16px "' + family + '"')));
     await document.fonts.ready;

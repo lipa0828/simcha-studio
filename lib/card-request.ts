@@ -50,6 +50,7 @@ export function cleanCardState(input: {
   accent?: unknown;
   tint?: unknown;
   font?: unknown;
+  fontWeight?: unknown;
   align?: unknown;
   ornament?: unknown;
 }): CardState {
@@ -80,6 +81,7 @@ export function cleanCardState(input: {
     accent: input.accent === null ? null : hex(input.accent),
     tint: input.tint === null ? null : hex(input.tint),
     font: input.font === null ? null : typeof input.font === "string" && fonts.has(input.font) ? input.font : undefined,
+    fontWeight: input.fontWeight === 300 || input.fontWeight === 400 || input.fontWeight === 700 ? input.fontWeight : undefined,
     align: input.align === "start" || input.align === "end" || input.align === "center" ? input.align : undefined,
     ornament: input.ornament === "none" || input.ornament === "rule" || input.ornament === "dots" || input.ornament === "leaves" ? input.ornament : undefined,
   };

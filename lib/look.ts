@@ -35,7 +35,64 @@ export const LOOK_PAPERS = [
   { id: "minimal", swatch: "#f7f4ef" },
 ] as const;
 
-export const LOOK_FONTS = ["Frank Ruhl Libre", "David Libre", "Suez One", "Heebo"] as const;
+export const LOOK_FONTS: { family: string; weight: number; label: string }[] = [
+  { family: "Gveret Levin", weight: 400, label: "Gveret Levin" },
+  { family: "Bellefair", weight: 400, label: "Bellefair" },
+  { family: "Frank Ruhl Libre", weight: 300, label: "Frank Ruhl Light" },
+  { family: "Frank Ruhl Libre", weight: 400, label: "Frank Ruhl" },
+  { family: "Frank Ruhl Libre", weight: 700, label: "Frank Ruhl Bold" },
+  { family: "Noto Rashi Hebrew", weight: 400, label: "Noto Rashi" },
+  { family: "Noto Serif Hebrew", weight: 400, label: "Noto Serif" },
+  { family: "David Libre", weight: 400, label: "David Libre" },
+  { family: "Miriam Libre", weight: 400, label: "Miriam Libre" },
+  { family: "Suez One", weight: 400, label: "Suez One" },
+  { family: "Secular One", weight: 400, label: "Secular One" },
+  { family: "Bona Nova", weight: 400, label: "Bona Nova" },
+  { family: "Cardo", weight: 400, label: "Cardo" },
+  { family: "Lunasima", weight: 400, label: "Lunasima" },
+  { family: "Playpen Sans Hebrew", weight: 400, label: "Playpen Sans" },
+  { family: "Karantina", weight: 400, label: "Karantina" },
+  { family: "Alef", weight: 400, label: "Alef" },
+  { family: "Solitreo", weight: 400, label: "Solitreo" },
+  { family: "Amatic SC", weight: 400, label: "Amatic" },
+];
+
+const DARK_PAPERS = new Set(["navy-gold", "foil-navy", "midnight-ink", "plum-gold", "emerald-gold"]);
+
+export function matchInk(preset: string | null | undefined, art?: { kind: string; src?: string; preset?: string }): string {
+  if (art?.kind === "photo" && art.src?.includes("espresso")) return "#f7f1e4";
+  const paper = preset || (art?.kind === "panel" ? art.preset : "");
+  if (paper && DARK_PAPERS.has(paper)) return "#f7f1e4";
+  if (paper === "blush-frame") return "#6e2c3a";
+  if (paper === "soft-blue" || paper === "watercolor") return "#1c3a4a";
+  if (paper === "olive-cloth") return "#243024";
+  return "#3a2a1c";
+}
+
+export function fontByWords(message: string): { family: string; weight: number } | null {
+  const folded = message.toLowerCase();
+  if (/gveret|גוורת/.test(folded)) return { family: "Gveret Levin", weight: 400 };
+  if (/bellefair/.test(folded)) return { family: "Bellefair", weight: 400 };
+  if (/playpen/.test(folded)) return { family: "Playpen Sans Hebrew", weight: 400 };
+  if (/rashi|רשי/.test(folded)) return { family: "Noto Rashi Hebrew", weight: 400 };
+  if (/solitreo/.test(folded)) return { family: "Solitreo", weight: 400 };
+  if (/karantina/.test(folded)) return { family: "Karantina", weight: 400 };
+  if (/amatic/.test(folded)) return { family: "Amatic SC", weight: 400 };
+  if (/secular/.test(folded)) return { family: "Secular One", weight: 400 };
+  if (/miriam|מרים/.test(folded)) return { family: "Miriam Libre", weight: 400 };
+  if (/david/.test(folded)) return { family: "David Libre", weight: 400 };
+  if (/suez/.test(folded)) return { family: "Suez One", weight: 400 };
+  if (/lunasima/.test(folded)) return { family: "Lunasima", weight: 400 };
+  if (/cardo/.test(folded)) return { family: "Cardo", weight: 400 };
+  if (/bona/.test(folded)) return { family: "Bona Nova", weight: 400 };
+  if (/\balef\b|אלף/.test(folded)) return { family: "Alef", weight: 400 };
+  if (/frank|פרנק/.test(folded)) {
+    if (/bold|בולד/.test(folded)) return { family: "Frank Ruhl Libre", weight: 700 };
+    if (/light|לייט/.test(folded)) return { family: "Frank Ruhl Libre", weight: 300 };
+    return { family: "Frank Ruhl Libre", weight: 400 };
+  }
+  return null;
+}
 
 export const LOOK_STICKERS = [
   { id: "kiddush-cup", src: "/stickers/kiddush-cup.svg" },
