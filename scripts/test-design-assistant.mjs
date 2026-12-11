@@ -289,7 +289,7 @@ async function main() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ templateId: "wd-pic-ivory-roses", message: "make teh full backgroung red" }),
     })).json();
-    assert(redBg.refused !== true && redBg.patch?.photoTint?.color === "#9B1B1E" && redBg.patch?.globalColor === "#FAF5EB", `full background red should tint the photo, got ${JSON.stringify(redBg.patch)} ${redBg.reply}`);
+    assert(redBg.refused !== true && redBg.patch?.photoTint?.color === "#9B1B1E" && redBg.patch?.globalColor === "#2B2118" && !redBg.patch?.background, `full background red should tint only the photo and keep dark ink, got ${JSON.stringify(redBg.patch)} ${redBg.reply}`);
     assert(!/^done\.?$/i.test(redBg.reply || ""), "a visible tint is not reported as Done");
     const pdfHelp = await (await fetch(`${base}/api/assist`, {
       method: "POST",

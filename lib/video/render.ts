@@ -28,7 +28,7 @@ async function setCapture(page: Page, mode: CaptureMode, lineId?: string): Promi
         card.style.visibility = showPlate ? "hidden" : "visible";
         card.style.background = mode === "line" ? "transparent" : "";
         card.style.boxShadow = mode === "line" ? "none" : "";
-        card.querySelectorAll(".card-photo, .card-scrim, .card-frame, .card-photo-tint, .card-tint, .torn-sheet, .paper-grain").forEach((node) => {
+        card.querySelectorAll(".card-bleed, .card-photo, .card-scrim, .card-frame, .card-photo-tint, .card-tint, .torn-sheet, .paper-grain").forEach((node) => {
           (node as HTMLElement).style.visibility = mode === "line" ? "hidden" : "";
         });
       }

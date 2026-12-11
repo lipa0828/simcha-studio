@@ -166,7 +166,7 @@ async function fetchAllowedImage(imageUrl: string, baseUrl: string): Promise<Buf
   const host = parsed.hostname.toLowerCase();
   const allowed = host === api.hostname.toLowerCase() || host === "x.ai" || host.endsWith(".x.ai");
   if (parsed.protocol !== "https:" || !allowed) return null;
-  const image = await fetch(parsed, { signal: AbortSignal.timeout(30000), redirect: "error" });
+  const image = await fetch(parsed, { signal: AbortSignal.timeout(30000), redirect: "follow" });
   if (!image.ok) return null;
   const type = image.headers.get("content-type") || "";
   if (!type.startsWith("image/")) return null;

@@ -14,19 +14,22 @@ function plateTone(template: Template): "light" | "dark" {
   return template.art.overlay === "cream-wash" || template.art.overlay === "center-light" ? "light" : "dark";
 }
 
-function VideoPlate({ template, tint }: { template: Template; tint?: PhotoTint | null }) {
+function VideoPlate({ template, src, tint }: { template: Template; src?: string | null; tint?: PhotoTint | null }) {
   const tone = plateTone(template);
   if (template.art.kind === "photo") {
     const strength = tint?.strength ?? 0.78;
+    const photo = src || template.art.bgImage || template.art.src;
     return (
       <div className={`video-plate tone-${tone}`} data-plate>
-        <img src={template.art.bgImage || template.art.src} alt="" />
-        {tint ? (
-          <>
-            <div className="card-photo-tint is-multiply" style={{ background: tint.color, opacity: strength }} />
-            <div className="card-photo-tint is-color" style={{ background: tint.color, opacity: strength * 0.72 }} />
-          </>
-        ) : null}
+        <div className="card-bleed">
+          <img src={photo} alt="" />
+          {tint ? (
+            <>
+              <div className="card-photo-tint is-multiply" style={{ background: tint.color, opacity: strength }} />
+              <div className="card-photo-tint is-color" style={{ background: tint.color, opacity: strength * 0.72 }} />
+            </>
+          ) : null}
+        </div>
         <div className="video-plate-shade" />
       </div>
     );
@@ -65,7 +68,7 @@ export default async function RenderPage({
   if (mode === "video") {
     return (
       <main className="video-stage">
-        <VideoPlate template={template} tint={job.state.photoTint} />
+        <VideoPlate template={template} src={job.state.background} tint={job.state.photoTint} />
         <div className="video-card-slot">
           <CardView template={template} state={job.state} />
         </div>

@@ -50,7 +50,8 @@ body:has(.video-stage) { margin: 0; overflow: hidden; background: transparent; }
   filter: blur(22px) saturate(1.08);
 }
 .video-plate.tone-light .video-plate-fill { filter: blur(18px) saturate(1.02) brightness(1.04); }
-.video-plate-shade { position: absolute; inset: 0; }
+.video-plate .card-bleed { z-index: 0; }
+.video-plate-shade { position: absolute; inset: 0; z-index: 1; }
 .video-plate.tone-dark .video-plate-shade {
   background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.55) 78%);
 }

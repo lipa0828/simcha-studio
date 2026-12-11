@@ -65,7 +65,7 @@ function systemPrompt(template: Template): string {
       : "This card has one photograph. Do not set preset and do not invent an image URL.",
     "The customer may write in English, Hebrew, or Yiddish. Follow the instruction in that language. Do not refuse a card edit because it is not English.",
     "Inside the editor, a request about names, wording, translation, size, color, font, pictures, spacing, or layout is a card edit. Set intent to card.",
-    "If the card is a photograph from /cards, hasPhotoBackground is true. A full background color is photoTint {color, strength: 0.78} plus globalColor #FAF5EB when that color is dark. Never reply with only Done. Never set preset on a photograph.",
+    "If the card is a photograph from /cards, hasPhotoBackground is true. A change to the silk, flowers, ribbon, seal, or full background is an edit of that photograph, not a new sticker and not a preset. photoTint is only a fallback wash on the photograph. Never recolor the invitation paper or the Hebrew with that wash. Keep globalColor #2B2118 so the wording stays dark on the ivory paper. Never reply with only Done. Never set preset on a photograph.",
     INVITATION_RULES,
     "Example: שנה את שם המשפחה להורוביץ sets values.family to הורוביץ. טויש דעם משפחה נאמען צו הורוויץ does the same. Keep the name in the letters they used.",
     "Yiddish wording is Hebrew letters in an overrides text field. Do not add a new language mode.",
@@ -243,12 +243,14 @@ export function asksToRepaintPhoto(text: string): boolean {
   return /\b(make|turn|change|paint|colou?r) the\b.{0,48}\b(flower|rose|peony|leaf|leaves|seal|ribbon|botanical)\b|\b(flowers|roses|peonies) (red|pink|white|gold)\b/i.test(text);
 }
 
-function luminance(hex: string): number {
-  const n = Number.parseInt(hex.slice(1), 16);
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
-  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+/** A color or object change that belongs on the photograph, not on the wording. */
+export function asksToEditPhotograph(text: string): boolean {
+  if (asksToReplacePhoto(text)) return false;
+  if (fullBackgroundColor(text) || asksToRepaintPhoto(text)) return true;
+  const folded = fold(text);
+  const subject = /\b(silk|fabric|linen|ribbon|wax|seal|candle|prop|flower|flowers|rose|roses|peony|leaf|leaves|botanical|background|backgrou)\b/.test(folded);
+  const change = /\b(make|turn|change|paint|colou?r|tint|darken|lighten|red|blue|gold|pink|green|white|navy|black|dark)\b/.test(folded);
+  return subject && change;
 }
 
 export function fullBackgroundColor(text: string): { color: string; name: string } | null {
@@ -268,18 +270,27 @@ export async function assistCard(templateId: string, message: string, state: unk
   if (!template) return { reply: "That card is not on the shelf.", patch: null, refused: true, configured: assistantReady() };
   const text = plainText(message, 400);
   if (!text) return { reply: "Write a short request about this card.", patch: null, refused: false, configured: assistantReady() };
-  const wash = fullBackgroundColor(text);
-  if (wash && isPhotoCard(template)) {
-    return tintReply(template, wash, /\b(solid|plain)\b/.test(fold(text)));
-  }
-  if (isPhotoCard(template) && asksToRepaintPhoto(text) && !asksToReplacePhoto(text)) {
-    const edited = await tryRepaint(template, text);
-    if (edited) return edited;
-    if (aiConfig().apiKey) {
-      const color = namedColor(text) || { color: "#9B1B1E", name: "deep red" };
-      return tintReply(template, color, false, `The photograph on ${template.name} stays. Image editing is not available with this key, so I washed the picture ${color.name} instead.`);
+  if (isPhotoCard(template) && asksToEditPhotograph(text)) {
+    const cfg = aiConfig();
+    const canEdit = Boolean(cfg.apiKey && cfg.imageModel && !aiMockEnabled());
+    if (canEdit) {
+      const edited = await tryRepaint(template, text, state);
+      if (edited) return edited;
     }
-    return { reply: photoKeepReply(template), patch: null, refused: false, configured: assistantReady() };
+    const wash = fullBackgroundColor(text) || (/\b(silk|fabric|background|backgrou)\b/.test(fold(text)) ? namedColor(text) : null);
+    if (wash) {
+      const fallback = canEdit
+        ? `The image editor could not repaint the photograph, so I tinted only the silk ${wash.name}. The invitation paper stays ivory and the wording stays dark.`
+        : undefined;
+      return tintReply(template, wash, /\b(solid|plain)\b/.test(fold(text)), fallback);
+    }
+    if (asksToRepaintPhoto(text)) {
+      if (canEdit) {
+        const color = namedColor(text) || { color: "#9B1B1E", name: "deep red" };
+        return tintReply(template, color, false, `The photograph on ${template.name} stays. The image editor did not return a new picture, so I tinted only the silk ${color.name}. The invitation paper stays ivory and the wording stays dark.`);
+      }
+      return { reply: photoKeepReply(template), patch: null, refused: false, configured: assistantReady() };
+    }
   }
   if (isNonCardIntent(text)) {
     return {
@@ -360,15 +371,18 @@ function cardFacts(template: Template, state: unknown): string {
   ].join(" ");
 }
 
+function inkOnPaper(template: Template, color: string): Pick<CardPatch, "globalColor" | "overrides"> {
+  const overrides: NonNullable<CardPatch["overrides"]> = {};
+  for (const block of template.blocks) overrides[block.id] = { color };
+  return { globalColor: color, overrides };
+}
+
 function tintReply(template: Template, wash: { color: string; name: string }, solid: boolean, reply?: string): AssistResult {
-  const dark = luminance(wash.color) < 0.55;
-  const ink = dark ? "ivory" : "espresso";
   return {
-    reply: reply || `Tinted the full background ${wash.name} and switched the wording to ${ink} so it stands out.`,
+    reply: reply || `Tinted only the silk background ${wash.name}. The invitation paper stays ivory, and the Hebrew stays dark so it stays easy to read.`,
     patch: validateCardPatch(template, {
       photoTint: { color: wash.color, strength: solid ? 0.92 : 0.78 },
-      globalColor: dark ? "#FAF5EB" : "#2A2118",
-      accent: dark ? "#F5D99B" : wash.color,
+      ...inkOnPaper(template, "#2B2118"),
     }),
     refused: false,
     configured: true,
@@ -404,16 +418,31 @@ function spoken(reply: string, patch: CardPatch | null): string {
   return "Updated this card.";
 }
 
-async function tryRepaint(template: Template, text: string): Promise<AssistResult | null> {
+function currentPhoto(template: Template, state: unknown): string {
+  const row = state && typeof state === "object" ? (state as { background?: unknown }) : {};
+  if (typeof row.background === "string" && (/^\/cards\/[a-z0-9-]+\.jpe?g$/.test(row.background) || /^\/api\/card-media\/[a-f0-9]{32}\.(png|jpe?g|webp)$/.test(row.background))) {
+    return row.background;
+  }
+  return template.art.kind === "photo" ? template.art.bgImage || template.art.src : "";
+}
+
+async function tryRepaint(template: Template, text: string, state: unknown): Promise<AssistResult | null> {
   if (template.art.kind !== "photo") return null;
-  const src = template.art.bgImage || template.art.src;
+  const src = currentPhoto(template, state);
   const bytes = await editCardPhoto(src, text);
   if (!bytes) return null;
   const saved = saveCardMedia(bytes);
-  if (!saved) return null;
+  if (!saved) {
+    console.error("[photo-edit] the edited image could not be stored");
+    return null;
+  }
   return {
-    reply: `Repainted the photograph on ${template.name}. The wording stayed put.`,
-    patch: validateCardPatch(template, { background: saved.src }),
+    reply: `Repainted the photograph on ${template.name}. The center invitation paper stays blank, and the Hebrew stays dark on it.`,
+    patch: validateCardPatch(template, {
+      background: saved.src,
+      photoTint: null,
+      ...inkOnPaper(template, "#2B2118"),
+    }),
     refused: false,
     configured: true,
   };
@@ -423,12 +452,10 @@ function revealPhotoColor(template: Template, text: string, patch: CardPatch): C
   if (!isPhotoCard(template) || patch.photoTint || !patch.globalColor) return patch;
   const asked = fullBackgroundColor(text) || (/\b(backgrou|tint|colou?r)\b/.test(fold(text)) ? namedColor(text) || { color: patch.globalColor, name: "that color" } : null);
   if (!asked) return patch;
-  const dark = luminance(asked.color) < 0.55;
   return {
     ...patch,
     photoTint: { color: asked.color, strength: /\b(solid|plain)\b/.test(fold(text)) ? 0.92 : 0.78 },
-    globalColor: dark ? "#FAF5EB" : patch.globalColor,
-    accent: dark ? "#F5D99B" : patch.accent,
+    ...inkOnPaper(template, "#2B2118"),
   };
 }
 

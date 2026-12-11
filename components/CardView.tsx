@@ -72,17 +72,21 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
         ["--photo-tint" as string]: state.photoTint?.color,
       }}
     >
-      {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
+      {bleed || state.photoTint ? (
+        <div className="card-bleed">
+          {bleed ? <img className="card-photo" src={bleed} alt="" draggable={false} /> : null}
+          {state.photoTint ? (
+            <>
+              <div className="card-photo-tint is-multiply" style={{ background: state.photoTint.color, opacity: state.photoTint.strength ?? 0.78 }} />
+              <div className="card-photo-tint is-color" style={{ background: state.photoTint.color, opacity: (state.photoTint.strength ?? 0.78) * 0.72 }} />
+            </>
+          ) : null}
+        </div>
+      ) : null}
       {spot ? <i className="card-pin" style={{ left: `${spot.x}%`, top: `${spot.y}%` }} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
       {state.tint ? <div className="card-tint" style={{ background: state.tint }} /> : null}
-      {state.photoTint ? (
-        <>
-          <div className="card-photo-tint is-multiply" style={{ background: state.photoTint.color, opacity: state.photoTint.strength ?? 0.78 }} />
-          <div className="card-photo-tint is-color" style={{ background: state.photoTint.color, opacity: (state.photoTint.strength ?? 0.78) * 0.72 }} />
-        </>
-      ) : null}
       <div className="card-scrim" />
       <div className="card-frame" />
       {state.ornament && state.ornament !== "none" ? (
