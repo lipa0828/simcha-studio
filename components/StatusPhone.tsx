@@ -32,13 +32,11 @@ export function StatusPhone({
   const [phase, setPhase] = useState("");
   const [file, setFile] = useState<Ready | null>(null);
   const [src, setSrc] = useState("");
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const [error, setError] = useState("");
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
-  const track = MUSIC_TRACKS.find((item) => item.id === music);
 
   useEffect(() => {
     if (hold) return;
@@ -92,7 +90,7 @@ export function StatusPhone({
         setSrc(url);
         setFile({ blob, filename: `${templateId}-status.mp4`, mime: "video/mp4" });
         setProgress(0);
-        setPaused(false);
+        setPaused(true);
       } catch (err) {
         if (!cancel) setError(err instanceof Error ? err.message : "The video could not be rendered.");
       }
@@ -109,26 +107,16 @@ export function StatusPhone({
     };
   }, [src]);
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (src || paused || !track?.src) {
-      audio.pause();
-      return;
-    }
-    audio.src = track.src;
-    void audio.play().catch(() => undefined);
-  }, [src, paused, track?.src]);
-
-  function toggle() {
+  function togglePreview() {
     const video = videoRef.current;
-    if (video && src) {
-      if (video.paused) void video.play();
-      else video.pause();
-      setPaused(video.paused);
+    if (!video || !src) return;
+    if (video.paused) {
+      void video.play();
+      setPaused(false);
       return;
     }
-    setPaused((value) => !value);
+    video.pause();
+    setPaused(true);
   }
 
   function download() {
@@ -141,7 +129,7 @@ export function StatusPhone({
 
   return (
     <div className="status-preview">
-      <div className="phone" onClick={toggle} role="button" tabIndex={0} aria-label={paused ? text("statusPlay") : text("statusPause")}>
+      <div className="phone">
         <div className="phone-screen">
           <div className="wa-progress" aria-hidden="true"><span style={{ width: `${Math.round((src ? progress : progress) * 100)}%` }} /></div>
           <div className="wa-top">
@@ -152,9 +140,9 @@ export function StatusPhone({
             <video
               ref={videoRef}
               src={src}
-              autoPlay
               loop
               playsInline
+              preload="metadata"
               onTimeUpdate={(event) => {
                 const video = event.currentTarget;
                 if (video.duration) setProgress(video.currentTime / video.duration);
@@ -165,10 +153,14 @@ export function StatusPhone({
           )}
         </div>
       </div>
-      <audio ref={audioRef} loop />
       {error ? <p className="error-note">{error}</p> : null}
       {!src && phase ? <p className="form-note">{phase}</p> : null}
       <div className="hero-actions">
+        {src ? (
+          <button type="button" className="btn ghost" onClick={togglePreview}>
+            {paused ? text("statusPlay") : text("statusPause")}
+          </button>
+        ) : null}
         <button type="button" className="btn solid" disabled={!file} onClick={download}>{text("statusDownload")}</button>
         {file ? <SendWhatsApp file={file} templateId={templateId} /> : null}
       </div>

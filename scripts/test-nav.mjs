@@ -77,6 +77,26 @@ async function openMenu(page, name) {
   assert(box.height > 40 && box.position === "fixed" && Number(box.z) >= 80, `menu should float above the page, got ${JSON.stringify(box)}`);
 }
 
+async function assertNoSound(page, label) {
+  const sound = await page.evaluate(() => {
+    const audios = [...document.querySelectorAll("audio")];
+    const videos = [...document.querySelectorAll("video")];
+    return {
+      audio: audios.length,
+      playing: audios.filter((node) => !node.paused && !node.muted).length + videos.filter((node) => node.autoplay || (!node.paused && !node.muted)).length,
+    };
+  });
+  assert(sound.audio === 0 && sound.playing === 0, `${label} should stay silent, got ${JSON.stringify(sound)}`);
+}
+
+async function assertSilent(page, url) {
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("main, .status-preview, .start-form, .live-page", { timeout: 20000 });
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  await assertNoSound(page, url);
+}
+
 async function main() {
   const { copyrightYear, rightsLine } = await import("../lib/copyright.ts");
   assert(copyrightYear(2026) === "2026", "2026 stays a single year");
@@ -157,6 +177,22 @@ async function main() {
       page.evaluate(() => document.querySelector(".cat-menu a[href='/c/bris']").click()),
     ]);
     assert(page.url().includes("/c/bris"), `touch menu opens bris, got ${page.url()}`);
+
+    await assertSilent(page, `${base}/editor/sz-midnight`);
+    await page.evaluate(() => {
+      document.querySelector(".phone")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      document.querySelector(".track-swap button")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await assertNoSound(page, "/editor/sz-midnight after a click");
+    await assertSilent(page, `${base}/start`);
+    const live = await (await fetch(`${base}/api/live`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-midnight", state: { values: {} } }),
+    })).json();
+    assert(live.path, "a live page can be opened for the silence check");
+    await assertSilent(page, `${base}${live.path}`);
 
     console.log("nav checks passed");
   } finally {
