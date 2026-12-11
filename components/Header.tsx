@@ -113,7 +113,8 @@ export function Header() {
               <circle cx="19" cy="6.2" r="1.1" fill="currentColor" />
               <circle cx="23" cy="8.5" r="1.1" fill="currentColor" />
             </svg>
-            <span>{locale === "yi" ? "חנוכה" : "חנוכה · Chanukah"}</span>
+            <span className="season-full">{locale === "yi" ? "חנוכה" : "חנוכה · Chanukah"}</span>
+            <span className="season-short">חנוכה</span>
           </Link>
         ) : null}
         <nav className="top-nav" aria-label="Primary">

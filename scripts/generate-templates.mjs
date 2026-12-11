@@ -25,7 +25,23 @@ const labels = {
   free: "Free line",
 };
 
-const order = ["kicker", "title", "body", "detail", "place", "names", "free"];
+const titleFirstCategories = new Set(["shabbos-schedule", "chanukah"]);
+const stackedOrder = ["kicker", "body", "title", "detail", "place", "names", "free"];
+const classicOrder = ["kicker", "title", "body", "detail", "place", "names", "free"];
+
+function blockOrder(category) {
+  return titleFirstCategories.has(category) ? classicOrder : stackedOrder;
+}
+
+function shiftedY(look) {
+  const title = look.title.y;
+  const body = look.body.y;
+  const gap = body - title;
+  return {
+    body: Math.round((title + gap * 0.42) * 10) / 10,
+    title: Math.round((body + gap * 0.08) * 10) / 10,
+  };
+}
 
 const wording = INVITATION;
 const fields = CATEGORY_FIELDS;
@@ -45,7 +61,7 @@ function line(id, spec) {
 
 function pack(positions, colors, fonts, sizes, extras = {}) {
   const out = {};
-  for (const id of order) {
+  for (const id of classicOrder) {
     out[id] = line(id, {
       y: positions[id],
       size: sizes[id],
@@ -284,12 +300,12 @@ const styles = {
   picture: {
     bucket: "floral",
     art: (src) => ({ kind: "photo", src, bgImage: src, overlay: "flatlay", ink: "dark" }),
-    look: pack(fullY, inkColors, inkFonts, displaySizes, { lineHeight: { title: 1.08 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
+    look: pack(fullY, inkColors, inkFonts, { ...displaySizes, body: 2.45, detail: 2.3, place: 2.2, names: 2.45 }, { lineHeight: { title: 1.05, body: 1.18 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
   },
   pictureLight: {
     bucket: "moody",
     art: (src) => ({ kind: "photo", src, bgImage: src, overlay: "flatlay", ink: "light" }),
-    look: pack(fullY, lightColors, moodyFonts, displaySizes, { tracking: { kicker: "0.14em" }, lineHeight: { title: 1.05 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
+    look: pack(fullY, lightColors, moodyFonts, { ...displaySizes, body: 2.45, detail: 2.3, place: 2.2, names: 2.45 }, { tracking: { kicker: "0.14em" }, lineHeight: { title: 1.05, body: 1.18 }, width: { title: 62, body: 60, detail: 58, place: 58, names: 60 } }),
   },
   candle: {
     bucket: "parchment",
@@ -509,11 +525,13 @@ const TEFILLIN = [
   ["tefillin-ivory", "Tefillin & Linen", "picture"],
   ["tefillin-navy", "Midnight Tefillin", "picture"],
 ];
-function placeInZone(blocks, zone) {
+function placeInZone(blocks, zone, titleFirst) {
   const [x0, y0, x1, y1] = zone.box;
   const center = ((x0 + x1) / 2) * 100;
   const width = Math.max(28, (x1 - x0) * 100 - 6);
-  const fracs = { kicker: 0.07, title: 0.2, body: 0.4, detail: 0.58, place: 0.74, names: 0.88, free: 0.96 };
+  const fracs = titleFirst
+    ? { kicker: 0.07, title: 0.2, body: 0.4, detail: 0.58, place: 0.74, names: 0.88, free: 0.96 }
+    : { kicker: 0.05, body: 0.2, title: 0.46, detail: 0.62, place: 0.74, names: 0.86, free: 0.96 };
   const top = y0 * 100;
   const span = (y1 - y0) * 100;
   return blocks.map((block) => {
@@ -526,7 +544,7 @@ function placeInZone(blocks, zone) {
       y: Math.round((top + span * frac) * 10) / 10,
       width: Math.round((block.id === "title" ? width : width - 2) * 10) / 10,
       color: soft ? zone.accent : zone.ink,
-      size: block.id === "title" ? (width < 36 ? 5.2 : 6.4) : block.size,
+      size: block.id === "title" ? (width < 36 ? 4.8 : 5.6) : block.id === "body" ? Math.min(block.size, 2.45) : block.size,
     };
   });
 }
@@ -591,7 +609,8 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
   const style = styles[styleKey];
   const words = wording[category];
   const blocks = [];
-  for (const blockId of order) {
+  const moved = titleFirstCategories.has(category) ? null : shiftedY(style.look);
+  for (const blockId of blockOrder(category)) {
     const spec = style.look[blockId];
     const nusach = words[blockId];
     if (!nusach) continue;
@@ -600,7 +619,7 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
       id: blockId,
       label: labels[blockId],
       x: 50,
-      y: spec.y,
+      y: moved && moved[blockId] != null ? moved[blockId] : spec.y,
       width: spec.width,
       align: "center",
       dir: "rtl",
@@ -615,7 +634,7 @@ const templates = designs.map(([id, category, name, styleKey, src, featured]) =>
   }
   const slug = String(id).includes("-pic-") ? String(id).split("-pic-")[1] : "";
   const zone = ZONES[slug];
-  const placed = zone ? placeInZone(blocks, zone) : blocks;
+  const placed = zone ? placeInZone(blocks, zone, titleFirstCategories.has(category)) : blocks;
   const art = style.art(src);
   if (zone && art.kind === "photo") {
     const [x0, y0, x1, y1] = zone.box;

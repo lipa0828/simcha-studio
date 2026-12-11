@@ -66,8 +66,9 @@ img { max-width: 100%; }
 .brand small { display: block; font-family: var(--hebrew); font-size: 0.78rem; color: #8a6a3b; letter-spacing: 0.04em; }
 .logo-mark { width: 42px; height: 42px; color: #2a2118; }
 .top-nav { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: 0.95rem; }
-.season-pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: #f4e7c4; color: #2a2118; border: 1px solid #c6a15b; font-family: "Frank Ruhl Libre", serif; }
-.season-pill svg { width: 22px; height: 22px; }
+.season-pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: #f4e7c4; color: #2a2118; border: 1px solid #c6a15b; font-family: "Frank Ruhl Libre", serif; white-space: nowrap; }
+.season-pill svg { width: 22px; height: 22px; flex: none; }
+.season-short { display: none; }
 .topbar:has(.season-pill) .top-nav { margin-left: 18px; }
 .top-nav a:hover { color: var(--gold-2); }
 .free-btn {
@@ -543,8 +544,8 @@ body[data-studio="editor"] .editor-form { gap: 18px; background: transparent; }
 .ask-column { min-width: 0; }
 .desk-tabs { overflow: visible; }
 .desk-tabs button { flex: 1 1 0; padding: 0 8px; font-size: 0.92rem; }
-.card-flow { position: absolute; z-index: 4; left: var(--zone-x, 14%); top: var(--zone-y, 14%); width: var(--zone-w, 72%); height: var(--zone-h, 74%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55em; padding: 7% 8%; box-sizing: border-box; overflow: hidden; text-align: center; }
-.card-flow .card-line { position: relative; left: auto; top: auto; width: 100%; transform: none; line-height: 1.25; }
+.card-flow { position: absolute; z-index: 4; left: var(--zone-x, 14%); top: var(--zone-y, 14%); width: var(--zone-w, 72%); height: var(--zone-h, 74%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.28em; padding: 4% 6%; box-sizing: border-box; overflow: hidden; text-align: center; }
+.card-flow .card-line { position: relative; left: auto; top: auto; width: 100%; transform: none; line-height: 1.2; }
 @media (min-width: 1024px) {
   body[data-studio="editor"] { overflow: hidden; }
   body[data-studio="editor"] .wrap { height: calc(100vh - 76px); overflow: hidden; padding-top: 12px; padding-bottom: 12px; display: flex; flex-direction: column; }
@@ -709,6 +710,9 @@ textarea { min-height: 88px; resize: vertical; }
   .preview-column { position: static; order: -1; }
 }
 @media (max-width: 720px) {
+  .season-full { display: none; }
+  .season-short { display: inline; }
+  .season-pill { padding: 0 10px; }
   .menu-toggle { display: inline-flex; }
   .top-nav { display: none; }
   .field-grid { grid-template-columns: 1fr; }
