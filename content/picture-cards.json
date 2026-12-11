@@ -58,5 +58,15 @@
     "file": "/cards/espresso-botanical.jpg",
     "name": "Espresso Botanical",
     "style": "pictureLight"
+  },
+  {
+    "file": "/cards/tefillin-ivory.jpg",
+    "name": "Tefillin & Linen",
+    "style": "picture"
+  },
+  {
+    "file": "/cards/tefillin-navy.jpg",
+    "name": "Midnight Tefillin",
+    "style": "picture"
   }
 ]

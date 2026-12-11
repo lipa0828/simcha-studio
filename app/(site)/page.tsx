@@ -25,7 +25,7 @@ export default async function HomePage() {
   const locale = await getLocale();
   const templates = shelfTemplates(getAllTemplates());
   const pictures = templates.filter((template) => template.id.includes("-pic-"));
-  const wall: typeof pictures = [];
+  const wall: typeof pictures = pictures.filter((template) => template.id.includes("-pic-tefillin"));
   const byCategory = new Map<string, typeof pictures>();
   for (const template of pictures) {
     const list = byCategory.get(template.category) || [];
@@ -36,7 +36,7 @@ export default async function HomePage() {
   for (let pass = 0; wall.length < 16 && pass < 3; pass += 1) {
     for (const category of categories) {
       const card = byCategory.get(category)?.[pass];
-      if (card) wall.push(card);
+      if (card && !wall.some((item) => item.id === card.id)) wall.push(card);
       if (wall.length >= 16) break;
     }
   }

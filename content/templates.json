@@ -27178,6 +27178,386 @@
     ]
   },
   {
+    "id": "bm-pic-tefillin-ivory",
+    "category": "bar-mitzvah",
+    "name": "Tefillin & Linen",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/tefillin-ivory.jpg",
+      "bgImage": "/cards/tefillin-ivory.jpg",
+      "overlay": "flatlay",
+      "ink": "dark",
+      "zone": {
+        "x": 30,
+        "y": 26,
+        "w": 43,
+        "h": 49
+      },
+      "plate": "cream"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "child",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "shul",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 51.5,
+        "y": 29.4,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 51.5,
+        "y": 35.8,
+        "width": 37,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "סעודת בר מצוה",
+          "ashkenaz": "סעודת בר מצוה",
+          "short": "סעודת בר מצוה",
+          "yi": "סעודת בר מצוה"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 51.5,
+        "y": 45.6,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי הבה״ח {child} נ״י לעול תורה ומצות\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי הבה״ח {child} נ״י לעול תורה ומצות",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nאז מיין זון הבה״ח {child} נ״י איז געווארן בר מצוה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 51.5,
+        "y": 54.4,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה {parsha}\nקבלת פנים {time}",
+          "ashkenaz": "{parsha}\n{time}",
+          "short": "{hebrewDate}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}\nקבלת פנים {time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 51.5,
+        "y": 62.3,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 51.5,
+        "y": 69.1,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#3B2A1E",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 51.5,
+        "y": 73,
+        "width": 35,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#B08D57",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bm-pic-tefillin-navy",
+    "category": "bar-mitzvah",
+    "name": "Midnight Tefillin",
+    "style": "floral",
+    "featured": true,
+    "free": true,
+    "aspect": {
+      "w": 3,
+      "h": 4
+    },
+    "art": {
+      "kind": "photo",
+      "src": "/cards/tefillin-navy.jpg",
+      "bgImage": "/cards/tefillin-navy.jpg",
+      "overlay": "flatlay",
+      "ink": "light",
+      "zone": {
+        "x": 27,
+        "y": 24,
+        "w": 46.5,
+        "h": 48.5
+      },
+      "plate": "dark"
+    },
+    "fields": [
+      "family",
+      "father",
+      "mother",
+      "av",
+      "mechutan",
+      "child",
+      "parsha",
+      "hebrewDate",
+      "time",
+      "shul",
+      "place",
+      "address",
+      "free1"
+    ],
+    "blocks": [
+      {
+        "id": "kicker",
+        "label": "Opening",
+        "x": 50.2,
+        "y": 27.4,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.35,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ב״ה",
+          "ashkenaz": "ב״ה",
+          "short": "ב״ה",
+          "yi": "ב״ה"
+        }
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "x": 50.2,
+        "y": 33.7,
+        "width": 40.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "David Libre",
+        "size": 6.4,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.08,
+        "nusach": {
+          "chassidish": "סעודת בר מצוה",
+          "ashkenaz": "סעודת בר מצוה",
+          "short": "סעודת בר מצוה",
+          "yi": "סעודת בר מצוה"
+        }
+      },
+      {
+        "id": "body",
+        "label": "Invitation",
+        "x": 50.2,
+        "y": 43.4,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי הבה״ח {child} נ״י לעול תורה ומצות\nאתכבד בזה להזמין את כל קרובי ידידי ומכירי\nלבוא להשתתף בשמחת",
+          "ashkenaz": "ברוב שבח והודאה להשי״ת\nבהגיע בני יקירי הבה״ח {child} נ״י לעול תורה ומצות",
+          "short": "",
+          "yi": "מיט גרויס לויב און דאנק צום אייבערשטן\nאיך בין מכבד אלע קרובים ידידים ומכירים\nצו קומען זיך מיטפרייען ביי מיין שמחה\nאז מיין זון הבה״ח {child} נ״י איז געווארן בר מצוה"
+        }
+      },
+      {
+        "id": "detail",
+        "label": "Date and time",
+        "x": 50.2,
+        "y": 52.1,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 2.75,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "שתתקיים אי״ה {parsha}\nקבלת פנים {time}",
+          "ashkenaz": "{parsha}\n{time}",
+          "short": "{hebrewDate}",
+          "yi": "וואס וועט פארקומען אי״ה\n{parsha}\nקבלת פנים {time}"
+        }
+      },
+      {
+        "id": "place",
+        "label": "Place and address",
+        "x": 50.2,
+        "y": 59.9,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Heebo",
+        "size": 2.6,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "באולם {place}\n{address}",
+          "ashkenaz": "{place}\n{address}",
+          "short": "{place}",
+          "yi": "אין זאל {place}\n{address}"
+        }
+      },
+      {
+        "id": "names",
+        "label": "Names",
+        "x": 50.2,
+        "y": 66.7,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Frank Ruhl Libre",
+        "size": 3.05,
+        "color": "#F4E7C4",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו\nחתן מו״ה {mechutan} הי״ו",
+          "ashkenaz": "המצפה לקבל פניכם באהבה\n{father}\nבן מו״ה {av} הי״ו",
+          "short": "{father}",
+          "yi": "מיט גרויס פרייד\n{father}\nבן ר׳ {av} הי״ו\nחתן ר׳ {mechutan} הי״ו"
+        }
+      },
+      {
+        "id": "free",
+        "label": "Free line",
+        "x": 50.2,
+        "y": 70.6,
+        "width": 38.5,
+        "align": "center",
+        "dir": "rtl",
+        "font": "Noto Rashi Hebrew",
+        "size": 2.45,
+        "color": "#C9A961",
+        "weight": 400,
+        "tracking": "0",
+        "lineHeight": 1.38,
+        "nusach": {
+          "chassidish": "{free1}",
+          "ashkenaz": "{free1}",
+          "short": "{free1}",
+          "yi": "{free1}"
+        }
+      }
+    ]
+  },
+  {
     "id": "bm-pic-kraft-linen",
     "category": "bar-mitzvah",
     "name": "Kraft and Linen",

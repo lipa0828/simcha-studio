@@ -469,7 +469,13 @@ const ZONES = {
   "shabbos-silver": { box: [0.27, 0.26, 0.73, 0.75], ink: "#3A3A3A", accent: "#8C8C8C", plate: "cream" },
   "navy-laurel": { box: [0.26, 0.24, 0.68, 0.78], ink: "#F4E7C4", accent: "#C9A961", plate: "dark" },
   "espresso-botanical": { box: [0.26, 0.24, 0.70, 0.78], ink: "#F6E7C8", accent: "#C9A961", plate: "dark" },
+  "tefillin-ivory": { box: [0.30, 0.26, 0.73, 0.75], ink: "#3B2A1E", accent: "#B08D57", plate: "cream" },
+  "tefillin-navy": { box: [0.27, 0.24, 0.735, 0.725], ink: "#F4E7C4", accent: "#C9A961", plate: "dark" },
 };
+const TEFILLIN = [
+  ["tefillin-ivory", "Tefillin & Linen", "picture"],
+  ["tefillin-navy", "Midnight Tefillin", "picture"],
+];
 function placeInZone(blocks, zone) {
   const [x0, y0, x1, y1] = zone.box;
   const center = ((x0 + x1) / 2) * 100;
@@ -493,7 +499,14 @@ function placeInZone(blocks, zone) {
 }
 const cardDir = join(root, "public", "cards");
 mkdirSync(cardDir, { recursive: true });
-writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify(PICTURES.map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
+writeFileSync(join(root, "content", "picture-cards.json"), JSON.stringify([...PICTURES, ...TEFILLIN].map(([slug, name, style]) => ({ file: `/cards/${slug}.jpg`, name, style })), null, 2) + "\n");
+for (const [slug, name, style] of TEFILLIN) {
+  if (!existsSync(join(cardDir, `${slug}.jpg`))) continue;
+  const id = `bm-pic-${slug}`;
+  if (taken.has(id)) continue;
+  taken.add(id);
+  designs.push([id, "bar-mitzvah", name, style, `/cards/${slug}.jpg`, true]);
+}
 for (const [category, prefix] of Object.entries(modernCategories)) {
   for (const [slug, name, style] of PICTURES) {
     if (!existsSync(join(cardDir, `${slug}.jpg`))) continue;
@@ -506,6 +519,7 @@ for (const [category, prefix] of Object.entries(modernCategories)) {
 
 function shelfRank(row) {
   const [id, , , styleKey, src] = row;
+  if (String(id).includes("-pic-tefillin")) return -2;
   if (String(id).includes("-pic-")) return -1;
   if (String(id).includes("-mod-")) return 0;
   if (typeof src === "string" && (src.includes("/art/flat-") || src.includes("/art/modern-"))) return 1;
