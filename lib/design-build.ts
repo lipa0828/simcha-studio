@@ -264,6 +264,11 @@ export type DesignSpec = {
   photoSrc?: string;
 };
 
+export function withPaper<T extends { art: { kind: string } }>(template: T, preset: string | null | undefined): T {
+  if (!preset || !isPreset(preset)) return template;
+  return { ...template, art: { kind: "panel", preset, overlay: "none" } };
+}
+
 export function isPreset(value: string): value is PanelPreset {
   return (PANEL_PRESETS as readonly string[]).includes(value);
 }

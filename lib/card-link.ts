@@ -1,6 +1,8 @@
 import { isPreset } from "./design-build";
+import { HEBREW_FONTS } from "./fields";
+import { isPlacedSrc } from "./placed-src";
 import { isMusicChoice, isVideoStyle, type MusicChoice, type VideoStyleId } from "./video/catalog";
-import type { Nusach, Overrides } from "./types";
+import type { CardImage, CardState, Nusach, Overrides } from "./types";
 
 export type CardLinkState = {
   values: Record<string, string>;
@@ -9,7 +11,38 @@ export type CardLinkState = {
   videoStyle?: VideoStyleId;
   music?: MusicChoice;
   conversationId?: string;
+  scale?: number;
+  globalColor?: string | null;
+  preset?: string | null;
+  accent?: string | null;
+  tint?: string | null;
+  font?: string | null;
+  align?: CardState["align"];
+  ornament?: CardState["ornament"];
+  frame?: CardState["frame"];
+  images?: CardImage[];
+  background?: string | null;
 };
+
+export function cardLinkFromState(state: CardState, extra?: Pick<CardLinkState, "videoStyle" | "music" | "conversationId">): CardLinkState {
+  return {
+    values: state.values,
+    nusach: state.nusach,
+    overrides: state.overrides,
+    scale: state.scale,
+    globalColor: state.globalColor,
+    preset: state.preset,
+    accent: state.accent,
+    tint: state.tint,
+    font: state.font,
+    align: state.align,
+    ornament: state.ornament,
+    frame: state.frame,
+    images: state.images,
+    background: state.background,
+    ...extra,
+  };
+}
 
 export function encodeCardLink(state: CardLinkState): string {
   const json = JSON.stringify(state);
@@ -20,7 +53,7 @@ export function encodeCardLink(state: CardLinkState): string {
 }
 
 export function decodeCardLink(value: string | undefined, fields: string[]): CardLinkState | null {
-  if (!value || value.length > 4000) return null;
+  if (!value || value.length > 12000) return null;
   try {
     const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((value.length + 3) % 4);
     const binary = atob(padded);
@@ -47,6 +80,11 @@ export function decodeCardLink(value: string | undefined, fields: string[]): Car
         if (Object.keys(next).length) overrides[id] = next;
       }
     }
+    const hex = (item: unknown) => (typeof item === "string" && /^#[0-9a-fA-F]{6}$/.test(item) ? item : undefined);
+    const fonts = new Set<string>(HEBREW_FONTS);
+    const images = Array.isArray(parsed.images)
+      ? parsed.images.filter((item): item is CardImage => Boolean(item) && typeof item === "object" && isPlacedSrc(String((item as CardImage).src || ""))).slice(0, 4)
+      : undefined;
     return {
       values,
       nusach,
@@ -54,6 +92,17 @@ export function decodeCardLink(value: string | undefined, fields: string[]): Car
       videoStyle: typeof parsed.videoStyle === "string" && isVideoStyle(parsed.videoStyle) ? parsed.videoStyle : undefined,
       music: typeof parsed.music === "string" && isMusicChoice(parsed.music) && parsed.music !== "upload" ? parsed.music : undefined,
       conversationId: typeof parsed.conversationId === "string" && /^[a-f0-9]{32}$/.test(parsed.conversationId) ? parsed.conversationId : undefined,
+      scale: typeof parsed.scale === "number" ? parsed.scale : undefined,
+      globalColor: parsed.globalColor === null ? null : hex(parsed.globalColor) || undefined,
+      preset: parsed.preset === null ? null : typeof parsed.preset === "string" && isPreset(parsed.preset) ? parsed.preset : undefined,
+      accent: parsed.accent === null ? null : hex(parsed.accent) || undefined,
+      tint: parsed.tint === null ? null : hex(parsed.tint) || undefined,
+      font: typeof parsed.font === "string" && fonts.has(parsed.font) ? parsed.font : undefined,
+      align: parsed.align === "start" || parsed.align === "end" || parsed.align === "center" ? parsed.align : undefined,
+      ornament: parsed.ornament === "none" || parsed.ornament === "rule" || parsed.ornament === "dots" || parsed.ornament === "leaves" ? parsed.ornament : undefined,
+      frame: parsed.frame === "none" || parsed.frame === "gold" || parsed.frame === "double" ? parsed.frame : undefined,
+      images,
+      background: parsed.background === null ? null : typeof parsed.background === "string" && isPlacedSrc(parsed.background) ? parsed.background : undefined,
     };
   } catch {
     return null;

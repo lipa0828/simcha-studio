@@ -1,7 +1,8 @@
 "use client";
 
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { resolveBlocks } from "@/lib/resolve";
-import type { CardState, Template } from "@/lib/types";
+import type { CardImage, CardState, Template } from "@/lib/types";
 
 type Props = {
   template: Template;
@@ -9,24 +10,58 @@ type Props = {
   interactive?: boolean;
   selectedId?: string;
   onSelect?: (id: string) => void;
+  onImageChange?: (id: string, next: Partial<CardImage>) => void;
+  onImageGesture?: () => void;
 };
 
-export function CardView({ template, state, interactive, selectedId, onSelect }: Props) {
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+export function CardView({ template, state, interactive, selectedId, onSelect, onImageChange, onImageGesture }: Props) {
   const blocks = resolveBlocks(template, state);
   const art = template.art;
+  function drag(event: ReactPointerEvent, image: CardImage, mode: "move" | "resize") {
+    if (!interactive || !onImageChange) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onImageGesture?.();
+    const card = (event.currentTarget as HTMLElement).closest("[data-card]") as HTMLElement | null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const origin = { ...image };
+    function move(ev: PointerEvent) {
+      const dx = ((ev.clientX - startX) / rect.width) * 100;
+      const dy = ((ev.clientY - startY) / rect.height) * 100;
+      if (mode === "move") onImageChange?.(image.id, { x: clamp(origin.x + dx, 8, 92), y: clamp(origin.y + dy, 8, 92) });
+      else onImageChange?.(image.id, { w: clamp(origin.w + dx, 10, 60), h: clamp(origin.h + dy, 10, 60) });
+    }
+    function up() {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    }
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  }
   return (
     <article
-      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ${state.frame ? `frame-${state.frame}` : ""} ${interactive ? "is-editing" : ""}`}
+      className={`card kind-${art.kind} preset-${art.kind === "panel" ? art.preset : "none"} overlay-${art.overlay} ${state.frame ? `frame-${state.frame}` : ""} align-${state.align || "center"} ${interactive ? "is-editing" : ""}`}
       data-card="true"
       lang="he"
-      style={{ aspectRatio: `${template.aspect.w} / ${template.aspect.h}` }}
+      style={{ aspectRatio: `${template.aspect.w} / ${template.aspect.h}`, ["--accent" as string]: state.accent || undefined }}
     >
       {state.background ? <img className="card-photo" src={state.background} alt="" draggable={false} /> : null}
       {art.kind === "photo" && !state.background ? <img className="card-photo" src={art.src} alt="" draggable={false} /> : null}
       {art.kind === "panel" && art.preset === "torn-slate" ? <div className="torn-sheet" /> : null}
       {art.kind === "panel" && art.preset === "parchment" ? <div className="paper-grain" /> : null}
+      {state.tint ? <div className="card-tint" style={{ background: state.tint }} /> : null}
       <div className="card-scrim" />
       <div className="card-frame" />
+      {state.ornament && state.ornament !== "none" ? (
+        <div className={`card-ornament is-${state.ornament}`} aria-hidden="true">{state.ornament === "dots" ? "· · ·" : state.ornament === "leaves" ? "" : ""}</div>
+      ) : null}
       {blocks.map((block) => (
         <div
           key={block.id}
@@ -62,12 +97,9 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
         </div>
       ))}
       {(state.images || []).map((image) => (
-        <img
+        <div
           key={image.id}
           className="card-placed"
-          src={image.src}
-          alt=""
-          draggable={false}
           style={{
             left: `${image.x}%`,
             top: `${image.y}%`,
@@ -75,7 +107,11 @@ export function CardView({ template, state, interactive, selectedId, onSelect }:
             height: `${image.h}%`,
             transform: `translate(-50%, -50%) rotate(${image.rotate || 0}deg)`,
           }}
-        />
+          onPointerDown={interactive ? (event) => drag(event, image, "move") : undefined}
+        >
+          <img src={image.src} alt="" draggable={false} />
+          {interactive ? <button type="button" className="card-resize" aria-label="Resize" onPointerDown={(event) => drag(event, image, "resize")} /> : null}
+        </div>
       ))}
     </article>
   );

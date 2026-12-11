@@ -1,5 +1,5 @@
 import { CardView } from "@/components/CardView";
-import { isPreset, presetTone } from "@/lib/design-build";
+import { presetTone, withPaper } from "@/lib/design-build";
 import { readJob } from "@/lib/jobs";
 import { getTemplate } from "@/lib/templates";
 import type { Template } from "@/lib/types";
@@ -44,10 +44,7 @@ export default async function RenderPage({
   if (!job) return <p>This export expired. Download again from the editor.</p>;
   const stored = getTemplate(job.templateId);
   if (!stored) return <p>Missing design.</p>;
-  const template =
-    job.preset && stored.art.kind === "panel" && isPreset(job.preset)
-      ? { ...stored, art: { kind: "panel" as const, preset: job.preset, overlay: "none" as const } }
-      : stored;
+  const template = withPaper(stored, job.preset || job.state.preset);
   if (mode === "og") {
     return (
       <main className="og-stage">

@@ -66,6 +66,12 @@ export async function POST(request: Request) {
       images: source.images,
       frame: source.frame,
       background: source.background,
+      preset: source.preset,
+      accent: source.accent,
+      tint: source.tint,
+      font: source.font,
+      align: source.align,
+      ornament: source.ornament,
     });
 
     const safeId = template.id.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || "card";

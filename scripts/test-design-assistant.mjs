@@ -253,6 +253,18 @@ async function main() {
       body: JSON.stringify({ templateId: "sz-ivory", message: "Add a picture" }),
     })).json();
     assert(addPicture.refused !== true && addPicture.upload === true, "Add a picture opens the photo flow");
+    const burgundy = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "make it burgundy" }),
+    })).json();
+    assert(burgundy.refused !== true && burgundy.patch?.preset === "plum-gold" && burgundy.patch?.globalColor === "#f7f1e4", "make it burgundy applies the wine theme");
+    const candles = await (await fetch(`${base}/api/assist`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId: "sz-ivory", message: "add candles" }),
+    })).json();
+    assert(candles.refused !== true && candles.patch?.images?.[0]?.src === "/stickers/candles.svg", "add candles places the candle sticker");
     const yiddishNo = await (await fetch(`${base}/api/guide`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Cookie: "simcha_lang=yi" },

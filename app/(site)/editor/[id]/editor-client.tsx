@@ -7,12 +7,15 @@ import { ChangeAsk } from "@/components/ChangeAsk";
 import { CardExtras } from "@/components/CardExtras";
 import { CardHelper } from "@/components/CardHelper";
 import { CardView } from "@/components/CardView";
+import { LookPanel } from "@/components/LookPanel";
 import { useLocale } from "@/components/LocaleProvider";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
 import { StatusVideoPanel } from "@/components/StatusVideoPanel";
 import { matchSoundtrack } from "@/lib/video/match";
 import type { CardPatch } from "@/lib/card-patch";
 import { categoryLabel, designName } from "@/lib/categories";
+import { withPaper } from "@/lib/design-build";
+import { LOOK_THEMES, stickerImage } from "@/lib/look";
 import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
 import { sampleValues } from "@/lib/samples";
@@ -25,17 +28,22 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const { locale } = useLocale();
   const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
   const [nusach, setNusach] = useState<Nusach>(initial?.nusach || "chassidish");
-  const [scale, setScale] = useState(1);
-  const [globalColor, setGlobalColor] = useState<string | null>(null);
+  const [scale, setScale] = useState(initial?.scale || 1);
+  const [globalColor, setGlobalColor] = useState<string | null>(initial?.globalColor ?? null);
   const [overrides, setOverrides] = useState<Overrides>(initial?.overrides || {});
   const [selected, setSelected] = useState("title");
   const [busy, setBusy] = useState<"png" | "pdf" | "video" | null>(null);
   const [error, setError] = useState("");
-  const [preset, setPreset] = useState<string | null>(null);
+  const [preset, setPreset] = useState<string | null>(initial?.preset ?? null);
+  const [accent, setAccent] = useState<string | null>(initial?.accent ?? null);
+  const [tint, setTint] = useState<string | null>(initial?.tint ?? null);
+  const [font, setFont] = useState<string | null>(initial?.font ?? null);
+  const [align, setAlign] = useState<"center" | "start" | "end">(initial?.align || "center");
+  const [ornament, setOrnament] = useState<"none" | "rule" | "dots" | "leaves">(initial?.ornament || "none");
   const [extras, setExtras] = useState<CardExtra[]>([]);
-  const [images, setImages] = useState<CardImage[]>([]);
-  const [frame, setFrame] = useState<"none" | "gold" | "double" | undefined>(undefined);
-  const [background, setBackground] = useState<string | null>(null);
+  const [images, setImages] = useState<CardImage[]>(initial?.images || []);
+  const [frame, setFrame] = useState<"none" | "gold" | "double" | undefined>(initial?.frame);
+  const [background, setBackground] = useState<string | null>(initial?.background ?? null);
   const [pictureNote, setPictureNote] = useState("");
   const [changeNote, setChangeNote] = useState("");
   const opening = matchSoundtrack({ category: template.category, style: template.style });
@@ -48,13 +56,13 @@ export function EditorClient({ template, initial }: { template: Template; initia
   const [videoProgress, setVideoProgress] = useState(0);
   const [videoPhase, setVideoPhase] = useState("");
   const cancelRef = useRef(false);
-  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null };
+  type Snap = { values: Record<string, string>; nusach: Nusach; scale: number; globalColor: string | null; overrides: Overrides; preset: string | null; extras: CardExtra[]; images: CardImage[]; frame?: "none" | "gold" | "double"; background: string | null; accent: string | null; tint: string | null; font: string | null; align: "center" | "start" | "end"; ornament: "none" | "rule" | "dots" | "leaves" };
   const past = useRef<Snap[]>([]);
   const future = useRef<Snap[]>([]);
-  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null });
+  const live = useRef<Snap>({ values: {}, nusach: "chassidish", scale: 1, globalColor: null, overrides: {}, preset: null, extras: [], images: [], background: null, accent: null, tint: null, font: null, align: "center", ornament: "none" });
   const coalesce = useRef<{ key: string; at: number } | null>(null);
   const [steps, setSteps] = useState({ undo: 0, redo: 0 });
-  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background };
+  live.current = { values, nusach, scale, globalColor, overrides, preset, extras, images, frame, background, accent, tint, font, align, ornament };
 
   function note(key?: string) {
     const now = Date.now();
@@ -81,6 +89,11 @@ export function EditorClient({ template, initial }: { template: Template; initia
     setImages(snap.images || []);
     setFrame(snap.frame);
     setBackground(snap.background);
+    setAccent(snap.accent);
+    setTint(snap.tint);
+    setFont(snap.font);
+    setAlign(snap.align);
+    setOrnament(snap.ornament);
   }
 
   function undoCard() {
@@ -154,6 +167,12 @@ export function EditorClient({ template, initial }: { template: Template; initia
       if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
       if (patch.preset) setPreset(patch.preset);
       if (patch.frame) setFrame(patch.frame);
+      if (patch.accent !== undefined) setAccent(patch.accent);
+      if (patch.tint !== undefined) setTint(patch.tint);
+      if (patch.font !== undefined) setFont(patch.font);
+      if (patch.align) setAlign(patch.align);
+      if (patch.ornament) setOrnament(patch.ornament);
+      if (patch.images) setImages((current) => [...current, ...(patch.images || [])].slice(0, 4));
       if (patch.background !== undefined) setBackground(patch.background);
       if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
       if (patch.overrides) {
@@ -223,13 +242,10 @@ export function EditorClient({ template, initial }: { template: Template; initia
   }, []);
 
   const state: CardState = useMemo(
-    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background }),
-    [values, nusach, scale, globalColor, overrides, extras, images, frame, background],
+    () => ({ values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, align, ornament }),
+    [values, nusach, scale, globalColor, overrides, extras, images, frame, background, preset, accent, tint, font, align, ornament],
   );
-  const shown = useMemo(() => {
-    if (!preset || template.art.kind !== "panel") return template;
-    return { ...template, art: { kind: "panel" as const, preset, overlay: "none" as const } };
-  }, [template, preset]);
+  const shown = useMemo(() => withPaper(template, preset), [template, preset]);
   const blocks = resolveBlocks(shown, state);
   const selectedBlock = template.blocks.find((block) => block.id === selected) || template.blocks[0];
   const resolved = blocks.find((block) => block.id === selectedBlock?.id);
@@ -405,6 +421,11 @@ export function EditorClient({ template, initial }: { template: Template; initia
               if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
               if (patch.preset) setPreset(patch.preset);
               if (patch.frame) setFrame(patch.frame);
+              if (patch.accent !== undefined) setAccent(patch.accent);
+              if (patch.tint !== undefined) setTint(patch.tint);
+              if (patch.font !== undefined) setFont(patch.font);
+              if (patch.align) setAlign(patch.align);
+              if (patch.ornament) setOrnament(patch.ornament);
               if (patch.extras) setExtras((current) => [...current, ...(patch.extras || [])].slice(0, 8));
               if (patch.overrides) {
                 setOverrides((current) => {
@@ -415,6 +436,44 @@ export function EditorClient({ template, initial }: { template: Template; initia
               }
               setChangeNote("Updated this card.");
             }}
+          />
+          <LookPanel
+            textColor={globalColor}
+            accent={accent}
+            tint={tint}
+            paper={preset}
+            font={font}
+            scale={scale}
+            frame={frame}
+            ornament={ornament}
+            align={align}
+            images={images}
+            onTheme={(id) => {
+              const theme = LOOK_THEMES.find((item) => item.id === id);
+              if (!theme) return;
+              note();
+              setGlobalColor(theme.text);
+              setAccent(theme.accent);
+              setPreset(theme.paper);
+              setFrame(theme.frame);
+            }}
+            onText={(color) => { note(); setGlobalColor(color); }}
+            onAccent={(color) => { note(); setAccent(color); }}
+            onTint={(color) => { note(); setTint(color); }}
+            onPaper={(id) => { note(); setPreset(id); }}
+            onFont={(next) => { note(); setFont(next); }}
+            onScale={(next) => { note("scale"); setScale(next); }}
+            onFrame={(next) => { note(); setFrame(next); }}
+            onOrnament={(next) => { note(); setOrnament(next); }}
+            onAlign={(next) => { note(); setAlign(next); }}
+            onSticker={(id) => {
+              const image = stickerImage(id);
+              if (!image) return;
+              note();
+              setImages((current) => [...current.filter((item) => item.id !== id), image].slice(0, 4));
+            }}
+            onUpload={() => document.getElementById("card-photo-input")?.click()}
+            onRemove={(id) => { note(); setImages((current) => current.filter((item) => item.id !== id)); }}
           />
           <label>
             <span>Nusach of the wording</span>
@@ -659,6 +718,11 @@ export function EditorClient({ template, initial }: { template: Template; initia
               if (typeof patch.scale === "number") setScale(patch.scale);
               if (patch.globalColor !== undefined) setGlobalColor(patch.globalColor);
               if (patch.preset) setPreset(patch.preset);
+              if (patch.accent !== undefined) setAccent(patch.accent);
+              if (patch.tint !== undefined) setTint(patch.tint);
+              if (patch.font !== undefined) setFont(patch.font);
+              if (patch.align) setAlign(patch.align);
+              if (patch.ornament) setOrnament(patch.ornament);
               if (patch.overrides) {
                 setOverrides((current) => {
                   const next = { ...current };
@@ -674,7 +738,15 @@ export function EditorClient({ template, initial }: { template: Template; initia
 
         <div className="preview-column">
           <div className="preview-frame">
-            <CardView template={shown} state={state} interactive selectedId={selected} onSelect={setSelected} />
+            <CardView
+              template={shown}
+              state={state}
+              interactive
+              selectedId={selected}
+              onSelect={setSelected}
+              onImageGesture={() => note("image")}
+              onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
+            />
           </div>
           <p className="hint">Click a line to change its font, size, color, or position. An English address stays left to right.</p>
           <StatusPhone

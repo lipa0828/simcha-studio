@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { encodeCardLink } from "@/lib/card-link";
+import { cardLinkFromState, encodeCardLink } from "@/lib/card-link";
 import { matchingCards } from "@/lib/match-set";
 import type { CardState, Template } from "@/lib/types";
 
@@ -75,7 +75,7 @@ export function CardExtras({ template, state }: { template: Template; state: Car
           <p className="form-note">Make the matching set</p>
           <div className="match-set">
           {mates.map((match) => {
-            const href = `/editor/${match.id}?d=${encodeCardLink({ values: state.values, nusach: state.nusach, overrides: state.overrides })}`;
+            const href = `/editor/${match.id}?d=${encodeCardLink(cardLinkFromState(state))}`;
             return <Link key={match.id} className="chip" href={href}>{match.name}</Link>;
           })}
           </div>

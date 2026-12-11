@@ -275,8 +275,18 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .card.is-editing .card-line { cursor: pointer; }
 .card-line.is-selected { outline: 1px dashed rgba(176, 137, 72, 0.95); outline-offset: 6px; }
 .card-line.is-foil { text-shadow: 0 1px 0 #8a6a32, 0 0 12px rgba(231, 211, 161, 0.45); }
-.card-placed { position: absolute; z-index: 4; object-fit: cover; border-radius: 8px; }
-.card.frame-gold .card-frame { box-shadow: inset 0 0 0 2.2cqw #c6a15b, inset 0 0 0 2.6cqw #f3e6c4; }
+.card-placed { position: absolute; z-index: 4; touch-action: none; }
+.card-placed img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.card-resize { position: absolute; right: -6px; bottom: -6px; width: 28px; height: 28px; border-radius: 99px; border: 2px solid #fff; background: var(--accent, #c6a15b); padding: 0; }
+.card-tint { position: absolute; inset: 0; z-index: 1; opacity: 0.22; pointer-events: none; mix-blend-mode: multiply; }
+.card-ornament { position: absolute; left: 18%; right: 18%; top: 31%; z-index: 3; height: 14px; pointer-events: none; text-align: center; color: var(--accent, #c6a15b); }
+.card-ornament.is-rule { border-top: 1.5px solid var(--accent, #c6a15b); top: 32%; }
+.card-ornament.is-leaves { background: url("/stickers/leaves.svg") center / contain no-repeat; }
+.card.align-start .card-line { align-items: flex-start; }
+.card.align-start .card-line-row { text-align: start; }
+.card.align-end .card-line { align-items: flex-end; }
+.card.align-end .card-line-row { text-align: end; }
+.card.frame-gold .card-frame { box-shadow: inset 0 0 0 2.2cqw var(--accent, #c6a15b), inset 0 0 0 2.6cqw color-mix(in srgb, var(--accent, #c6a15b) 35%, white); }
 .card.frame-double .card-frame { box-shadow: inset 0 0 0 1.2cqw #1c1a17, inset 0 0 0 1.8cqw transparent, inset 0 0 0 2.1cqw #1c1a17; }
 
 .preset-ivory-double { background: linear-gradient(180deg, #fbf7f1, #f1e6d4); --frame: #b08948; }
@@ -425,6 +435,15 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 8px; }
 .editor-grid { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .editor-stack { display: grid; gap: 16px; }
 .editor-form, .contact-form, .admin-card { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.look-panel { display: grid; gap: 14px; padding: 12px; border-radius: 22px; background: rgba(255, 252, 247, 0.9); border: 1px solid var(--line); }
+.look-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.look-chip { min-height: 56px; min-width: 56px; padding: 8px 12px; border-radius: 16px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; gap: 4px; font-size: 0.85rem; }
+.look-chip.is-on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(176, 137, 72, 0.35); }
+.look-chip img { width: 36px; height: 36px; }
+.look-swatch { width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12); display: block; }
+.look-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.look-colors label { display: grid; gap: 6px; font-size: 0.9rem; }
+.look-colors input { width: 100%; height: 52px; padding: 4px; border-radius: 14px; }
 .preview-column { position: sticky; top: 128px; }
 .preview-frame { width: min(560px, 100%); margin: 0 auto; }
 .hint, .form-note, .error-note { color: var(--ink-soft); font-size: 0.9rem; margin: 8px 0 0; }

@@ -78,6 +78,12 @@ export type CardState = {
   images?: CardImage[];
   frame?: "none" | "gold" | "double";
   background?: string | null;
+  preset?: string | null;
+  accent?: string | null;
+  tint?: string | null;
+  font?: string | null;
+  align?: "center" | "start" | "end";
+  ornament?: "none" | "rule" | "dots" | "leaves";
 };
 
 export type ResolvedBlock = {

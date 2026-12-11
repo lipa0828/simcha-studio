@@ -25,9 +25,13 @@ export function cardMediaSrc(id: string, ext: string): string | null {
   return `/api/card-media/${id}.${ext === "jpeg" ? "jpg" : ext}`;
 }
 
+import { isPlacedSrc } from "./placed-src";
+
 export function isCardMediaSrc(value: string): boolean {
   return /^\/api\/card-media\/[a-f0-9]{32}\.(png|jpe?g|webp)$/.test(value);
 }
+
+export { isPlacedSrc };
 
 function folder(): string {
   return path.join(dataDir(), "card-media");

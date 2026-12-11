@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CardView } from "@/components/CardView";
 import { LiveActions } from "@/components/LiveActions";
 import { designName } from "@/lib/categories";
+import { withPaper } from "@/lib/design-build";
 import { getLocale } from "@/lib/locale";
 import { getLivePage, ownerMatches, rsvpAllowed } from "@/lib/live-pages";
 import { ogImage, pageMetadata } from "@/lib/seo";
@@ -36,7 +37,7 @@ export default async function LiveSimchaPage({ params, searchParams }: { params:
   return (
     <div className="wrap live-page">
       <div className="live-card">
-        <CardView template={template} state={page.state} />
+        <CardView template={withPaper(template, page.state.preset)} state={page.state} />
       </div>
       <div>
         <p className="eyebrow">{title}</p>

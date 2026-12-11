@@ -1,4 +1,5 @@
 import { backgroundOptions, patchIsEmpty, validateCardPatch, type CardPatch } from "./card-patch";
+import { stickerByWords, stickerImage, themeByWords } from "./look";
 import { HEBREW_FONTS } from "./fields";
 import { aiMockEnabled, assistantReady, completeChat } from "./ai";
 import { approvedNotesPrompt } from "./learned-notes";
@@ -95,6 +96,25 @@ function quickEdit(template: Template, message: string): AssistResult | null {
       refused: false,
       configured: true,
       upload: true,
+    };
+  }
+  const theme = themeByWords(message);
+  if (theme) {
+    return {
+      reply: "Updated the colors.",
+      patch: validateCardPatch(template, { globalColor: theme.text, accent: theme.accent, preset: theme.paper, frame: theme.frame }),
+      refused: false,
+      configured: true,
+    };
+  }
+  const sticker = stickerByWords(message);
+  if (sticker) {
+    const image = stickerImage(sticker);
+    return {
+      reply: "Added it to the card. Drag it where you want.",
+      patch: image ? validateCardPatch(template, { images: [image] }) : null,
+      refused: false,
+      configured: true,
     };
   }
   const patch: CardPatch = {};

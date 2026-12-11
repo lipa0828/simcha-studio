@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { encodeCardLink } from "@/lib/card-link";
+import { cardLinkFromState, encodeCardLink } from "@/lib/card-link";
 import { designName } from "@/lib/categories";
 import { getLocale } from "@/lib/locale";
 import { getBundle } from "@/lib/saved-cards";
@@ -19,7 +19,7 @@ export default async function MinePage({ params }: { params: Promise<{ token: st
         {bundle.cards.map((card) => {
           const template = getTemplate(card.templateId);
           if (!template) return null;
-          const href = `/editor/${template.id}?d=${encodeCardLink({ values: card.state.values, nusach: card.state.nusach, overrides: card.state.overrides })}`;
+          const href = `/editor/${template.id}?d=${encodeCardLink(cardLinkFromState(card.state))}`;
           return (
             <Link key={`${card.templateId}-${card.name}`} href={href}>
               <strong>{designName(template.name, locale)}</strong>

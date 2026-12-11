@@ -1,4 +1,5 @@
 import { isCardMediaSrc } from "./card-media";
+import { isPlacedSrc } from "./placed-src";
 import { PANEL_PRESETS, isPreset, type PanelPreset } from "./design-build";
 import { HEBREW_FONTS } from "./fields";
 import { plainText } from "./plain-text";
@@ -15,6 +16,11 @@ export type CardPatch = {
   images?: CardImage[];
   frame?: "none" | "gold" | "double";
   background?: string | null;
+  accent?: string | null;
+  tint?: string | null;
+  font?: string | null;
+  align?: "center" | "start" | "end";
+  ornament?: "none" | "rule" | "dots" | "leaves";
   removeLines?: string[];
 };
 
@@ -64,7 +70,7 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
     }
     if (Object.keys(overrides).length) patch.overrides = overrides;
   }
-  if (template.art.kind === "panel" && typeof source.preset === "string" && isPreset(source.preset)) patch.preset = source.preset;
+  if (typeof source.preset === "string" && isPreset(source.preset)) patch.preset = source.preset;
   if (Array.isArray(source.extras)) {
     const extras: CardExtra[] = [];
     for (const item of source.extras.slice(0, 8)) {
@@ -89,9 +95,9 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
     for (const item of source.images.slice(0, 4)) {
       if (!item || typeof item !== "object") continue;
       const row = item as Record<string, unknown>;
-      if (typeof row.src !== "string" || !isCardMediaSrc(row.src)) continue;
+      if (typeof row.src !== "string" || !isPlacedSrc(row.src)) continue;
       images.push({
-        id: /^[a-f0-9]{8,32}$/.test(String(row.id || "")) ? String(row.id) : row.src.slice(-12, -4),
+        id: /^[a-z0-9-]{2,32}$/.test(String(row.id || "")) ? String(row.id) : `pic${images.length + 1}`,
         src: row.src,
         x: clamp(row.x, 5, 95, 50),
         y: clamp(row.y, 5, 95, 80),
@@ -105,6 +111,14 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
   if (source.frame === "none" || source.frame === "gold" || source.frame === "double") patch.frame = source.frame;
   if (source.background === null) patch.background = null;
   if (typeof source.background === "string" && isCardMediaSrc(source.background)) patch.background = source.background;
+  if (source.accent === null) patch.accent = null;
+  if (typeof source.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(source.accent)) patch.accent = source.accent;
+  if (source.tint === null) patch.tint = null;
+  if (typeof source.tint === "string" && /^#[0-9a-fA-F]{6}$/.test(source.tint)) patch.tint = source.tint;
+  if (source.font === null) patch.font = null;
+  if (typeof source.font === "string" && fonts.has(source.font)) patch.font = source.font;
+  if (source.align === "center" || source.align === "start" || source.align === "end") patch.align = source.align;
+  if (source.ornament === "none" || source.ornament === "rule" || source.ornament === "dots" || source.ornament === "leaves") patch.ornament = source.ornament;
   if (Array.isArray(source.removeLines)) {
     const allowed = new Set(template.blocks.map((block) => block.id));
     const removeLines = source.removeLines.filter((id): id is string => typeof id === "string" && allowed.has(id)).slice(0, 8);

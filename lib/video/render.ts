@@ -170,7 +170,7 @@ export async function renderStatusVideo(options: {
 
   try {
     onProgress(0.05, "Opening the card…");
-    exportJobId = writeJob({ templateId, state });
+    exportJobId = writeJob({ templateId, state, preset: state.preset || undefined });
     const browser = await getBrowser();
     page = await browser.newPage();
     await page.setViewport({ width: VIDEO_W, height: VIDEO_H, deviceScaleFactor: 1 });

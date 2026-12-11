@@ -1,4 +1,7 @@
 import { isCardMediaSrc } from "./card-media";
+import { isPlacedSrc } from "./placed-src";
+import { isPreset } from "./design-build";
+import { HEBREW_FONTS } from "./fields";
 import type { CardExtra, CardImage, CardState, Nusach, Overrides } from "./types";
 
 export function cleanValues(input: unknown): Record<string, string> {
@@ -43,6 +46,12 @@ export function cleanCardState(input: {
   images?: unknown;
   frame?: unknown;
   background?: unknown;
+  preset?: unknown;
+  accent?: unknown;
+  tint?: unknown;
+  font?: unknown;
+  align?: unknown;
+  ornament?: unknown;
 }): CardState {
   const nusach: Nusach = input.nusach === "ashkenaz" || input.nusach === "short" ? input.nusach : "chassidish";
   const scale = Math.min(1.6, Math.max(0.7, Number(input.scale) || 1));
@@ -51,10 +60,12 @@ export function cleanCardState(input: {
     ? input.extras.filter((item): item is CardExtra => Boolean(item) && typeof item === "object" && typeof (item as CardExtra).text === "string").slice(0, 8)
     : undefined;
   const images = Array.isArray(input.images)
-    ? input.images.filter((item): item is CardImage => Boolean(item) && typeof item === "object" && isCardMediaSrc(String((item as CardImage).src || ""))).slice(0, 4)
+    ? input.images.filter((item): item is CardImage => Boolean(item) && typeof item === "object" && isPlacedSrc(String((item as CardImage).src || ""))).slice(0, 4)
     : undefined;
   const frame = input.frame === "gold" || input.frame === "double" || input.frame === "none" ? input.frame : undefined;
   const background = input.background === null ? null : typeof input.background === "string" && isCardMediaSrc(input.background) ? input.background : undefined;
+  const hex = (value: unknown) => (typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value) ? value : null);
+  const fonts = new Set<string>(HEBREW_FONTS);
   return {
     values: cleanValues(input.values),
     nusach,
@@ -65,5 +76,11 @@ export function cleanCardState(input: {
     images,
     frame,
     background,
+    preset: input.preset === null ? null : typeof input.preset === "string" && isPreset(input.preset) ? input.preset : undefined,
+    accent: input.accent === null ? null : hex(input.accent),
+    tint: input.tint === null ? null : hex(input.tint),
+    font: input.font === null ? null : typeof input.font === "string" && fonts.has(input.font) ? input.font : undefined,
+    align: input.align === "start" || input.align === "end" || input.align === "center" ? input.align : undefined,
+    ornament: input.ornament === "none" || input.ornament === "rule" || input.ornament === "dots" || input.ornament === "leaves" ? input.ornament : undefined,
   };
 }
