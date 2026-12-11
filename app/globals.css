@@ -525,7 +525,22 @@ body[data-studio="editor"] .editor-form { gap: 18px; background: transparent; }
 .line-pill.is-off { opacity: 0.45; }
 .eye { width: 42px; height: 42px; border: 0; border-radius: 999px; background: #f6f1e8; }
 .download-cta { width: 100%; margin-top: 8px; }
-.editor-grid { grid-template-columns: minmax(0, 1.1fr) minmax(320px, 440px); }
+.editor-grid { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) minmax(280px, 380px); align-items: stretch; }
+.ask-column { min-width: 0; }
+.desk-tabs { overflow: visible; }
+.desk-tabs button { flex: 1 1 0; padding: 0 8px; font-size: 0.92rem; }
+.card-flow { position: absolute; z-index: 4; left: var(--zone-x, 14%); top: var(--zone-y, 14%); width: var(--zone-w, 72%); height: var(--zone-h, 74%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55em; padding: 7% 8%; box-sizing: border-box; overflow: hidden; text-align: center; }
+.card-flow .card-line { position: relative; left: auto; top: auto; width: 100%; transform: none; line-height: 1.25; }
+@media (min-width: 1024px) {
+  body[data-studio="editor"] { overflow: hidden; }
+  body[data-studio="editor"] .wrap { height: calc(100vh - 76px); overflow: hidden; padding-top: 12px; padding-bottom: 12px; display: flex; flex-direction: column; }
+  body[data-studio="editor"] .editor-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body[data-studio="editor"] .editor-grid { flex: 1; min-height: 0; }
+  body[data-studio="editor"] .ask-column,
+  body[data-studio="editor"] .editor-stack { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  body[data-studio="editor"] .preview-column { position: static; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: center; }
+  .browse-side { position: sticky; top: 92px; max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+}
 @media (max-width: 980px) { .flat-grid { grid-template-columns: 1fr 1fr; } .marquee-cols { grid-template-columns: 1fr 1fr; } }
 @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes rail { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -778,9 +793,12 @@ main { animation: page-in 420ms ease; }
 .thinking { display: flex; align-items: center; gap: 8px; color: #5c5146; margin: 0; }
 .thinking i { width: 10px; height: 10px; border-radius: 50%; background: #c6a15b; animation: skel 1s ease-in-out infinite; }
 .card-pin { position: absolute; z-index: 6; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #c6a15b; background: rgba(247, 241, 230, 0.45); box-shadow: 0 0 0 6px rgba(198, 161, 91, 0.25); pointer-events: none; }
-.target-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; padding: 8px 10px; border-radius: 16px; background: #fffdf8; box-shadow: 0 8px 20px rgba(60, 40, 20, 0.08); }
-.target-chip button { border: 0; background: transparent; }
-.target-chip input { flex: 1; min-width: 140px; border: 0; background: transparent; }
+.target-chip { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 8px 0; padding: 6px 6px 6px 12px; border-radius: 999px; background: #fffdf8; box-shadow: 0 8px 20px rgba(60, 40, 20, 0.08); min-width: 0; }
+.target-chip span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.target-chip button[aria-label="Clear"] { border: 0; background: transparent; flex: 0 0 auto; }
+.target-chip input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; }
+.chip-send { flex: 0 0 auto; border: 0; border-radius: 999px; background: #2a2118; color: #f7f1e6; padding: 8px 14px; }
+.ask-badge { margin: 0; padding: 6px 10px; border-radius: 999px; background: #fff; color: #2a2118; font-size: 0.86rem; }
 .shul-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shul-room { aspect-ratio: 4 / 3; min-height: 0; }
 .shul-photo-pin { position: absolute; z-index: 2; left: 28%; top: 15%; width: 46%; height: 41%; display: grid; place-items: center; filter: drop-shadow(0 14px 16px rgba(20, 12, 8, 0.45)); }

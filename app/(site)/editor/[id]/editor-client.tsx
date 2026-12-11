@@ -34,6 +34,7 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const [askLine, setAskLine] = useState("");
   const [askSeed, setAskSeed] = useState("");
+  const [askTick, setAskTick] = useState(0);
   const [scale, setScale] = useState(initial?.scale || 1);
   const [globalColor, setGlobalColor] = useState<string | null>(initial?.globalColor ?? null);
   const [overrides, setOverrides] = useState<Overrides>(initial?.overrides || {});
@@ -403,77 +404,17 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
     <div className="editor-shell">
       <div className="editor-toolbar calm-bar">
         <Link href={`/c/${template.category}`}>{text("goBack")}</Link>
-        <button type="button" disabled={steps.undo === 0} onClick={undoCard}>{text("undo")}</button>
       </div>
       {error ? <p className="error-note">{error}</p> : null}
 
       <div className="editor-grid">
-        <div className="preview-column">
-          <div className="preview-tools">
-            <button type="button" className={scene ? "is-on" : ""} onClick={() => setScene(scene ? null : "wall")}>{text("seeWall")}</button>
-            {scene ? (
-              <div className="scene-switch">
-                {([
-                  ["wall", "sceneWall"],
-                  ["table", "sceneTable"],
-                  ["flat", "sceneFlat"],
-                ] as const).map(([id, key]) => (
-                  <button key={id} type="button" className={scene === id ? "is-on" : ""} onClick={() => setScene(id)}>{text(key)}</button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          {scene ? <ShulStage scene={scene} template={shown} state={state} /> : <div className="preview-frame">
-            <CardView
-              template={shown}
-              state={state}
-              interactive
-              selectedId={selected}
-              spot={spot}
-              onSelect={(id) => { setSelected(id); setSpot(null); setDesk("ask"); }}
-              onSpot={(x, y) => { setSpot({ x, y }); setSelected(""); setDesk("ask"); }}
-              onImageGesture={() => note("image")}
-              onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
-            />
-          </div>}
-          <p className="hint">{text("livePreview")}</p>
-          {selected || spot ? (
-            <form className="target-chip" onSubmit={(event) => { event.preventDefault(); if (askLine.trim()) { setAskSeed(askLine.trim()); setAskLine(""); } }}>
-              <span>{spot ? "Selected spot on card" : `Editing: ${blocks.find((block) => block.id === selected)?.label || selected}`}</span>
-              <button type="button" aria-label="Clear" onClick={() => { setSelected(""); setSpot(null); }}>×</button>
-              <input value={askLine} placeholder="Ask AI to change this part…" onChange={(event) => setAskLine(event.target.value)} />
-            </form>
-          ) : null}
-        </div>
-        <div className="editor-stack">
-        <div className="editor-form">
-          <div className="desk-tabs" role="tablist">
-            {([
-              ["details", "tab_details"],
-              ["ask", "tab_ask"],
-              ["style", "tab_stylefonts"],
-              ["export", "tab_export"],
-            ] as const).map(([id, key]) => (
-              <button key={id} type="button" role="tab" aria-selected={desk === id} className={desk === id ? "is-on" : ""} onClick={() => setDesk(id)}>
-                {text(key)}
-              </button>
-            ))}
-          </div>
-          <div className="inline-actions">
-            <button type="button" disabled={steps.undo === 0} onClick={undoCard}>{text("undo")}</button>
-            <button type="button" disabled={steps.redo === 0} onClick={redoCard}>{text("redo")}</button>
-            <button type="button" onClick={() => {
-              const link = `${window.location.origin}/editor/${template.id}?d=${encodeCardLink(cardLinkFromState(state))}`;
-              void navigator.clipboard.writeText(link);
-              setChangeNote(text("linkCopied"));
-            }}>{text("copyLink")}</button>
-          </div>
-          <div hidden={desk !== "ask"}>
+        <aside className="ask-column">
           <ChangeAsk
             templateId={template.id}
             state={state}
-            target={spot ? { x: spot.x, y: spot.y, label: "Selected spot on card" } : selected ? { label: selected } : null}
+            target={spot ? { x: spot.x, y: spot.y, label: "Selected spot on card" } : selected ? { label: `Editing: ${blocks.find((block) => block.id === selected)?.label || selected}` } : null}
             seed={askSeed}
+            seedTick={askTick}
             onUndo={undoCard}
             onPatch={(patch) => {
               note();
@@ -509,6 +450,73 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
               setChangeNote("Updated this card.");
             }}
           />
+        </aside>
+        <div className="preview-column">
+          <div className="preview-tools">
+            <button type="button" className={scene ? "is-on" : ""} onClick={() => setScene(scene ? null : "wall")}>{text("seeWall")}</button>
+            {scene ? (
+              <div className="scene-switch">
+                {([
+                  ["wall", "sceneWall"],
+                  ["table", "sceneTable"],
+                  ["flat", "sceneFlat"],
+                ] as const).map(([id, key]) => (
+                  <button key={id} type="button" className={scene === id ? "is-on" : ""} onClick={() => setScene(id)}>{text(key)}</button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {scene ? <ShulStage scene={scene} template={shown} state={state} /> : <div className="preview-frame">
+            <CardView
+              template={shown}
+              state={state}
+              interactive
+              selectedId={selected}
+              spot={spot}
+              onSelect={(id) => { setSelected(id); setSpot(null); }}
+              onSpot={(x, y) => { setSpot({ x, y }); setSelected(""); }}
+              onImageGesture={() => note("image")}
+              onImageChange={(id, next) => setImages((current) => current.map((image) => (image.id === id ? { ...image, ...next } : image)))}
+            />
+          </div>}
+          <p className="hint">{text("livePreview")}</p>
+          {selected || spot ? (
+            <form className="target-chip" onSubmit={(event) => {
+              event.preventDefault();
+              const line = askLine.trim();
+              if (!line) return;
+              setAskSeed(line);
+              setAskTick((tick) => tick + 1);
+              setAskLine("");
+            }}>
+              <span>{spot ? "Selected spot on card" : `Editing: ${blocks.find((block) => block.id === selected)?.label || selected}`}</span>
+              <button type="button" aria-label="Clear" onClick={() => { setSelected(""); setSpot(null); }}>×</button>
+              <input value={askLine} placeholder="Ask AI to change this part…" onChange={(event) => setAskLine(event.target.value)} />
+              <button className="chip-send" type="submit">{text("askSend")}</button>
+            </form>
+          ) : null}
+        </div>
+        <div className="editor-stack">
+        <div className="editor-form">
+          <div className="desk-tabs" role="tablist">
+            {([
+              ["details", "tab_details"],
+              ["style", "tab_stylefonts"],
+              ["export", "tab_export"],
+            ] as const).map(([id, key]) => (
+              <button key={id} type="button" role="tab" aria-selected={desk === id} className={desk === id ? "is-on" : ""} onClick={() => setDesk(id)}>
+                {text(key)}
+              </button>
+            ))}
+          </div>
+          <div className="inline-actions">
+            <button type="button" disabled={steps.undo === 0} onClick={undoCard}>{text("undo")}</button>
+            <button type="button" disabled={steps.redo === 0} onClick={redoCard}>{text("redo")}</button>
+            <button type="button" onClick={() => {
+              const link = `${window.location.origin}/editor/${template.id}?d=${encodeCardLink(cardLinkFromState(state))}`;
+              void navigator.clipboard.writeText(link);
+              setChangeNote(text("linkCopied"));
+            }}>{text("copyLink")}</button>
           </div>
           {desk === "style" ? (["fonts", "colors", "style", "extras"] as const).map((part) => (
           <LookPanel

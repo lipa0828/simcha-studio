@@ -27,6 +27,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
   const ink = art.kind === "photo" ? art.ink || "dark" : "dark";
   const zone = art.kind === "photo" ? art.zone : undefined;
   const plate = art.kind === "photo" ? art.plate || (ink === "light" ? "dark" : "cream") : "cream";
+  const flow = art.kind === "photo" && art.overlay === "flatlay";
   function drag(event: ReactPointerEvent, image: CardImage, mode: "move" | "resize") {
     if (!interactive || !onImageChange) return;
     event.preventDefault();
@@ -80,40 +81,7 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
       {state.ornament && state.ornament !== "none" ? (
         <div className={`card-ornament is-${state.ornament}`} aria-hidden="true">{state.ornament === "dots" ? "· · ·" : state.ornament === "leaves" ? "" : ""}</div>
       ) : null}
-      {blocks.map((block) => (
-        <div
-          key={block.id}
-          className={`${selectedId === block.id ? "card-line is-selected" : "card-line"}${block.foil ? " is-foil" : ""}`}
-          data-line-id={block.id}
-          style={{
-            top: `${block.y}%`,
-            left: `${block.x}%`,
-            width: `${block.width}%`,
-            color: block.color,
-            fontFamily: `"${block.font}", "Frank Ruhl Libre", "Noto Serif Hebrew", serif`,
-            fontSize: `${block.size}cqw`,
-            fontWeight: block.weight,
-            letterSpacing: block.tracking,
-            lineHeight: block.lineHeight,
-            transform: `translate(-50%, -50%) rotate(${block.rotate || 0}deg)`,
-          }}
-          onClick={
-            interactive
-              ? (event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  onSelect?.(block.id);
-                }
-              : undefined
-          }
-        >
-          {block.text.split("\n").map((line, index) => (
-            <span key={`${block.id}-${index}`} className="card-line-row" dir="auto">
-              {line}
-            </span>
-          ))}
-        </div>
-      ))}
+      {flow ? <div className="card-flow"><CardLines blocks={blocks} flow interactive={interactive} selectedId={selectedId} onSelect={onSelect} /></div> : <CardLines blocks={blocks} flow={false} interactive={interactive} selectedId={selectedId} onSelect={onSelect} />}
       {(state.images || []).map((image) => (
         <div
           key={image.id}
@@ -133,4 +101,56 @@ export function CardView({ template, state, interactive, selectedId, onSelect, o
       ))}
     </article>
   );
+}
+
+function CardLines({
+  blocks,
+  flow,
+  interactive,
+  selectedId,
+  onSelect,
+}: {
+  blocks: ReturnType<typeof resolveBlocks>;
+  flow: boolean;
+  interactive?: boolean;
+  selectedId?: string;
+  onSelect?: (id: string) => void;
+}) {
+  return blocks.map((block) => {
+    const titleScale = block.id === "title" && block.text.replace(/\s/g, "").length > 12 ? Math.min(block.size, 4.4) : block.size;
+    return (
+        <div
+          key={block.id}
+          className={`${selectedId === block.id ? "card-line is-selected" : "card-line"}${block.foil ? " is-foil" : ""}`}
+          data-line-id={block.id}
+          style={{
+            top: flow ? undefined : `${block.y}%`,
+            left: flow ? undefined : `${block.x}%`,
+            width: flow ? "100%" : `${block.width}%`,
+            color: block.color,
+            fontFamily: `"${block.font}", "Frank Ruhl Libre", "Noto Serif Hebrew", serif`,
+            fontSize: `${titleScale}cqw`,
+            fontWeight: block.weight,
+            letterSpacing: block.tracking,
+            lineHeight: flow ? 1.25 : block.lineHeight,
+            transform: flow ? undefined : `translate(-50%, -50%) rotate(${block.rotate || 0}deg)`,
+          }}
+          onClick={
+            interactive
+              ? (event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onSelect?.(block.id);
+                }
+              : undefined
+          }
+        >
+          {block.text.split("\n").map((line, index) => (
+            <span key={`${block.id}-${index}`} className="card-line-row" dir="auto">
+              {line}
+            </span>
+          ))}
+        </div>
+    );
+  });
 }

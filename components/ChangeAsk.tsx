@@ -14,6 +14,7 @@ export function ChangeAsk({
   onUndo,
   target,
   seed,
+  seedTick = 0,
 }: {
   templateId: string;
   state?: unknown;
@@ -21,14 +22,19 @@ export function ChangeAsk({
   onUndo?: () => void;
   target?: { x?: number; y?: number; label?: string } | null;
   seed?: string;
+  seedTick?: number;
 }) {
   const { text } = useLocale();
   const [message, setMessage] = useState("");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (seed) setMessage(seed);
-  }, [seed]);
+    if (!seedTick || !seed) return;
+    setMessage(seed);
+    void send(seed);
+    // The pill under the card asks this panel to send that exact line.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seedTick]);
 
   async function send(line: string) {
     const request = line.trim();
@@ -69,6 +75,7 @@ export function ChangeAsk({
       }}
     >
       <h2>{text("changeTitle")}</h2>
+      {target?.label ? <p className="ask-badge">{target.label}</p> : null}
       <textarea dir="auto" value={message} placeholder={text("changePh")} rows={3} maxLength={400} onChange={(event) => setMessage(event.target.value)} />
       <div className="change-chips">
         {CHIPS.map((key) => (
@@ -79,7 +86,6 @@ export function ChangeAsk({
       </div>
       <div className="hero-actions">
         <button className="btn solid" type="submit" disabled={busy}>{busy ? text("thinking") : text("askSend")}</button>
-        {onUndo ? <button className="btn ghost" type="button" onClick={onUndo}>{text("undo")}</button> : null}
       </div>
       {busy ? <p className="thinking" role="status"><i />{text("thinking")}</p> : null}
       {reply ? <p className="form-note" dir="auto">{reply}</p> : null}
