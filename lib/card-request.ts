@@ -40,6 +40,10 @@ export function cleanOverrides(input: unknown): Overrides {
     if (typeof source.rotate === "number" && source.rotate >= -180 && source.rotate <= 180) next.rotate = source.rotate;
     if (source.foil === true) next.foil = true;
     if (source.hidden === true) next.hidden = true;
+    if (Array.isArray(source.skip)) {
+      const skip = source.skip.filter((item) => typeof item === "number" && item >= 0 && item < 24).slice(0, 24);
+      if (skip.length) next.skip = skip;
+    }
     if (Object.keys(next).length) overrides[key] = next;
   }
   return overrides;

@@ -10,13 +10,19 @@ export function resolveBlocks(template: Template, state: CardState): ResolvedBlo
   const resolved: ResolvedBlock[] = [];
   for (const block of template.blocks) {
     const override = state.overrides[block.id] || {};
+    const skip = new Set(override.skip || []);
     let text = override.text;
     if (text == null) {
       const raw = block.nusach[state.nusach] ?? block.nusach.chassidish ?? "";
       text = raw
         .split("\n")
-        .map((line) => fillLine(line, state.values))
+        .map((line, index) => (skip.has(index) ? "" : fillLine(line, state.values)))
         .filter((line) => line.trim().length > 0)
+        .join("\n");
+    } else if (skip.size) {
+      text = text
+        .split("\n")
+        .filter((_, index) => !skip.has(index))
         .join("\n");
     }
     if (!text.trim() || override.hidden) continue;

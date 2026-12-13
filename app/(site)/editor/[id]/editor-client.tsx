@@ -11,20 +11,17 @@ import { ShulStage, type WallScene } from "@/components/ShulStage";
 import { LookPanel } from "@/components/LookPanel";
 import { useLocale } from "@/components/LocaleProvider";
 import { SendWhatsApp } from "@/components/SendWhatsApp";
-import { StatusVideoPanel } from "@/components/StatusVideoPanel";
 import { matchSoundtrack } from "@/lib/video/match";
 import type { CardPatch } from "@/lib/card-patch";
 import { categoryLabel, designName } from "@/lib/categories";
 import { withPaper } from "@/lib/design-build";
 import { encodeCardLink, cardLinkFromState } from "@/lib/card-link";
 import { LOOK_THEMES, matchInk, stickerImage } from "@/lib/look";
-import { COLOR_SWATCHES, fieldMeta, HEBREW_FONTS, NUSACH_OPTIONS } from "@/lib/fields";
 import { resolveBlocks } from "@/lib/resolve";
-import { sampleValues } from "@/lib/samples";
 import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
 import { testSample } from "@/lib/test-samples";
 import type { CardLinkState } from "@/lib/card-link";
-import type { BlockOverride, CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
+import type { CardExtra, CardImage, CardState, Nusach, Overrides, Template } from "@/lib/types";
 
 export function EditorClient({ template, initial, startNusach = "chassidish" }: { template: Template; initial?: CardLinkState | null; startNusach?: Nusach }) {
   const { locale, text } = useLocale();
@@ -269,37 +266,6 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
   );
   const shown = useMemo(() => withPaper(template, preset), [template, preset]);
   const blocks = resolveBlocks(shown, state);
-  const selectedBlock = template.blocks.find((block) => block.id === selected) || template.blocks[0];
-  const resolved = blocks.find((block) => block.id === selectedBlock?.id);
-  const override: BlockOverride = overrides[selectedBlock?.id || ""] || {};
-
-  function patchOverride(partial: BlockOverride | null, key?: string) {
-    const id = selectedBlock?.id;
-    if (!id) return;
-    note(key || `line:${id}`);
-    setOverrides((current) => {
-      if (partial == null) {
-        const next = { ...current };
-        delete next[id];
-        return next;
-      }
-      return { ...current, [id]: { ...current[id], ...partial } };
-    });
-  }
-
-  function changeNusach(next: Nusach) {
-    note("nusach");
-    setNusach(next);
-    setOverrides((current) => {
-      const cleared: Overrides = {};
-      for (const [id, value] of Object.entries(current)) {
-        const rest = { ...value };
-        delete rest.text;
-        if (Object.keys(rest).length) cleared[id] = rest;
-      }
-      return cleared;
-    });
-  }
 
   async function download(format: "png" | "pdf") {
     setBusy(format);
@@ -574,223 +540,59 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
             overrides={overrides}
             showAll={showAll}
             onShowAll={setShowAll}
-            onValue={(key, value) => { note(key); setValues((current) => ({ ...current, [key]: value })); }}
-            onLine={(id, value) => { note(`line:${id}`); setOverrides((current) => ({ ...current, [id]: { ...current[id], text: value, hidden: false } })); }}
-            onHide={(id) => { note(); setOverrides((current) => ({ ...current, [id]: { ...current[id], hidden: !current[id]?.hidden } })); }}
+            onWhen={(blockId, index, line) => {
+              note("parsha");
+              setValues((current) => ({ ...current, parsha: line }));
+              setOverrides((current) => {
+                const prev = current[blockId];
+                if (!prev?.text) return current;
+                const lines = prev.text.split("\n");
+                lines[index] = line;
+                return { ...current, [blockId]: { ...prev, text: lines.join("\n") } };
+              });
+            }}
+            onCommit={(blockId, text, skip) => {
+              note(`line:${blockId}`);
+              setOverrides((current) => ({ ...current, [blockId]: { ...current[blockId], text, skip, hidden: false } }));
+            }}
+            onToggle={(blockId, index) => {
+              note();
+              setOverrides((current) => {
+                const prev = current[blockId] || {};
+                const skip = new Set(prev.skip || []);
+                if (skip.has(index)) skip.delete(index);
+                else skip.add(index);
+                return { ...current, [blockId]: { ...prev, skip: [...skip].sort((a, b) => a - b), hidden: false } };
+              });
+            }}
           />
           <button className="btn solid download-cta" type="button" disabled={busy !== null} onClick={() => download("png")}>
             {busy === "png" ? "…" : text("downloadCta")}
           </button>
-          {showAll ? <>
-          <label>
-            <span>Nusach of the wording</span>
-            <select value={nusach} onChange={(event) => changeNusach(event.target.value as Nusach)}>
-              {NUSACH_OPTIONS.map((option) => (
-                <option key={option.id} value={option.id}>{option.label}</option>
-              ))}
-            </select>
-          </label>
-          <p className="form-note">Chassidish keeps the fuller invitation. Ashkenaz is plainer. Short keeps the title, the time, and the place. You can rewrite any line, including in Yiddish.</p>
-
-          <StatusVideoPanel
-            styleId={videoStyle}
-            onStyle={(id) => {
-              musicPinned.current = true;
-              setVideoStyle(id);
+          <input
+            id="card-photo-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (!file) return;
+              setPictureNote("");
+              const form = new FormData();
+              form.set("file", file);
+              const response = await fetch("/api/card-image", { method: "POST", body: form });
+              const payload = (await response.json().catch(() => null)) as { src?: string; id?: string; error?: string } | null;
+              if (!response.ok || !payload?.src || !payload.id) {
+                setPictureNote(payload?.error || "That picture did not upload.");
+                return;
+              }
+              note();
+              setImages((current) => [...current, { id: payload.id as string, src: payload.src as string, x: 50, y: 82, w: 26, h: 18, rotate: 0 }].slice(0, 4));
             }}
-            reason={musicReason}
           />
-
-          <div className="field-grid">
-            {template.fields.map((key) => {
-              const meta = fieldMeta(key);
-              return (
-                <label key={key} className={key === "address" || key === "free1" || key === "free2" ? "span-2" : undefined}>
-                  <span>{meta.label}{meta.hebrew ? ` · ${meta.hebrew}` : ""}</span>
-                  <input
-                    dir={meta.dir}
-                    value={values[key] || ""}
-                    placeholder={meta.placeholder}
-                    onChange={(event) => {
-                      note(`field:${key}`);
-                      setValues((current) => ({ ...current, [key]: event.target.value }));
-                    }}
-                  />
-                </label>
-              );
-            })}
-          </div>
-          <div className="inline-actions">
-            <button
-              type="button"
-              onClick={() => {
-                note();
-                setValues(sampleValues(template));
-                setOverrides((current) => {
-                  const next: Overrides = {};
-                  for (const [id, value] of Object.entries(current)) {
-                    const rest = { ...value };
-                    delete rest.text;
-                    if (Object.keys(rest).length) next[id] = rest;
-                  }
-                  return next;
-                });
-              }}
-            >
-              Load sample
-            </button>
-            <button type="button" onClick={() => { note(); setValues({}); }}>Clear details</button>
-          </div>
-
-          <label>
-            <span className="range-row"><b>Overall text size</b><b>{Math.round(scale * 100)}%</b></span>
-            <input type="range" min={0.75} max={1.45} step={0.01} value={scale} onChange={(event) => { note("scale"); setScale(Number(event.target.value)); }} />
-          </label>
-          <div>
-            <span className="form-note">Text color for every line</span>
-            <div className="swatches">
-              <button type="button" className={globalColor == null ? "chip is-on" : "chip"} onClick={() => { note(); setGlobalColor(null); }}>Design</button>
-              {COLOR_SWATCHES.map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  className={globalColor === color ? "swatch is-on" : "swatch"}
-                  style={{ background: color }}
-                  aria-label={color}
-                  onClick={() => { note(); setGlobalColor(color); }}
-                />
-              ))}
-            </div>
-          </div>
-
-          {selectedBlock ? (
-            <div className="line-tools">
-              <strong>This line · {selectedBlock.label}</strong>
-              <label>
-                <span>Wording</span>
-                <textarea
-                  dir="rtl"
-                  value={override.text ?? resolved?.text ?? ""}
-                  onChange={(event) => patchOverride({ text: event.target.value }, `text:${selectedBlock?.id}`)}
-                />
-              </label>
-              <button type="button" onClick={() => patchOverride({ text: undefined }, undefined)}>Use automatic wording</button>
-              <label>
-                <span>Font</span>
-                <select value={override.font || selectedBlock.font} onChange={(event) => patchOverride({ font: event.target.value }, undefined)}>
-                  {HEBREW_FONTS.map((font) => (
-                    <option key={font} value={font}>{font}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span className="range-row"><b>This line&apos;s size</b><b>{(override.size || selectedBlock.size).toFixed(1)}</b></span>
-                <input
-                  type="range"
-                  min={1.6}
-                  max={12}
-                  step={0.1}
-                  value={override.size || selectedBlock.size}
-                  onChange={(event) => patchOverride({ size: Number(event.target.value) }, `size:${selectedBlock.id}`)}
-                />
-              </label>
-              <div>
-                <span className="form-note">This line&apos;s color</span>
-                <div className="swatches">
-                  {COLOR_SWATCHES.map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      className={(override.color || globalColor || selectedBlock.color) === color ? "swatch is-on" : "swatch"}
-                      style={{ background: color }}
-                      aria-label={color}
-                      onClick={() => patchOverride({ color }, undefined)}
-                    />
-                  ))}
-                  <input
-                    aria-label="Custom color"
-                    type="color"
-                    value={toHex(override.color || selectedBlock.color)}
-                    onChange={(event) => patchOverride({ color: event.target.value }, `color:${selectedBlock.id}`)}
-                    style={{ width: 36, padding: 0 }}
-                  />
-                </div>
-              </div>
-              <div className="inline-actions">
-                <button type="button" onClick={() => patchOverride({ dy: Math.max(-30, (override.dy || 0) - 1.5) }, undefined)}>Move up</button>
-                <button type="button" onClick={() => patchOverride({ dy: Math.min(30, (override.dy || 0) + 1.5) }, undefined)}>Move down</button>
-              </div>
-              <label>
-                <span className="range-row"><b>Vertical position</b><b>{(override.dy || 0).toFixed(1)}%</b></span>
-                <input
-                  type="range"
-                  min={-24}
-                  max={24}
-                  step={0.5}
-                  value={override.dy || 0}
-                  onChange={(event) => patchOverride({ dy: Number(event.target.value) }, `dy:${selectedBlock.id}`)}
-                />
-              </label>
-            </div>
-          ) : null}
-          <div className="picture-tools">
-            <span className="form-note">Your picture</span>
-            <label className="btn ghost">
-              Upload a photo or logo
-              <input
-                id="card-photo-input"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
-                onChange={async (event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = "";
-                  if (!file) return;
-                  setPictureNote("");
-                  const form = new FormData();
-                  form.set("file", file);
-                  const response = await fetch("/api/card-image", { method: "POST", body: form });
-                  const payload = (await response.json().catch(() => null)) as { src?: string; id?: string; error?: string } | null;
-                  if (!response.ok || !payload?.src || !payload.id) {
-                    setPictureNote(payload?.error || "That picture did not upload.");
-                    return;
-                  }
-                  note();
-                  setImages((current) => [...current, { id: payload.id as string, src: payload.src as string, x: 50, y: 82, w: 26, h: 18, rotate: 0 }].slice(0, 4));
-                }}
-              />
-            </label>
-            <label>
-              <span>Or describe a still life</span>
-              <input
-                id="card-still-life"
-                placeholder="Gold flowers and a quiet bottle of wine"
-                onKeyDown={async (event) => {
-                  if (event.key !== "Enter") return;
-                  event.preventDefault();
-                  const prompt = (event.target as HTMLInputElement).value.trim();
-                  if (!prompt) return;
-                  setPictureNote("");
-                  const response = await fetch("/api/card-image", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ prompt }),
-                  });
-                  const payload = (await response.json().catch(() => null)) as { src?: string; error?: string } | null;
-                  if (!response.ok || !payload?.src) {
-                    setPictureNote(payload?.error || "No picture was made.");
-                    return;
-                  }
-                  note();
-                  setBackground(payload.src);
-                  (event.target as HTMLInputElement).value = "";
-                }}
-              />
-            </label>
-            {pictureNote ? <p className="form-note">{pictureNote}</p> : null}
-            {changeNote ? <p className="form-note">{changeNote} Undo puts the previous card back.</p> : null}
-          </div>
-          </> : null}
+          {pictureNote ? <p className="form-note">{pictureNote}</p> : null}
+          {changeNote ? <p className="form-note">{changeNote} Undo puts the previous card back.</p> : null}
           </div>
           {desk === "export" ? <div>
             <button className="btn ghost" type="button" onClick={() => setScene("wall")}>{text("seeWall")}</button>
@@ -814,13 +616,9 @@ export function EditorClient({ template, initial, startNusach = "chassidish" }: 
           />
           </div> : null}
         </div>
-        <CardExtras template={template} state={state} />
+        {desk === "export" ? <CardExtras template={template} state={state} /> : null}
         </div>
       </div>
     </div>
   );
-}
-
-function toHex(color: string): string {
-  return /^#[0-9a-fA-F]{6}$/.test(color) ? color : "#1e2430";
 }

@@ -10,7 +10,7 @@ export type CardPatch = {
   nusach?: Nusach;
   scale?: number;
   globalColor?: string | null;
-  overrides?: Record<string, { text?: string; font?: string; size?: number; color?: string; dy?: number; dx?: number; rotate?: number; foil?: boolean; hidden?: boolean }>;
+  overrides?: Record<string, { text?: string; font?: string; size?: number; color?: string; dy?: number; dx?: number; rotate?: number; foil?: boolean; hidden?: boolean; skip?: number[] }>;
   preset?: PanelPreset;
   extras?: CardExtra[];
   images?: CardImage[];
@@ -68,6 +68,10 @@ export function validateCardPatch(template: Template, input: unknown): CardPatch
       if (typeof row.rotate === "number" && row.rotate >= -180 && row.rotate <= 180) next.rotate = row.rotate;
       if (row.foil === true) next.foil = true;
       if (row.hidden === true) next.hidden = true;
+      if (Array.isArray(row.skip)) {
+        const skip = row.skip.filter((item) => typeof item === "number" && item >= 0 && item < 24).slice(0, 24);
+        if (skip.length) next.skip = skip;
+      }
       if (Object.keys(next).length) overrides[id] = next;
     }
     if (Object.keys(overrides).length) patch.overrides = overrides;

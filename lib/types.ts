@@ -46,6 +46,7 @@ export type BlockOverride = {
   rotate?: number;
   foil?: boolean;
   hidden?: boolean;
+  skip?: number[];
 };
 
 export type CardExtra = {

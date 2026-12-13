@@ -1,10 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { fieldMeta } from "@/lib/fields";
+import { useRef, useState } from "react";
+import { detailLines, draftBlock, parshaLineIndex } from "@/lib/detail-lines";
 import { fromGregorian } from "@/lib/hebrew-date";
 import { useLocale } from "@/components/LocaleProvider";
 import type { Nusach, Overrides, Template } from "@/lib/types";
+
+const KEYS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ", "ק", "ר", "ש", "ת", "ך", "ם", "ן", "ף", "ץ", "׳", "״"];
+
+function localIso(date = new Date()): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function englishDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
 
 export function DetailsPane({
   template,
@@ -13,9 +26,9 @@ export function DetailsPane({
   overrides,
   showAll,
   onShowAll,
-  onValue,
-  onLine,
-  onHide,
+  onWhen,
+  onCommit,
+  onToggle,
 }: {
   template: Template;
   values: Record<string, string>;
@@ -23,67 +36,126 @@ export function DetailsPane({
   overrides: Overrides;
   showAll: boolean;
   onShowAll: (value: boolean) => void;
-  onValue: (key: string, value: string) => void;
-  onLine: (id: string, text: string) => void;
-  onHide: (id: string) => void;
+  onWhen: (blockId: string, index: number, line: string) => void;
+  onCommit: (blockId: string, text: string, skip: number[]) => void;
+  onToggle: (blockId: string, index: number) => void;
 }) {
   const { text } = useLocale();
-  const [iso, setIso] = useState("");
-  const [note, setNote] = useState("");
-  const core = new Set(["family", "father", "mother", "child", "chosson", "kallah", "time", "place", "address", "parsha", "hebrewDate"]);
-  const fields = template.fields.filter((key) => showAll || core.has(key));
+  const [iso, setIso] = useState(localIso());
+  const [keyboard, setKeyboard] = useState<string | null>(null);
+  const dateRef = useRef<HTMLInputElement>(null);
+  const inputs = useRef<Record<string, HTMLInputElement | null>>({});
+  const found = fromGregorian(iso, template.category);
+  const rows = detailLines(template, values, nusach, overrides).filter((row) => showAll || row.essential);
+
+  function commit(blockId: string, index: number, next: string) {
+    const lines = draftBlock(template, values, nusach, overrides, blockId);
+    lines[index] = next;
+    onCommit(blockId, lines.join("\n"), overrides[blockId]?.skip || []);
+  }
+
+  function typeInto(id: string, blockId: string, index: number, value: string, key: string) {
+    const input = inputs.current[id];
+    const current = input?.value ?? value;
+    const start = input?.selectionStart ?? current.length;
+    const end = input?.selectionEnd ?? start;
+    const next = key === "⌫" ? current.slice(0, Math.max(0, start - 1)) + current.slice(end) : current.slice(0, start) + key + current.slice(end);
+    commit(blockId, index, next);
+    const caret = key === "⌫" ? Math.max(0, start - 1) : start + key.length;
+    requestAnimationFrame(() => {
+      const node = inputs.current[id];
+      node?.focus();
+      node?.setSelectionRange(caret, caret);
+    });
+  }
 
   return (
     <div className="details-pane">
-      <label className="date-card">
-        <span>{text("when")}</span>
+      <div className="date-head">
+        <button type="button" onClick={() => dateRef.current?.showPicker?.() || dateRef.current?.click()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+          <span>
+            <strong>{englishDate(iso)}</strong>
+            <em>{found?.hebrewDate || ""}</em>
+          </span>
+        </button>
         <input
+          ref={dateRef}
           type="date"
           value={iso}
+          aria-label={text("when")}
           onChange={(event) => {
             const next = event.target.value;
+            if (!next) return;
             setIso(next);
-            const found = fromGregorian(next, template.category);
-            if (!found) return;
-            if (template.fields.includes("parsha")) onValue("parsha", found.whenLine);
-            if (template.fields.includes("hebrewDate")) onValue("hebrewDate", template.fields.includes("parsha") ? found.hebrewDate : found.whenLine);
-            if (template.fields.includes("englishDate")) onValue("englishDate", found.englishDate);
-            setNote(`${found.whenLine} · ${found.englishDate}`);
+            const dated = fromGregorian(next, template.category);
+            if (!dated) return;
+            const index = parshaLineIndex(template, nusach);
+            onWhen("detail", index, dated.whenLine);
           }}
         />
-        {note ? <em>{note}</em> : null}
-      </label>
-      <label className="show-all">
-        <span>{text("showAll")}</span>
-        <input type="checkbox" checked={showAll} onChange={(event) => onShowAll(event.target.checked)} />
-      </label>
-      {fields.map((key) => {
-        const meta = fieldMeta(key);
-        return (
-          <label key={key} className="line-pill">
-            <input
-              dir={meta.dir}
-              value={values[key] || ""}
-              placeholder={meta.placeholder || meta.label}
-              onChange={(event) => onValue(key, event.target.value)}
-            />
-          </label>
-        );
-      })}
-      <div className="line-list">
-        {(showAll ? template.blocks : template.blocks.slice(0, 4)).map((block) => {
-          const hidden = Boolean(overrides[block.id]?.hidden);
-          const value = overrides[block.id]?.text ?? block.nusach[nusach] ?? "";
-          return (
-            <label key={block.id} className={hidden ? "line-pill is-off" : "line-pill"}>
-              <input dir="rtl" value={value} onChange={(event) => onLine(block.id, event.target.value)} />
-              <button type="button" className="eye" aria-pressed={!hidden} aria-label={hidden ? text("showLine") : text("hideLine")} onClick={() => onHide(block.id)}>
-                {hidden ? "○" : "◉"}
-              </button>
-            </label>
-          );
-        })}
       </div>
+
+      <div className="field-switch">
+        <span>{text("showAll")}</span>
+        <button type="button" className={showAll ? "switch is-on" : "switch"} aria-pressed={showAll} onClick={() => onShowAll(!showAll)}>
+          <i />
+        </button>
+      </div>
+
+      {rows.map((row) => (
+        <div key={row.id} className={row.hidden ? "detail-row is-off" : "detail-row"}>
+          <button
+            type="button"
+            className={keyboard === row.id ? "detail-icon is-on" : "detail-icon"}
+            aria-label="Hebrew keyboard"
+            onClick={() => setKeyboard((current) => (current === row.id ? null : row.id))}
+          >
+            ⌨
+          </button>
+          <input
+            ref={(node) => {
+              inputs.current[row.id] = node;
+            }}
+            className={row.hidden ? "is-off" : row.edited ? "is-set" : "is-sample"}
+            dir={/[\u0590-\u05FF]/.test(row.text) ? "rtl" : "ltr"}
+            value={row.text}
+            aria-label={row.text}
+            onChange={(event) => commit(row.blockId, row.index, event.target.value)}
+          />
+          <button
+            type="button"
+            className="detail-icon"
+            aria-pressed={!row.hidden}
+            aria-label={row.hidden ? text("showLine") : text("hideLine")}
+            onClick={() => onToggle(row.blockId, row.index)}
+          >
+            {row.hidden ? "◌" : "◉"}
+          </button>
+          {keyboard === row.id ? (
+            <div className="heb-keys" role="dialog" aria-label="Hebrew keyboard">
+              {KEYS.map((key) => (
+                <button key={key} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => typeInto(row.id, row.blockId, row.index, row.text, key)}>
+                  {key}
+                </button>
+              ))}
+              <button type="button" className="key-wide" onMouseDown={(event) => event.preventDefault()} onClick={() => typeInto(row.id, row.blockId, row.index, row.text, " ")}>
+                רווח
+              </button>
+              <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => typeInto(row.id, row.blockId, row.index, row.text, "⌫")}>
+                ⌫
+              </button>
+              <button type="button" onClick={() => setKeyboard(null)}>
+                ×
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ))}
+      <hr className="detail-rule" />
     </div>
   );
 }
