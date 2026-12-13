@@ -18,6 +18,7 @@ import { withPaper } from "@/lib/design-build";
 import { encodeCardLink, cardLinkFromState } from "@/lib/card-link";
 import { LOOK_THEMES, matchInk, stickerImage } from "@/lib/look";
 import { resolveBlocks } from "@/lib/resolve";
+import { openingValues } from "@/lib/samples";
 import type { MusicChoice, VideoStyleId } from "@/lib/video/catalog";
 import { testSample } from "@/lib/test-samples";
 import type { CardLinkState } from "@/lib/card-link";
@@ -25,7 +26,7 @@ import type { CardExtra, CardImage, CardState, Nusach, Overrides, Template } fro
 
 export function EditorClient({ template, initial, startNusach = "chassidish" }: { template: Template; initial?: CardLinkState | null; startNusach?: Nusach }) {
   const { locale, text } = useLocale();
-  const [values, setValues] = useState<Record<string, string>>(initial?.values || {});
+  const [values, setValues] = useState<Record<string, string>>(() => openingValues(template, initial?.values));
   const [nusach, setNusach] = useState<Nusach>(initial?.nusach || startNusach);
   const [scene, setScene] = useState<WallScene | null>(null);
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);

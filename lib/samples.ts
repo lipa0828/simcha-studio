@@ -39,6 +39,15 @@ const BY_CATEGORY: Record<string, Partial<Record<string, string>>> = {
   "shabbos-schedule": { time: "4:12", shul: "בית המדרש אהל יעקב", address: "4810 16th Avenue, Brooklyn, NY", parsha: "שבת קודש פרשת ויגש" },
 };
 
+export function openingValues(template: Template, incoming?: Record<string, string> | null): Record<string, string> {
+  const values = sampleValues(template);
+  if (!incoming) return values;
+  for (const [key, value] of Object.entries(incoming)) {
+    if (typeof value === "string") values[key] = value;
+  }
+  return values;
+}
+
 export function sampleValues(template: Template): Record<string, string> {
   const special = BY_CATEGORY[template.category] || {};
   const values: Record<string, string> = {};
